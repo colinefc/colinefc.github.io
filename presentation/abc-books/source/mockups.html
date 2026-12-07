@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>ABC books — mockups</title>
+  <style>
+    body { margin: 0; background: #d9d9e2; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: min(100vw, 1200px); height: auto; margin: 0 auto 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" width="1800" height="1125"></canvas>
+
+  <script type="module">
+  /**
+   * MOCKUPS ABC BOOKS — 1800 × 1125 (16:10, comme les cartes du manège), même livre que la vidéo (livre.js).
+   * Chaque mockup = un tableau d'angles, un par feuille (0 = à droite, π = tournée à gauche),
+   * ou une fonction de dessin (mockup 1 : couverture et 4e de couverture à plat).
+   * Aperçu : ?m=1, 2 ou 3. Rendu : `await rendreTout()` dans la console → exports/mockups/*.png
+   */
+  import { preparer, enregistrer, FOND, P, M } from "./livre.js";
+
+  const W = 1800, H = 1125, CY = H / 2 - 10;
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  const { FEUILLES, dessiner } = await preparer(ctx);
+  const PI = Math.PI;
+
+  /** Angles : les `tournees` premières feuilles à gauche, puis une feuille levée (facultatif) */
+  const etat = (tournees, levee = 0) => FEUILLES.map((_, i) => (i < tournees ? PI : i === tournees ? levee : 0));
+
+  /* Livre fermé vu à plat (1re ou 4e de couverture) : carton crème + illustration, ombre au sol */
+  const quatrieme = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = "pages/quatrieme.jpg"; });
+  const couverture = FEUILLES[0].recto.img;
+  function plat(x, img, dosAGauche) {
+    ctx.save();
+    ctx.shadowColor = "rgba(20,22,61,.22)";
+    ctx.shadowBlur = 50;
+    ctx.shadowOffsetY = 26;
+    ctx.fillStyle = "#f3ead6";
+    ctx.fillRect(x, CY - P / 2 - M, P + M, P + 2 * M);
+    ctx.restore();
+    ctx.drawImage(img, x + M / 2, CY - P / 2, P, P);
+    // le dos (côté reliure) est légèrement plus sombre
+    const g = ctx.createLinearGradient(dosAGauche ? x : x + P + M, 0, dosAGauche ? x + 40 : x + P + M - 40, 0);
+    g.addColorStop(0, "rgba(20,22,61,.16)");
+    g.addColorStop(1, "rgba(20,22,61,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x, CY - P / 2 - M, P + M, P + 2 * M);
+  }
+
+  const MOCKUPS = [
+    // 1. Couverture et 4e de couverture (définition de « Celeste ») côte à côte
+    { nom: "abc-books-mockup-1", dessin: () => {
+      const ecart = 72, x = (W - 2 * (P + M) - ecart) / 2;
+      plat(x, couverture, true);
+      plat(x + P + M + ecart, quatrieme, false);
+    } },
+    // 2. Double page G·H à plat
+    { nom: "abc-books-mockup-2", angles: etat(5) },
+    // 3. O à gauche, P qui se soulève et laisse voir R
+    { nom: "abc-books-mockup-3", angles: etat(9, .3 * PI) },
+  ];
+
+  function dessinerMockup(m) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = FOND;
+    ctx.fillRect(0, 0, W, H);
+    if (m.dessin) return m.dessin();
+    // Livre ouvert : le dos au centre. Livre entrouvert : on centre le bloc de pages (dessiner() décale le dos de k·(P+M)/2).
+    const k = m.angles[0] / PI;
+    const cx = k < 1 ? W / 2 - k * (P + M) / 2 : W / 2;
+    dessiner(cx, CY, m.angles);
+  }
+
+  dessinerMockup(MOCKUPS[(+new URLSearchParams(location.search).get("m") || 1) - 1]);
+
+  window.rendreTout = async () => {
+    for (const m of MOCKUPS) {
+      dessinerMockup(m);
+      await enregistrer(canvas, `exports/mockups/${m.nom}.png`);
+    }
+    return "ok";
+  };
+  </script>
+</body>
+</html>

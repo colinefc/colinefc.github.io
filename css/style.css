@@ -1,0 +1,1639 @@
+/* =========================================================
+   PORTFOLIO V2 — feuille unique, mobile-first
+   1. Variables   2. Base   3. Composants (media, pill, titres)
+   4. Sections (hero → footer)   5. Préférences utilisateur
+   ========================================================= */
+
+/* ---------- 0. POLICE ----------
+   Alte Haas Grotesk (Yann Le Coroller, freeware : le fichier de licence doit rester à côté des fichiers) */
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("../alte_haas_grotesk/AlteHaasGroteskRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("../alte_haas_grotesk/AlteHaasGroteskBold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  /* Palette */
+  --encre: #0b0b0f;          /* texte principal */
+  --papier: #ffffff;         /* fond */
+  --lavande: #959cf6;        /* fond Projects + haut du footer */
+  --nuit: #474c94;           /* bas du footer */
+  --indigo: #14163d;         /* texte sur lavande (contraste AA : ~7:1) */
+  --gris-filet: #b9b9bf;     /* filets de la liste Skills */
+  --ph-fond: #ececf1;        /* emplacement vide */
+  --ph-trait: #d9d9e2;
+
+  /* Typographie */
+  --font: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-xs: .75rem;
+  --fs-s: .875rem;
+  --fs-m: 1rem;
+  --fs-l: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --fs-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --fs-hero: clamp(2.25rem, 1rem + 5.5vw, 5.5rem);
+
+  /* Espacements (échelle 4 px) */
+  --s1: .25rem;  --s2: .5rem;  --s3: .75rem;  --s4: 1rem;
+  --s5: 1.5rem;  --s6: 2rem;   --s7: 3rem;    --s8: 5rem;  --s9: 8rem;
+
+  --gouttiere: var(--s4);    /* marge latérale des sections */
+  --rayon: 6px;
+  --contenu: 90rem;          /* largeur max */
+}
+
+@media (min-width: 48em) {
+  :root { --gouttiere: var(--s6); }
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul[role="list"] { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-m);
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s4);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--s2) var(--s4);
+  background: var(--encre);
+  color: var(--papier);
+}
+.skip-link:focus { top: var(--s4); }
+
+/* ---------- 3. COMPOSANTS ---------- */
+
+/* Emplacement d'image : hachuré + étiquette tant qu'il ne contient pas d'image */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--ph-fond);
+}
+.media > img,
+.media > video,
+.media > canvas,
+.media > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media:not(:has(img, video, canvas, svg)) {
+  background:
+    repeating-linear-gradient(-45deg, var(--ph-trait) 0 1px, transparent 1px 12px),
+    var(--ph-fond);
+  outline: 1px dashed #9a9aa8;
+  outline-offset: -1px;
+}
+.media:not(:has(img, video, canvas, svg))::after {
+  content: attr(data-ph);
+  position: absolute;
+  left: var(--s2);
+  top: var(--s2);        /* en haut : le bas est occupé par les titres (hero, projets) */
+  max-width: calc(100% - var(--s4));
+  padding: var(--s1) var(--s2);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: #3a3a46;
+  background: var(--papier);
+}
+
+/* Bouton « pilule » */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.pill__ico {
+  width: .625rem;
+  height: .625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform .2s;
+}
+.pill:hover,
+.pill:focus-visible { background: var(--indigo); color: var(--papier); border-color: var(--indigo); }
+.pill--dark:hover,
+.pill--dark:focus-visible { background: var(--encre); border-color: var(--encre); }
+.pill:hover .pill__ico { transform: translate(2px, -2px); }
+
+/* Titres de section : capitales grasses + sous-titre léger sur la même ligne */
+.title {
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.title__sub {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.section-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--s5);
+}
+.section-foot--center { justify-content: center; }
+
+/* Logo (placeholder étoile) */
+.logo { display: block; color: var(--papier); }
+.logo__placeholder { display: block; width: 3rem; height: 3rem; fill: currentColor; }
+
+/* ---------- 4. SECTIONS ---------- */
+
+/* HERO */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* tout l'écran, moins la marge du cadre (en haut et en bas) ; 26rem minimum pour les petits écrans en paysage */
+  min-height: max(26rem, calc(100svh - 2 * var(--s2)));
+  margin: var(--s2);
+  border-radius: calc(var(--rayon) * 2);
+  overflow: hidden;
+  color: var(--papier);
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  z-index: -1;
+}
+/* Voiles en haut et en bas : garantissent le contraste du texte blanc, quelle que soit l'image */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / .45), transparent 22%),
+    linear-gradient(to top, rgb(0 0 0 / .6), transparent 45%);
+}
+.hero { isolation: isolate; }
+
+/* HERO : dessin animé (SVG en calques, voir index.html et js/hero-dessin.js)
+   1. tracé : chaque .trait a pathLength="1", donc un tiret de longueur 1 couvre tout le tracé ;
+      on décale ce tiret (stroke-dashoffset 1 → 0) et la ligne se dessine.
+   2. remplissage : la couleur --c apparaît une fois les lignes tracées.
+   3. parallaxe : le JS écrit --mx et --my (de -1 à 1) ; chaque calque se décale de --prof px. */
+.hero__dessin {
+  /* Palette du dessin (provisoire, dérivée de la palette du site) */
+  --lune: var(--lavande);
+  --cratere: #7f86e8;
+  --colline-loin: var(--nuit);
+  --colline: #24275e;
+  --feuille: #33388a;
+  --pas: .18s;               /* écart entre deux tracés */
+  --duree-trait: 1.4s;
+  --debut-couleur: 2.4s;
+}
+.hero__dessin .ciel { fill: var(--indigo); }
+.hero__dessin .calque {
+  transform: translate(calc(var(--mx, 0) * var(--prof) * 1px), calc(var(--my, 0) * var(--prof) * .6px));
+}
+.hero__dessin .trait {
+  fill: var(--c);
+  fill-opacity: 0;
+  stroke: var(--papier);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    tracer var(--duree-trait) cubic-bezier(.6, .05, .3, 1) calc(var(--i) * var(--pas)) forwards,
+    colorier .9s ease calc(var(--debut-couleur) + var(--i) * .07s) forwards;
+}
+/* La grande étoile tourne lentement sur elle-même, une fois colorée */
+.hero__dessin .tourne {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    tracer var(--duree-trait) cubic-bezier(.6, .05, .3, 1) calc(var(--i) * var(--pas)) forwards,
+    colorier .9s ease calc(var(--debut-couleur) + var(--i) * .07s) forwards,
+    tourner 40s linear 3.5s infinite;
+}
+.hero__dessin .etoile {
+  fill: var(--papier);
+  opacity: 0;
+  animation: scintiller 3s ease-in-out calc(3s + var(--i) * .4s) infinite alternate;
+}
+@keyframes tracer   { to { stroke-dashoffset: 0; } }
+@keyframes colorier { to { fill-opacity: 1; stroke-opacity: .55; } }
+@keyframes tourner  { to { rotate: 360deg; } }
+@keyframes scintiller { from { opacity: .15; } to { opacity: .9; } }
+
+/* Bouton pause (WCAG 2.2.2) : fige toutes les animations du dessin */
+.hero[data-pause] .hero__dessin * { animation-play-state: paused; }
+
+.nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s5);
+  padding: var(--s5) var(--gouttiere);
+}
+.nav__link {
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-underline-offset: .3em;
+}
+.nav__group--start { justify-self: end; justify-content: flex-end; }
+.nav__link:hover,
+.nav__link[aria-current="page"] { text-decoration: underline; }
+/* Gallery + Contact, à droite de l'étoile */
+.nav__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+
+/* Bouton pause (visible seulement si le fond est une vidéo) */
+/* Discret, dans le coin bas-droit, sous la ligne des titres */
+.hero__pause {
+  position: absolute;
+  right: var(--gouttiere);
+  bottom: var(--s3);
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  opacity: .8;
+  cursor: pointer;
+}
+.hero__pause:hover { opacity: 1; }
+
+.hero__titles {
+  pointer-events: none;   /* laisse passer la souris vers une animation interactive */
+  position: relative;
+  padding: var(--s6) var(--gouttiere) var(--s7);   /* bas : place pour le bouton pause */
+}
+.hero__name {
+  font-size: var(--fs-m);
+  font-weight: 700;
+}
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+
+/* ABOUT */
+.about {
+  display: grid;
+  gap: var(--s6);
+  padding: var(--s8) var(--gouttiere);
+  max-width: var(--contenu);
+  margin-inline: auto;
+}
+.about__portrait {
+  width: min(16rem, 70%);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+/* Slider dessin / photo
+   --v : position de 0 à 1 (écrite par js/main.js)
+   --pouce : demi-largeur de la poignée. Le curseur natif ne va pas jusqu'aux bords
+   (son centre s'arrête à une demi-largeur du bord) : on applique la même règle
+   à la ligne et à la découpe pour qu'elles restent exactement sous le doigt. */
+.reveal {
+  --v: .5;
+  --pouce: 1.375rem;
+  --x: calc(var(--pouce) + (100% - 2 * var(--pouce)) * var(--v));
+  position: relative;
+}
+.reveal__layer {
+  position: absolute;
+  inset: 0;
+}
+/* Étiquettes d'emplacement : dessin à gauche, photo à droite (côté où chacun est visible) */
+.reveal__layer::after { max-width: calc(50% - var(--s5)) !important; }
+.reveal__layer:not(.reveal__drawing)::after { left: auto !important; right: var(--s2); text-align: right; }
+/* Images à fond transparent : chaque calque est découpé de SON côté de la ligne
+   (dessin à gauche, photo à droite). Ils ne se superposent jamais, donc la transparence ne gêne pas. */
+.reveal__layer { background: transparent; }
+.reveal__layer > img { object-fit: contain; }
+.reveal__photo   { clip-path: inset(0 0 0 var(--x)); }
+.reveal__drawing { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+
+/* Poignée minimaliste : un filet + deux petits chevrons ‹ › au centre */
+.reveal__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 1px;
+  translate: -50% 0;
+  background: var(--encre);
+  pointer-events: none;
+}
+.reveal__handle::before,
+.reveal__handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: solid var(--encre);
+  border-width: 0 0 1px 1px;      /* deux côtés d'un carré = un chevron */
+  transition: translate .2s;
+}
+.reveal__handle::before { right: 6px; rotate: 45deg;  translate: 0 -50%; }   /* ‹ */
+.reveal__handle::after  { left: 6px;  rotate: -135deg; translate: 0 -50%; }  /* › */
+/* Au survol, les chevrons s'écartent légèrement : invite à tirer */
+.reveal:hover .reveal__handle::before { translate: -3px -50%; }
+.reveal:hover .reveal__handle::after  { translate: 3px -50%; }
+/* L'input recouvre toute l'image et reste invisible ; son « pouce » a la taille de la poignée */
+.reveal__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.reveal__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(var(--pouce) * 2);
+  height: 100vh;
+}
+.reveal__range::-moz-range-thumb {
+  width: calc(var(--pouce) * 2);
+  height: 100vh;
+  border: 0;
+}
+/* Focus clavier : l'input est invisible, on montre donc le focus sur tout le portrait */
+.reveal:has(.reveal__range:focus-visible) {
+  outline: 1px solid var(--encre);
+  outline-offset: 6px;
+}
+.about__title { margin-bottom: var(--s4); }
+.about__text { font-size: var(--fs-s); }
+.about__text p + p { margin-top: var(--s4); }
+
+/* PROJECTS */
+.projects {
+  padding: var(--s5) var(--gouttiere);
+  background: var(--lavande);
+  color: var(--indigo);
+}
+.projects__grid {
+  display: grid;
+  gap: var(--s2);
+}
+.project {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+.project__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rayon);
+}
+.project__media > img { transition: transform .5s ease; }
+.project:hover .project__media > img { transform: scale(1.03); }
+/* Titre en mode de fusion « difference » : le blanc s'inverse selon l'image dessous
+   (noir sur zone claire, blanc sur zone sombre), donc il reste lisible sans étiquette.
+   isolation: isolate limite le mélange à la carte (sinon il se mélangerait aussi au fond lavande). */
+.project { isolation: isolate; }
+.project__title {
+  position: absolute;
+  left: var(--s3);
+  bottom: var(--s2);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--papier);
+  mix-blend-mode: difference;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: .15em;
+  transition: text-decoration-color .25s;
+}
+.project:hover .project__title,
+.project:focus-visible .project__title { text-decoration-color: currentColor; }
+
+/* GALLERY */
+.gallery {
+  padding: var(--s6) var(--gouttiere);
+  max-width: var(--contenu);
+  margin-inline: auto;
+}
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: var(--s2);
+}
+.gallery__item--tall   { aspect-ratio: 3 / 4; }
+.gallery__item--medium { aspect-ratio: 4 / 5; }
+.gallery__item--square { aspect-ratio: 1; }
+
+/* SKILLS */
+.skills {
+  padding: var(--s8) var(--gouttiere);
+  max-width: var(--contenu);
+  margin-inline: auto;
+}
+.skills__body {
+  display: grid;
+  gap: var(--s6);
+  margin-top: var(--s6);
+}
+/* Accordéon : un bouton par compétence + un panneau qui se déplie en dessous */
+.skill { border-bottom: 1px solid var(--gris-filet); }
+.skill h3 { margin: 0; font: inherit; }
+.skill__btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-l);
+  text-align: left;
+  cursor: pointer;
+}
+/* Signe + qui devient − quand le panneau est ouvert */
+.skill__btn::after {
+  content: "";
+  width: .6em;
+  height: .6em;
+  flex-shrink: 0;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+  transition: rotate .35s ease, background-size .35s ease;
+}
+.skill__btn[aria-expanded="true"]::after {
+  rotate: 180deg;                    /* tour + disparition de la barre verticale = « − » */
+  background-size: 100% 1px, 1px 0;
+}
+.skill__btn:hover { color: var(--nuit); }
+
+/* Ouverture fluide : la ligne de grille passe de 0fr à 1fr (technique « grid-template-rows ») */
+.skill__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1);
+}
+.skill__panel > div { overflow: hidden; }
+.skill__panel p {
+  max-width: 34rem;
+  padding: 0 0 var(--s4);
+  font-size: var(--fs-s);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.skill:has(.skill__btn[aria-expanded="true"]) .skill__panel { grid-template-rows: 1fr; }
+.skill:has(.skill__btn[aria-expanded="true"]) .skill__panel p { opacity: 1; transition-delay: .15s; }
+
+/* Images empilées : seule l'image active est visible, changement en fondu */
+.skills__media { aspect-ratio: 4 / 3; }
+.skills__media > img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.04;
+  transition: opacity .6s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+.skills__media > img.is-active { opacity: 1; scale: 1; }
+
+/* FOOTER (zone du curseur encre, voir js/encre.js) */
+.footer {
+  position: relative;
+  isolation: isolate;                  /* l'image en z-index -1 reste DANS le footer */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+  min-height: 44rem;
+  /* Grand padding en haut : la zone de fondu reste vide, le texte arrive sur la partie sombre */
+  padding: 16rem var(--gouttiere) var(--s4);
+  background: var(--papier);
+  color: var(--papier);
+}
+/* Image : fondue dans le blanc vers le haut + voile sombre pour la lisibilité du texte blanc */
+.footer__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  background: var(--encre);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 36%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 36%);
+}
+.footer__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .5), rgb(0 0 0 / .85));
+}
+/* Pilules du footer : blanches, survol = fond blanc, texte noir */
+.footer .pill:hover,
+.footer .pill:focus-visible { background: var(--papier); color: var(--encre); border-color: var(--papier); }
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s6);
+}
+.footer__title {
+  font-size: var(--fs-l);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: var(--s4);
+}
+.footer__links a {
+  font-size: var(--fs-s);
+  font-style: italic;
+  text-decoration: none;
+}
+.footer__links a:hover { text-decoration: underline; }
+.footer__pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--s3);
+}
+.footer__logo {
+  align-self: center;
+  margin-top: auto;
+  color: var(--papier);
+}
+.footer__logo .logo__placeholder { width: 4.5rem; height: 4.5rem; }
+.footer__copy {
+  font-size: var(--fs-xs);
+  color: var(--papier);
+}
+/* Variante de la page Gallery : aplat brun */
+
+/* ---------- PAGE PROJECTS : grille filtrable (voir js/projets.js) ---------- */
+.projects-page {
+  position: relative;
+  padding: var(--s6) var(--s2) var(--s8);   /* marges latérales réduites : la grille va presque au bord */
+}
+/* Tout le contenu passe au-dessus du calque des tampons (easter egg) */
+.projects-page > :not(.stamps) { position: relative; z-index: 1; }
+
+.projects-page__title {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Filtres : pilules à bascule (aria-pressed), centrées sous le titre */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+  margin: var(--s5) 0 var(--s6);
+}
+.filter {
+  font: inherit;
+  font-size: var(--fs-s);
+  padding: var(--s1) var(--s3);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.filter:hover { background: var(--ph-fond); }
+.filter[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+
+/* Grille : 1 → 2 → 3 colonnes (mobile-first), gouttières fines */
+.tiles {
+  display: grid;
+  gap: var(--s2);
+}
+@media (min-width: 40em) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+
+/* Projet hors filtre : il reste en place, en gris et estompé (et inert côté JS) */
+.tile { transition: opacity .4s, filter .4s; }
+.tile.is-out { opacity: .2; filter: grayscale(1); }
+
+.tile__link {
+  position: relative;
+  isolation: isolate;        /* le titre ne se mélange qu'avec SA carte */
+  display: block;
+  text-decoration: none;
+  color: var(--papier);
+}
+.tile__media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;   /* les visuels en HTML se dimensionnent en cqi (% de la largeur de la carte) */
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s;
+}
+.tile__media > img { transition: transform .5s ease; }
+
+/* Titre sur l'image, en « difference » (voir .project__title) :
+   blanc sur fond sombre, noir sur fond clair, donc toujours lisible */
+.tile__title {
+  position: absolute;
+  left: var(--s3);
+  bottom: var(--s2);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.01em;
+  mix-blend-mode: difference;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: .15em;
+  transition: text-decoration-color .25s;
+}
+.tile__link:hover .tile__title,
+.tile__link:focus-visible .tile__title { text-decoration-color: currentColor; }
+.tile__link:focus-visible { outline: none; }
+.tile__link:focus-visible .tile__media { outline: 2px solid var(--encre); outline-offset: 3px; }
+
+/* Kpler : le logo au centre de l'affiche */
+.media > .tile__logo {
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+}
+
+/* OXXO : l'extrait vidéo remplit la carte */
+.tile__video { object-fit: cover; }
+
+/* OuPS! : les 4 pots sur le crème de l'identité, alignés par le pied */
+.tile__pots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3%;                   /* en %, car les unités cqi ne visent pas le conteneur lui-même */
+  padding-bottom: 14%;       /* laisse la place au titre (% de padding = % de la largeur) */
+  background: #efebe4;
+}
+.tile__pot { flex: none; width: calc(var(--w) * .075cqi); }
+.tile__pot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+/* Loose Letters : PLAY YOUR TYPE, lettres de couleur sur fond nuit */
+/* .media.tile__lettres : plus spécifique que le style « emplacement vide » de .media (pas d'<img> ici) */
+.media.tile__lettres {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #14151f;
+  font-weight: 700;
+  line-height: .95;
+}
+.media.tile__lettres::after { content: none; }
+.tile__lettres > span { font-size: 12cqi; }   /* cqi : % de la largeur de la carte (le conteneur parent) */
+.tile__lettres b { display: inline-block; }
+.tile__lettres b:nth-child(4n + 1) { color: #ff3e8a; }
+.tile__lettres b:nth-child(4n + 2) { color: #ffd84a; }
+.tile__lettres b:nth-child(4n + 3) { color: #1f3cff; }
+.tile__lettres b:nth-child(4n + 4) { color: #8fd3ff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Loose Letters : les lettres flottent en continu, chacune à son rythme */
+  .tile__lettres b {
+    animation: lettre-flotte 2.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -.53s);
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+  }
+}
+@keyframes lettre-flotte {
+  from { translate: 0 -.04em; rotate: -6deg; }
+  to   { translate: 0 .04em;  rotate: 5deg; }
+}
+
+/* Effets de survol : seulement avec une souris et si le mouvement est accepté */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Par défaut : zoom léger */
+  .tile:not([data-fx]) .tile__link:hover .tile__media > img,
+  .tile[data-fx="kpler"] .tile__link:hover .tile__media > img:first-child { transform: scale(1.03); }
+
+  /* Loose Letters : les lettres se détachent (--dy et --rot écrits par le JS) */
+  .tile__link:hover .tile__lettres b { transform: translateY(var(--dy, 0)) rotate(var(--rot, 0deg)); }
+
+  /* OuPS! : chaque pot vacille, l'un après l'autre */
+  .tile__link:hover .tile__pot img {
+    animation: pot-vacille 1s ease-out;
+    animation-delay: calc(var(--i) * .08s);
+  }
+
+  /* ABC books : la couverture s'entrouvre comme un livre */
+  .tile[data-fx="book"] .tile__link { perspective: 1400px; }
+  .tile[data-fx="book"] .tile__media { transform-origin: left center; }
+  .tile[data-fx="book"] .tile__link:hover .tile__media {
+    transform: rotateY(-14deg);
+    box-shadow: 1.5rem 1rem 2rem -1rem rgb(0 0 0 / .35);
+  }
+}
+/* Même mouvement que sur la page OuPS! : le pot manque de tomber puis se rattrape */
+@keyframes pot-vacille {
+  0%   { rotate: 0deg; }
+  14%  { rotate: -12deg; }
+  34%  { rotate: 8deg; }
+  54%  { rotate: -4deg; }
+  74%  { rotate: 2deg; }
+  100% { rotate: 0deg; }
+}
+
+/* Easter egg : un clic dans le vide pose un tampon (logo étoile) */
+.stamps {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stamp {
+  position: absolute;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  rotate: var(--rot, 0deg);
+  fill: var(--c, var(--indigo));
+  opacity: .85;
+  mix-blend-mode: multiply;
+  animation: tamponne .35s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes tamponne {
+  from { scale: 1.8; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile__media { transition: none; }
+  .stamp { animation: none; }
+}
+
+/* ---------- PAGE GALLERY ---------- */
+
+/* Bandeau : image qui se fond dans le blanc (mask-image), nav par-dessus */
+.banner {
+  position: relative;
+  isolation: isolate;
+  height: clamp(12rem, 8rem + 18vw, 22rem);
+  color: var(--papier);
+}
+.banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+/* Voile en haut : lisibilité de la nav blanche */
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50%;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .4), transparent);
+  pointer-events: none;
+}
+
+.gallery-page {
+  position: relative;
+  margin-top: calc(var(--s7) * -1);   /* le titre remonte sur le fondu du bandeau */
+  padding: 0 var(--gouttiere) var(--s8);
+  max-width: var(--contenu);
+  margin-inline: auto;
+}
+
+/* Mosaïque (masonry) en colonnes CSS :
+   - columns: 4 15rem = « au plus 4 colonnes, chacune d'au moins 15rem » : le navigateur
+     choisit seul 1, 2, 3 ou 4 colonnes selon la largeur, sans media query ;
+   - chaque image garde sa forme (hauteur auto), quel que soit leur nombre. */
+.masonry {
+  columns: 4 15rem;
+  column-gap: var(--s3);
+}
+.masonry > li {
+  break-inside: avoid;
+  margin-bottom: var(--s3);
+}
+.masonry img { height: auto; }
+
+/* ---------- ŒUVRE : image + légende au survol (accueil et Gallery) ----------
+   js/lightbox.js entoure l'image d'un bouton qui ouvre la modale. */
+.work {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--ph-fond);
+}
+.work__btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.work__btn:focus-visible { outline-offset: -4px; outline-color: var(--papier); }
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale .6s cubic-bezier(.2, .7, .2, 1);
+}
+.work figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 2px;
+  padding: var(--s6) var(--s3) var(--s3);
+  color: var(--papier);
+  background: linear-gradient(to top, rgb(0 0 0 / .65), transparent);   /* voile = lisibilité */
+  pointer-events: none;                 /* le clic traverse jusqu'au bouton */
+  opacity: 0;
+  translate: 0 .5rem;
+  transition: opacity .35s ease, translate .35s ease;
+}
+.work__title { font-size: var(--fs-s); font-weight: 700; }
+.work__desc { font-size: var(--fs-xs); opacity: .85; }
+
+/* Survol (souris) ou focus (clavier) : la légende monte, l'image zoome à peine */
+.work:hover figcaption,
+.work:focus-within figcaption { opacity: 1; translate: 0 0; }
+.work:hover img { scale: 1.03; }
+.masonry .work img { height: auto; }   /* mosaïque : l'image garde sa forme d'origine */
+
+/* Écrans tactiles : pas de survol, la légende reste lisible dans la modale */
+@media (hover: none) {
+  .work figcaption { opacity: 0; }
+}
+
+/* ---------- MODALE (lightbox) ---------- */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(10 10 14 / .94);
+  color: var(--papier);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .3s ease, display .3s allow-discrete, overlay .3s allow-discrete;
+}
+.lightbox[open] { opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; } }
+.lightbox::backdrop { background: transparent; }
+
+.lightbox__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;                   /* on gère nous-mêmes glisser et pincer */
+  overscroll-behavior: contain;         /* le défilement du trackpad ne fait pas bouger la page derrière */
+}
+.lightbox__img { cursor: zoom-in; }
+.lightbox__stage.is-zoomed,
+.lightbox__stage.is-zoomed .lightbox__img { cursor: grab; }
+.lightbox__stage.is-dragging,
+.lightbox__stage.is-dragging .lightbox__img { cursor: grabbing; }
+.lightbox__img {
+  /* Unités d'écran et pas % : dans une grille à hauteur « auto », un max-height en % est ignoré
+     et les images verticales débordaient. La modale occupe tout l'écran, donc vw / dvh conviennent. */
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--s6));
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), opacity .25s;
+}
+/* Gestes continus (molette, pincer, glisser) : l'image suit sans délai */
+.lightbox__stage.is-direct .lightbox__img { transition: opacity .25s; }
+
+/* Barre du haut : compteur + boutons */
+.lightbox__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--gouttiere);
+  font-size: var(--fs-xs);
+}
+.lightbox__tools { display: flex; gap: var(--s2); }
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 var(--s2);
+  border: 1px solid rgb(255 255 255 / .35);
+  border-radius: 999px;
+  background: rgb(0 0 0 / .3);
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-s);
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.lightbox__btn:hover { background: var(--papier); color: var(--encre); border-color: var(--papier); }
+.lightbox__btn:focus-visible { outline-color: var(--papier); }
+.lightbox__btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* Flèches précédente / suivante */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+}
+.lightbox__nav--prev { left: var(--gouttiere); }
+.lightbox__nav--next { right: var(--gouttiere); }
+.lightbox__nav[hidden] { display: none; }
+
+/* Légende en bas */
+.lightbox__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding: var(--s4) var(--gouttiere) var(--s5);
+  text-align: center;
+  pointer-events: none;
+}
+.lightbox__caption .work__title { font-size: var(--fs-m); }
+.lightbox__caption .work__desc { font-size: var(--fs-s); }
+
+/* ---------- PAGE PROJET (étude de cas) ----------
+   Vidéo en tête (nav + titre posés dessus sur grand écran), courte intro,
+   puis les étapes en lignes texte / image qui alternent ; Ideation sur un bandeau de couleur.
+   ---------------------------------------------------------- */
+.theme-scenes { --accent: #1f7a7f; }      /* bleu canard foncé de l'app : 5,1:1 sur blanc */
+/* ABC books : rouge foncé sur rosé poudré (7,3:1), mêmes valeurs que presentation/abc-books/source/livre.js */
+.theme-abc { --accent: #8e1b1b; --voile: #f6e4df; }
+/* OXXO : l'orange de la charte (#ff5400) ne fait que 3:1 sur blanc, on l'assombrit en orange brûlé
+   (5,9:1 sur blanc) */
+.theme-oxxo { --accent: #b33c00; }
+/* PEZH : le vert du logo (#4c8c79) ne fait que 3,9:1 sur blanc, on l'assombrit (5,4:1) */
+.theme-pezh { --accent: #3d7464; }
+/* Atelier Tréma : rouge des croquis de logo, assez foncé pour le texte (7,4:1 sur blanc) */
+.theme-trema { --accent: #a01f2d; }
+
+/* Masqué à l'écran, lu par les lecteurs d'écran */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* HERO — mobile : nav, vidéo et titre empilés, texte foncé sur blanc */
+.case-hero { padding: 0 var(--s2); color: var(--encre); }
+.case-hero .logo { color: var(--encre); }
+.case-hero__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--rayon) * 2);
+  background: var(--papier);
+}
+.case-hero__media { display: block; width: 100%; height: auto; }
+.case-hero__bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s4);
+  padding: var(--s4) calc(var(--gouttiere) - var(--s2)) 0;
+  color: var(--accent);
+}
+.case-hero__title {
+  margin-right: auto;                     /* pousse la catégorie à droite */
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+.case-hero__cat { font-size: var(--fs-l); }
+/* Outils + année, à droite du titre (même principe que .kpler-hero__infos) */
+.case-hero__infos { display: flex; gap: var(--s4); font-size: var(--fs-l); }
+@media (min-width: 48em) { .case-hero__infos { gap: var(--s6); } }
+.case-hero__pause {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+
+.case { padding-bottom: var(--s8); }
+:where(.case) figure { margin: 0; }
+
+/* Intro : un paragraphe court, petit corps comme sur la maquette */
+.case-intro {
+  max-width: 60rem;
+  padding: var(--s5) var(--gouttiere) 0;
+  font-size: var(--fs-s);
+}
+
+/* LIGNES texte + image */
+.case-row {
+  display: grid;
+  gap: var(--s5);
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding: var(--s7) var(--gouttiere);
+}
+.case-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  font-size: var(--fs-s);
+}
+.case-row__text p { max-width: 26rem; }
+.case-row__title { font-size: var(--fs-l); font-weight: 400; line-height: 1.1; color: var(--accent); }
+.case-row__title--droite { align-self: flex-end; }      /* Exploration : calé contre l'image */
+.case-row__text--titre-bas .case-row__title { order: 2; } /* titre sous le texte (l'ordre du HTML reste titre → texte) */
+.case-row__visual.work { height: auto; }
+.case-row__visual.work img { height: auto; }
+
+/* Ideation : bandeau bleu qui se fond dans le blanc en haut et en bas ;
+   le texte reste dans la partie pleine (padding > fondu) : blanc sur #1f7a7f = 5,1:1 */
+.case-row--bande {
+  max-width: none;
+  padding-block: var(--s9);
+  padding-inline: max(var(--gouttiere), (100% - var(--contenu)) / 2);
+  background: linear-gradient(to bottom, var(--papier), var(--accent) var(--s8), var(--accent) calc(100% - var(--s8)), var(--papier));
+  color: var(--papier);
+}
+.case-row--bande .case-row__title { color: var(--papier); }
+
+/* Generation : texte en couleur d'accent */
+.case-row--accent .case-row__text { color: var(--accent); }
+
+/* Liens + crédit, centrés */
+.case-liens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s6) var(--gouttiere) 0;
+}
+.case-credit { margin-top: var(--s4); font-size: var(--fs-xs); }
+.case-credit a { text-underline-offset: .2em; }
+
+/* OXXO — la pub en grand dans le bandeau (lecteur natif, avec contrôles) */
+.case-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon);
+  background: var(--encre);
+}
+
+/* Vidéo pas encore montée (PEZH) : emplacement hachuré au format 16:9, étiquette au centre.
+   Quand la vidéo est prête, remplacer le <div class="media"> par la balise <video> (voir project-pezh.html). */
+.case-hero__media.media,
+.case-film.media { aspect-ratio: 16 / 9; }
+/* Hero : fond foncé pour que la nav blanche posée dessus reste lisible */
+.case-hero__media.media {
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / .14) 0 1px, transparent 1px 12px),
+    var(--accent);
+}
+.case-hero__media.media::after,
+.case-film.media::after { top: 50%; left: 50%; translate: -50% -50%; text-align: center; }
+
+/* PEZH — les deux schémas de dispositif côte à côte */
+.case-dispositifs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  padding: 0;
+  list-style: none;
+}
+.case-dispositifs .work,
+.case-dispositifs img { height: auto; }
+
+/* Atelier Tréma — croquis de logo : une grande piste, deux petites dessous.
+   Cases carrées, dessin entier (contain) sur fond blanc comme le papier du croquis. */
+.case-croquis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  padding: 0;
+  list-style: none;
+}
+.case-croquis > li:first-child { grid-column: 1 / -1; }
+.case-croquis .work { aspect-ratio: 1; background: #fff; outline: 1px solid var(--ph-fond); outline-offset: -1px; }
+.case-croquis > li:first-child .work { aspect-ratio: 16 / 10; }
+.case-croquis img { object-fit: contain; padding: var(--s3); }
+
+/* Atelier Tréma — stories : trois écrans verticaux 9:16 côte à côte */
+.case-stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  padding: 0;
+  list-style: none;
+}
+.case-stories .media,
+.case-stories .work { aspect-ratio: 9 / 16; border-radius: var(--rayon); }
+.case-stories .media::after { top: auto; bottom: var(--s2); }
+
+/* OXXO — storyboard très haut (14 plans) : on montre le haut de la planche, le clic l'ouvre en entier */
+.case-row__visual.case-storyboard { aspect-ratio: 4 / 5; }
+.case-row__visual.case-storyboard img { height: 100%; object-position: top; }
+
+/* OXXO — pile d'images posée dans un coin : toutes dans la même case de grille, légèrement tournées.
+   Survol ou focus clavier : la pile s'ouvre en éventail. La dernière image du HTML est au-dessus. */
+.case-row--pile { overflow-x: clip; }      /* l'éventail ne crée jamais de défilement horizontal */
+.case-pile {
+  display: grid;
+  justify-self: end;
+  width: min(75%, 24rem);
+  margin: var(--s5) var(--s5) var(--s5) 0;
+}
+.case-pile > li {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition: rotate .5s cubic-bezier(.2, .7, .2, 1), translate .5s cubic-bezier(.2, .7, .2, 1);
+}
+.case-pile .work { aspect-ratio: 16 / 10; box-shadow: 0 .4rem 1.2rem rgb(0 0 0 / .14); }
+.case-pile > li:nth-child(1) { rotate: -9deg; translate: -6% 4%; }
+.case-pile > li:nth-child(2) { rotate: 6deg;  translate: 5% -5%; }
+.case-pile > li:nth-child(3) { rotate: -4deg; translate: -3% -3%; }
+.case-pile > li:nth-child(4) { rotate: 3deg;  translate: 3% 3%; }
+.case-pile > li:nth-child(5) { rotate: -1deg; }
+/* Éventail : seulement avec une vraie souris (au doigt, le survol « colle » après un tap) ou au clavier */
+@media (hover: hover) {
+  .case-pile:hover > li:nth-child(1) { rotate: -13deg; translate: -18% 8%; }
+  .case-pile:hover > li:nth-child(2) { rotate: 9deg;   translate: 12% -12%; }
+  .case-pile:hover > li:nth-child(3) { rotate: -7deg;  translate: -12% -14%; }
+  .case-pile:hover > li:nth-child(4) { rotate: 5deg;   translate: 10% 10%; }
+}
+.case-pile:focus-within > li:nth-child(1) { rotate: -13deg; translate: -18% 8%; }
+.case-pile:focus-within > li:nth-child(2) { rotate: 9deg;   translate: 12% -12%; }
+.case-pile:focus-within > li:nth-child(3) { rotate: -7deg;  translate: -12% -14%; }
+.case-pile:focus-within > li:nth-child(4) { rotate: 5deg;   translate: 10% 10%; }
+.case-pile > li:focus-within { z-index: 1; }      /* l'image qui a le focus passe devant */
+@media (prefers-reduced-motion: reduce) { .case-pile > li { transition: none; } }
+
+/* ABC books : mise en page simple, propre au projet.
+   Mobile : le texte puis les trois mockups empilés. Grand écran : mockups en colonne à gauche,
+   texte à droite qui reste visible pendant le défilement (position: sticky). */
+.case-livre {
+  display: grid;
+  gap: var(--s6);
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding: var(--s6) var(--gouttiere) var(--s8);
+}
+.case-livre__texte {
+  display: grid;
+  gap: var(--s3);
+  max-width: 28rem;
+  font-size: var(--fs-s);
+}
+.case-livre__mockups { display: grid; gap: var(--s3); }
+.case-livre__mockups .work img { height: auto; }
+@media (min-width: 48em) {
+  .case-livre { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
+  .case-livre__mockups { grid-column: 1; grid-row: 1; }
+  .case-livre__texte { grid-column: 2; position: sticky; top: var(--s6); }
+}
+
+/* CFC editions : bleu nuit de la couverture Harpman (11:1 sur blanc).
+   --brun : brun très désaturé, presque beige, fond de la colonne des couvertures */
+.theme-cfc { --accent: #1c355e; --brun: #a59886; }
+/* Hero : mockup 5:4 recadré en 16:9 ; on garde plutôt le haut, le bas passe sous le fondu du titre */
+.theme-cfc .case-hero__media { object-position: center 25%; }
+
+/* Mise en page CFC : deux colonnes pleine largeur.
+   Mobile : le texte, puis les couvertures empilées sur fond brun.
+   Grand écran : couvertures à gauche (fond brun, elles défilent), texte à droite sur blanc,
+   qui reste visible pendant le défilement (position: sticky). */
+.case-cfc { display: grid; padding-bottom: 0; }
+.case-cfc__texte {
+  padding: var(--s6) var(--gouttiere);
+  font-size: var(--fs-s);
+}
+.case-cfc__texte p { max-width: 28rem; }
+/* ul.… : plus spécifique que ul[role="list"] (début du fichier), qui remet le padding à 0 */
+ul.case-cfc__couvertures {
+  display: grid;
+  justify-items: center;
+  gap: var(--s6);
+  padding: var(--s7) var(--gouttiere) var(--s9);
+  /* Le brun se fond dans le blanc en bas (sous la dernière couverture, grâce au padding bas) */
+  background: linear-gradient(to bottom, var(--brun) calc(100% - var(--s9) * 1.5), var(--papier));
+}
+@media (min-width: 48em) {
+  /* Grand écran : en plus, fondu vers le blanc côté texte. Deux couches superposées :
+     la 1re (blanc vers la droite) est posée sur la 2e (brun fondu en bas). */
+  ul.case-cfc__couvertures {
+    background:
+      linear-gradient(to right, transparent 70%, var(--papier)),
+      linear-gradient(to bottom, var(--brun) calc(100% - var(--s9) * 1.5), var(--papier));
+  }
+}
+.case-cfc__couvertures li { width: 100%; max-width: 30rem; }   /* couvertures pas trop grandes sur écran large */
+.case-cfc__couvertures .work img { height: auto; }   /* la couverture garde son format A4 */
+@media (min-width: 48em) {
+  .case-cfc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; margin-top: var(--s6); }
+  ul.case-cfc__couvertures { grid-column: 1; grid-row: 1; gap: var(--s7); padding: var(--s8) var(--s8) var(--s9); }
+  .case-cfc__texte { grid-column: 2; position: sticky; top: 0; padding: var(--s8) var(--gouttiere); }
+}
+
+/* Loose Letters : cobalt des lettres (6,6:1 sur blanc) */
+.theme-lettres { --accent: #1f3cff; }
+
+/* L'outil jouable, dans une iframe (loose-letters/index.html) : 16:10 sur grand écran, plus haut sur mobile
+   pour laisser la place aux lettres ET à la barre d'outils */
+.case-lettres__essai { padding: var(--s7) var(--gouttiere) 0; }
+.case-lettres__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+.case-lettres__cadre {
+  overflow: hidden;
+  border-radius: calc(var(--rayon) * 2);
+  background: #050505;                  /* noir de l'outil, visible pendant le chargement */
+  aspect-ratio: 3 / 5;
+  max-height: 85svh;
+}
+.case-lettres__cadre iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Trois notes courtes sous l'outil */
+ul.case-lettres__notes {
+  display: grid;
+  gap: var(--s6);
+  padding: var(--s7) var(--gouttiere) 0;
+  font-size: var(--fs-s);
+}
+.case-lettres__notes p { max-width: 26rem; margin-top: var(--s3); }
+@media (min-width: 48em) {
+  .case-lettres__cadre { aspect-ratio: 16 / 10; }
+  ul.case-lettres__notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* À l'West Fest : Bluebonnet, le bleu de la charte du festival (même bleu que le fond de la couverture).
+   Texte bleu sur blanc : contraste 6,9:1 */
+.theme-alwf { --bluebonnet: #3333ff; --accent: var(--bluebonnet); }
+/* Hero : couverture recadrée sans la ligne « Plan de communication » (proche du 16:9) */
+.theme-alwf .case-hero__frame { background: var(--bluebonnet); }
+
+/* Mise en page : mobile = texte puis images ; grand écran = texte collant à gauche, images à droite */
+.case-alwf {
+  display: grid;
+  gap: var(--s6);
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding: var(--s6) var(--gouttiere) var(--s8);
+}
+.case-alwf__texte {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  font-size: var(--fs-s);
+}
+.case-alwf__texte p { max-width: 26rem; }
+.case-alwf__texte .case-credit { margin-top: var(--s3); }
+
+/* Palette : trois aplats carrés avec leur nom dessous */
+ul.case-alwf__palette {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  font-size: var(--fs-xs);
+}
+.case-alwf__palette li::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  margin-bottom: var(--s1);
+  background: var(--c);
+}
+
+/* Images : deux colonnes, l'affiche et le bandeau de stickers sur toute la largeur */
+ul.case-alwf__visuels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  align-items: start;
+}
+.case-alwf__large { grid-column: 1 / -1; }
+.case-alwf__visuels .work img { height: auto; }      /* chaque visuel garde son format */
+/* Stickers V2 (PNG détourés) : posés sur le bleu de la charte */
+.case-alwf__sticker { background: var(--bluebonnet); }
+.case-alwf__sticker img { padding: var(--s5); }
+
+@media (min-width: 48em) {
+  .case-alwf { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s7); align-items: start; }
+  .case-alwf__texte { position: sticky; top: var(--s6); }
+  ul.case-alwf__visuels { gap: var(--s4); }
+}
+
+/* Caurel : couleurs du nouveau logo (forêt et lac). Accent = vert forêt foncé,
+   texte sur blanc : contraste ~6,6:1 (le bleu du logo seul, #2479dd, n'atteint que ~4,3:1) */
+.theme-caurel { --foret: #2f6b12; --lac: #2479dd; --accent: var(--foret); }
+.theme-caurel .case-hero__frame { background: var(--foret); }
+
+/* Même mise en page que À l'West Fest : texte puis images, texte collant sur grand écran */
+.case-caurel {
+  display: grid;
+  gap: var(--s6);
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding: var(--s6) var(--gouttiere) var(--s8);
+}
+.case-caurel__texte {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  font-size: var(--fs-s);
+}
+.case-caurel__texte p { max-width: 26rem; }
+.case-caurel__texte .case-credit { margin-top: var(--s3); }
+
+ul.case-caurel__palette {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  font-size: var(--fs-xs);
+}
+.case-caurel__palette li::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  margin-bottom: var(--s1);
+  background: var(--c);
+}
+
+/* Trois colonnes : les trois affiches forment une série ; logos et carte sur toute la largeur */
+ul.case-caurel__visuels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  align-items: start;
+}
+.case-caurel__large { grid-column: 1 / -1; }
+.case-caurel__visuels .work img { height: auto; }
+/* Planche de logos sur fond blanc : un filet la détache du fond de page */
+.case-caurel__large:first-child .work { outline: 1px solid var(--ph-trait); outline-offset: -1px; }
+
+@media (min-width: 48em) {
+  .case-caurel { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s7); align-items: start; }
+  .case-caurel__texte { position: sticky; top: var(--s6); }
+  ul.case-caurel__visuels { gap: var(--s4); }
+}
+
+/* LOCFIT : vert profond de l'identité. Texte sur blanc : contraste ~10:1.
+   Le vert fluo (#8cf74c) ne sert qu'en aplat : sur blanc il n'atteint que ~1,4:1.
+   Mise en page : réutilise les classes .case-caurel (texte collant, images à droite). */
+.theme-locfit { --sapin: #24500f; --accent: var(--sapin); }
+.theme-locfit .case-hero__frame { background: #161616; }
+
+/* Trégor Cinéma : rouge sang du jeu « Survivre à la nuit » (#b30d16).
+   Texte rouge sur blanc : contraste ~7,4:1 */
+.theme-tregor { --sang: #b30d16; --accent: var(--sang); }
+.theme-tregor .case-hero__frame { background: #000; }
+
+/* Même mise en page que Caurel : texte collant à gauche, jeu et images à droite */
+.case-tregor {
+  display: grid;
+  gap: var(--s6);
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding: var(--s6) var(--gouttiere) var(--s8);
+}
+.case-tregor__texte {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  font-size: var(--fs-s);
+}
+.case-tregor__texte p { max-width: 26rem; }
+.case-tregor__alerte { color: var(--sang); }
+.case-tregor__visuels { display: grid; gap: var(--s4); }
+
+/* Le jeu jouable : cadre 16:9 noir (fond du jeu, visible pendant le chargement) */
+.case-tregor__jeu {
+  overflow: hidden;
+  border-radius: calc(var(--rayon) * 2);
+  background: #000;
+  aspect-ratio: 4 / 5;                  /* mobile : vertical, l'écran de jeu tient en entier */
+  max-height: 85svh;
+}
+.case-tregor__jeu iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Images : scènes et écran d'accueil en pleine largeur, les trois monstres en série */
+ul.case-tregor__grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  align-items: start;
+}
+.case-tregor__large { grid-column: 1 / -1; }
+.case-tregor__grille .work img { height: auto; }
+/* Monstres détourés (PNG transparents) : posés sur un blanc cassé, filet comme chez Caurel */
+.case-tregor__monstre .work { background: #f4f1ec; outline: 1px solid var(--ph-trait); outline-offset: -1px; }
+
+@media (min-width: 48em) {
+  .case-tregor { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s7); align-items: start; }
+  .case-tregor__texte { position: sticky; top: var(--s6); }
+  .case-tregor__jeu { aspect-ratio: 16 / 9; }
+  ul.case-tregor__grille { gap: var(--s4); }
+}
+
+@media (min-width: 48em) {
+  /* Hero : carte arrondie, vidéo en fond, nav en haut et titre en bas par-dessus */
+  .case-hero {
+    position: relative;
+    isolation: isolate;
+    margin: var(--s2);
+    padding: 0;
+    overflow: hidden;
+    border-radius: calc(var(--rayon) * 2);
+    color: var(--papier);
+  }
+  .case-hero .logo { color: var(--papier); }
+  .case-hero .nav { position: absolute; inset: 0 0 auto; z-index: 2; }
+  .case-hero__frame { border-radius: 0; }
+  .case-hero__media { aspect-ratio: 16 / 9; max-height: 92svh; object-fit: cover; }
+  /* Voiles : sombre en haut (nav blanche lisible), blanc en bas (titre bleu lisible) */
+  .case-hero__frame::before,
+  .case-hero__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .case-hero__frame::before { background: linear-gradient(to bottom, rgb(0 0 0 / .55), transparent 22%); }
+  /* --voile : couleur du fondu sous le titre, blanc par défaut, peut suivre le fond de la vidéo (voir .theme-abc) */
+  .case-hero__frame::after { background: linear-gradient(to top, var(--voile, var(--papier)) 12%, transparent 38%); }
+  .case-hero__bas {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 0 var(--gouttiere) var(--s4);
+  }
+
+  .case-row { grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: center; }
+  .case-row--inverse .case-row__text { order: 2; }
+  .case-row--film { grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); align-items: end; }   /* OXXO : la vidéo prend la place */
+  .case-row--pile { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; }    /* OXXO : pile dans le coin bas droit */
+}
+
+/* ---------- APPARITIONS AU DÉFILEMENT ----------
+   js/main.js ajoute .apparait aux blocs, puis .est-visible quand ils entrent à l'écran.
+   Sans JS, rien n'est caché. */
+.apparait {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity .8s ease, translate .9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--delai, 0s);
+}
+.apparait.est-visible { opacity: 1; translate: 0 0; }
+
+/* ---------- TRANSITIONS ENTRE LES PAGES (View Transitions API) ----------
+   Une seule règle suffit : le navigateur fait un fondu entre l'ancienne et la nouvelle page.
+   La nav et le logo portent un nom : ils restent en place pendant que le reste change.
+   Navigateurs récents (Chrome, Edge, Safari 18.2+) ; ailleurs, changement normal, sans erreur. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }
+::view-transition-old(root) { animation: page-sortie .35s ease both; }
+::view-transition-new(root) { animation: page-entree .55s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes page-sortie { to { opacity: 0; translate: 0 -1rem; } }
+@keyframes page-entree { from { opacity: 0; translate: 0 1.5rem; } }
+
+/* ---------- Tablette et plus ---------- */
+@media (min-width: 48em) {
+  .about {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+  }
+  .about__portrait { width: min(20rem, 100%); }
+  .about__title { text-align: right; }
+
+  .projects__grid { grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+
+  .gallery__grid { grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+
+  .skills__body {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s5);
+    align-items: start;      /* l'image ne bouge pas quand un panneau s'ouvre */
+  }
+  .skills__media { position: sticky; top: var(--s5); }
+
+  .footer__pills { align-items: flex-end; }
+}
+
+@media (min-width: 64em) {
+  .about { padding-block: var(--s9); }
+  .skills { padding-block: var(--s9); }
+}
+
+/* ---------- 5. PRÉFÉRENCES UTILISATEUR ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .apparait { opacity: 1; translate: none; }
+  /* Hero : dessin affiché fini et immobile */
+  .hero__dessin * { animation: none !important; }
+  .hero__dessin .trait { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: .55; }
+  .hero__dessin .etoile { opacity: .7; }
+  @view-transition { navigation: none; }
+}

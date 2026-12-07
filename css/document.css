@@ -1,0 +1,135 @@
+/* =========================================================
+   DOCUMENT : dossier complet d'un projet (documents/*.html)
+   Page de lecture : fond blanc, colonne étroite, imprimable (Fichier → Imprimer → PDF).
+   S'appuie sur css/style.css (police, variables, focus, lien d'évitement).
+   ========================================================= */
+
+.doc-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) var(--gouttiere);
+}
+.doc-nav a {
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-underline-offset: .3em;
+}
+.doc-nav a:hover { text-decoration: underline; }
+
+.doc-main {
+  width: min(45rem, 100% - 2 * var(--gouttiere));
+  margin: var(--s7) auto var(--s9);
+  line-height: 1.6;
+}
+.doc-kicker {
+  margin-bottom: var(--s4);
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent, var(--encre));
+}
+.doc-main h1 {
+  margin-bottom: var(--s4);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.doc-meta {
+  margin-bottom: var(--s6);
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--encre);
+  font-size: var(--fs-s);
+}
+.doc-main h2 {
+  margin: var(--s8) 0 var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--gris-filet);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.doc-main h3 { margin: var(--s7) 0 var(--s3); font-size: var(--fs-m); font-weight: 700; }
+.doc-main h4 { margin: var(--s5) 0 var(--s2); font-size: var(--fs-s); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.doc-main p + p,
+.doc-main p + ul,
+.doc-main ul + p,
+.doc-main ol + p { margin-top: var(--s3); }
+.doc-main li ul { margin-top: var(--s1); }
+.doc-main ul,
+.doc-main ol { padding-left: 1.2em; }
+.doc-main li + li { margin-top: var(--s1); }
+.doc-main a { text-underline-offset: .2em; }
+
+/* Sommaire */
+.doc-toc { margin-bottom: var(--s6); padding: 0 !important; list-style: none; }
+.doc-toc li { margin: 0 !important; padding: var(--s2) 0; border-bottom: 1px solid var(--gris-filet); }
+.doc-toc ol { margin-top: var(--s1); padding-left: var(--s4) !important; list-style: none; font-size: var(--fs-s); }
+.doc-toc ol li { padding: var(--s1) 0; border: 0; }
+.doc-toc a { text-decoration: none; }
+.doc-toc a:hover { text-decoration: underline; }
+
+/* Tableaux : défilement horizontal sur mobile plutôt qu'un tableau écrasé */
+.doc-table-wrap { overflow-x: auto; margin: var(--s4) 0; }
+.doc-main table { width: 100%; min-width: 35rem; border-collapse: collapse; font-size: var(--fs-s); }
+.doc-main th,
+.doc-main td {
+  padding: var(--s2) var(--s3) var(--s2) 0;
+  border-bottom: 1px solid var(--gris-filet);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-main thead th {
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-bottom-color: var(--encre);
+}
+
+/* Images */
+.doc-main figure { margin: var(--s6) 0; }
+.doc-main figure img { width: 100%; height: auto; border-radius: var(--rayon); }
+.doc-main figure.is-ecran img { width: min(20rem, 100%); border-radius: 0; }
+.doc-main figcaption { margin-top: var(--s2); font-size: var(--fs-xs); color: #4a4a55; }
+
+/* Fiche persona (traduite depuis l'image du dossier original) */
+.doc-persona {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s4) 0;
+  padding: var(--s4) 0;
+  border-top: 1px solid var(--encre);
+  border-bottom: 1px solid var(--gris-filet);
+  font-size: var(--fs-s);
+}
+.doc-persona__nom { font-size: var(--fs-m); font-weight: 700; color: var(--accent, var(--encre)); }
+.doc-persona__nom span { font-size: var(--fs-s); font-weight: 400; font-style: italic; color: var(--encre); }
+.doc-persona__titre { font-weight: 700; }
+.doc-persona p + p { margin-top: var(--s1); }
+
+/* Benchmark : mêmes 3 couleurs que l'original (vert / jaune / rouge), éclaircies pour garder
+   un texte noir lisible (AA). Le mot (Good / Average / Poor) reste écrit : la couleur ne porte pas seule l'information. */
+.doc-bench td { padding-left: var(--s2); }
+.doc-bench .is-bon     { background: #d9ead3; }
+.doc-bench .is-moyen   { background: #fff2cc; }
+.doc-bench .is-mauvais { background: #f4cccc; }
+
+/* Écran annoté + liste numérotée, côte à côte sur grand écran */
+.doc-ecran { margin: var(--s4) 0 var(--s6); }
+.doc-ecran figure { margin: var(--s4) 0; }
+@media (min-width: 48em) {
+  .doc-ecran { display: grid; grid-template-columns: 16rem 1fr; gap: var(--s6); align-items: start; }
+  .doc-ecran figure { margin: 0; }
+  .doc-ecran > p { order: 2; }
+}
+
+@media print {
+  .doc-nav, .skip-link { display: none; }
+  .doc-main { width: auto; margin: 0; }
+  .doc-main h2 { break-after: avoid; }
+  .doc-main figure, .doc-main table { break-inside: avoid; }
+}

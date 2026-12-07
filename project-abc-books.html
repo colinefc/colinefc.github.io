@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC books, illustration — Coline Fernandez-Curiel</title>
+  <meta name="description" content="ABC books: illustrated alphabet books for children, unique and deeply personalised objects where every letter draws on the child's everyday life.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=11" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-abc : titre rouge foncé et fondu rosé sous la vidéo, voir css/style.css -->
+<body class="theme-abc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-taolenn.html ==========
+       Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2), voir js/main.js §6.
+       Vidéo : presentation/abc-books/ (source et marche à suivre dans LISEZMOI.md). -->
+  <header class="case-hero case-video">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <video class="case-hero__media" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             poster="img/projects/abc-books/abc-books-presentation-poster.webp"
+             aria-label="The book opens on its cover, an ABC book for Céleste, then its pages turn faster and faster from A to Z">
+        <source src="img/projects/abc-books/abc-books-presentation.webm" type="video/webm">
+        <source src="img/projects/abc-books/abc-books-presentation.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">ABC books</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Procreate</li>
+        <li>2026</li>
+      </ul>
+      <button class="case-hero__pause case-video__toggle" type="button" hidden>Pause video</button>
+    </div>
+  </header>
+
+  <!-- ========== LE LIVRE : trois mockups en colonne à gauche, le texte à droite (collant au défilement sur grand écran) ==========
+       Mise en page propre à ce projet (pas les lignes alternées de Taolenn). Mockups : presentation/abc-books/source/mockups.html.
+       Texte : traduction fidèle de la présentation du projet, rien d'ajouté. -->
+  <main id="main" class="case case-livre">
+    <div class="case-livre__texte">
+      <p>A personal project: illustrated ABC books for children, designed as unique and deeply personalised objects. This one was made for my goddaughter, as a truly personal gift. Each letter brings in elements of the child's everyday life (family, home, familiar places or objects) to create a visual world that is both playful and intimate.</p>
+      <p>This work let me explore typography in a sensitive way, blending illustration and storytelling, while developing a more personal creative approach, attentive to details.</p>
+    </div>
+
+    <ul class="case-livre__mockups" role="list" data-lightbox-group>
+      <li>
+        <figure class="work">
+          <img src="img/projects/abc-books/abc-books-mockup-1.webp" alt="Front and back covers side by side: “an ABC book for Céleste” hand-lettered in red and blue inside a starry frame, and on the back the dictionary definition of celeste, heavenly" width="1600" height="1000" loading="lazy">
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/abc-books/abc-books-mockup-2.webp" alt="The book open on the G and H spread: a girl playing the electric guitar on a pink background scattered with white stars, then a stone house covered in ivy with HOUSE painted in white letters" width="1600" height="1000" loading="lazy">
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/abc-books/abc-books-mockup-3.webp" alt="A page turning: O is for Orange on the left, the P is for Pool page lifting to reveal R is for Rice underneath" width="1600" height="1000" loading="lazy">
+        </figure>
+      </li>
+    </ul>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique à project-taolenn.html ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

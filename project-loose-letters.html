@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loose Letters, interactive type toy — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Loose Letters: type any word and play with it. The letters become physical shapes you can drag, charge and burst.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-lettres : bleu cobalt des lettres, voir css/style.css -->
+<body class="theme-lettres">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-cfc.html (image fixe) ==========
+       Capture de l'outil (loose-letters/), image dans img/projects/loose-letters/. -->
+  <header class="case-hero">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <img class="case-hero__media" src="img/projects/loose-letters/loose-letters-hero.jpg" alt="The words PLAY YOUR TYPE stacked on three lines in bold, slightly wobbly letters of cobalt, pink, orange, yellow, sky blue and off-white, on a black background scattered with tiny dots of light" width="1600" height="1000">
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Loose Letters</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>JavaScript</li>
+        <li>2026</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Texte : PREMIER JET à réécrire avec tes mots (il décrit seulement ce que fait l'outil).
+       L'outil complet est dans loose-letters/ : il tourne ici dans une iframe et s'ouvre aussi en plein écran. -->
+  <main id="main" class="case case-lettres">
+    <p class="case-intro">Loose Letters is an interactive type toy that grew out of the animated name on the home page of my portfolio. Type any word, pick a typeface and your colours, and the letters come to life: drag them around, hold one to charge it, let go to make it burst. Every word gets its own link, ready to share.</p>
+
+    <section class="case-lettres__essai" aria-labelledby="essai-titre">
+      <div class="case-lettres__tete">
+        <h2 id="essai-titre" class="case-row__title">Try it</h2>
+        <a class="pill pill--dark" href="loose-letters/index.html">Open full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+      <div class="case-lettres__cadre">
+        <iframe src="loose-letters/index.html?word=hello&amp;font=grotesk" title="Loose Letters: type a word, then drag, hold and release the letters" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <ul class="case-lettres__notes" role="list">
+      <li>
+        <h2 class="case-row__title">From typeface to shapes</h2>
+        <p>Each letter is written in a hidden canvas, then its outline is traced pixel by pixel and simplified. Any character can come alive, accents and punctuation included.</p>
+      </li>
+      <li>
+        <h2 class="case-row__title">Physics and energy</h2>
+        <p>Letters are physical bodies held by springs (Matter.js). Grab one and it gains energy: it softens, ripples, throws rays of light and passes its agitation on to its neighbours.</p>
+      </li>
+      <li>
+        <h2 class="case-row__title">Made to share</h2>
+        <p>The same word always produces the same composition, so a simple link is enough to send someone your word exactly as you saw it.</p>
+      </li>
+    </ul>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique à project-cfc.html ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

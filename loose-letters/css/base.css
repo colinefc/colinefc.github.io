@@ -1,0 +1,50 @@
+/* ===== BASE : variables, reset, typo ===== */
+
+/* Polices : dépose tes fichiers dans assets/fonts/ puis décommente.
+@font-face {
+  font-family: "FFF Acid Grotesk";
+  src: url("../assets/fonts/FFFAcidGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+*/
+
+:root {
+  --noir: #050505;
+  --blanc-casse: #efebe1;
+  --cobalt: #1f3cff;
+  --rose: #ff3e8a;
+  --orange: #ff6a1a;
+
+  --font-titre: "FFF Acid Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* DA « Lumière et encre » : la nuit, les couleurs s'additionnent comme de la lumière (screen) ;
+     le jour, elles se superposent comme de l'encre (multiply). Les sections [data-tone] redéfinissent --fusion. */
+  --fusion: screen;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--noir);
+  color: var(--blanc-casse);
+  font-family: var(--font-titre);
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--blanc-casse); outline-offset: 3px; }

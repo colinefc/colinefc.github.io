@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kpler, visual communication — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Kpler: event posters, data storytelling and graphic explorations designed within the visual identity of a maritime and trade intelligence company.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/kpler.css?v=6">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+  <script src="js/kpler.js?v=2" defer></script>
+</head>
+<!-- theme-kpler : bleu nuit et corail de la charte Kpler, voir css/kpler.css
+     Mise en page : kplerlayout.jpg (reprend celle de l'ancien portfolio). -->
+<body class="theme-kpler">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : image fixe, logo kpler au centre, disciplines en bas à gauche, outils et année à droite ==========
+       Image et logo : presentation/kpler/ (découpés dans l'affiche APAC, rien de redessiné). -->
+  <header class="case-hero kpler-hero">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <!-- Image décorative (alt vide) : les cercles de l'affiche APAC, présentée plus bas avec sa description -->
+      <img class="case-hero__media" src="img/projects/kpler/kpler-hero.webp" alt="" width="1920" height="1080">
+      <h1 class="kpler-hero__logo"><img src="img/projects/kpler/kpler-logo.webp" alt="Kpler" width="599" height="203"></h1>
+    </div>
+
+    <div class="case-hero__bas kpler-hero__bas">
+      <p class="kpler-hero__cat">Visual Communication<br>Data Visualisation.</p>
+      <ul class="kpler-hero__infos" role="list" aria-label="Tools and year">
+        <li>Figma</li>
+        <li>Affinity</li>
+        <li>2026</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- TEXTES : ceux de l'ancien portfolio (js/data/projets.js), repris mot pour mot comme sur le layout. -->
+  <main id="main" class="case kpler">
+    <!-- ========== CONTEXTE (à droite) puis INTRO (à gauche) ========== -->
+    <p class="kpler-contexte"><a href="https://www.kpler.com/">Kpler</a> is a data and analytics company specialising in global trade and maritime intelligence. Its platform provides real-time insights into commodity flows, vessel movements and international markets, helping businesses make informed decisions.</p>
+
+    <p class="kpler-intro">This project brings together a series of visual communication materials developed around Kpler, exploring different formats and approaches — from event communication to data storytelling and graphic experimentation.</p>
+
+    <!-- ========== APAC : deux affiches + légende en bas à droite, titre centré dessous ==========
+         La version claire apparaît au survol, ou avec le bouton (tactile, clavier) : js/kpler.js §1.
+         La 2e image est cachée aux lecteurs d'écran (aria-hidden) : le bouton annonce la version affichée. -->
+    <section class="kpler-apac" aria-labelledby="apac-title">
+      <ul class="kpler-apac__affiches" role="list">
+        <li class="kpler-2v">
+          <figure class="work">
+            <img src="img/projects/kpler/kpler-apac-1.webp" alt="APAC Insight Forum 2026 poster, dark version: a grid of textured coral circles on a midnight blue background, with 2026 set inside the circles" width="1600" height="2263" loading="lazy">
+            <img class="kpler-2v__b" src="img/projects/kpler/kpler-apac-2.webp" alt="APAC Insight Forum 2026 poster, light version: coral circles on a pale background, with apac insight forum set vertically in large coral type" width="1600" height="2263" loading="lazy" aria-hidden="true">
+            <figcaption><span class="work__title">Circles</span><span class="work__desc">Dark version</span></figcaption>
+          </figure>
+          <button class="kpler-2v__btn" type="button" aria-pressed="false">Light version</button>
+        </li>
+        <li class="kpler-2v">
+          <figure class="work">
+            <img src="img/projects/kpler/kpler-apac-3.webp" alt="APAC Insight Forum 2026 poster, dark version: a map of the Asia-Pacific region with lines converging towards Singapore in a red halo" width="1600" height="2263" loading="lazy">
+            <img class="kpler-2v__b" src="img/projects/kpler/kpler-apac-4.webp" alt="APAC Insight Forum 2026 poster, light version: a pale pink map of the Asia-Pacific region with black lines converging towards Singapore" width="1600" height="2263" loading="lazy" aria-hidden="true">
+            <figcaption><span class="work__title">Map</span><span class="work__desc">Dark version</span></figcaption>
+          </figure>
+          <button class="kpler-2v__btn" type="button" aria-pressed="false">Light version</button>
+        </li>
+      </ul>
+      <p class="kpler-apac__legende">Four A4 posters designed for Kpler's APAC Insight Forum 2026 in Singapore. The work explores two distinct visual directions, each presented in a dark and a light version.</p>
+      <h2 class="kpler-apac__titre" id="apac-title">APAC Insight Forum 2026 · Singapore</h2>
+    </section>
+
+    <!-- ========== DATA STORYTELLING : bandeau gris pleine largeur ========== -->
+    <section class="kpler-suez" aria-labelledby="suez-title">
+      <h2 class="kpler-bandeau" id="suez-title"><strong>Data Storytelling <span aria-hidden="true">//</span></strong> Suez Canal Blockage · The Ripple Effect on Global Trade</h2>
+
+      <p class="kpler-intro kpler-intro--serre">A visual storytelling project exploring the impact of the 2021 Suez Canal blockage on global maritime trade.<br>The project includes two complementary formats:</p>
+
+      <!-- Data sheet à gauche (texte au-dessus), carrousel à droite (texte dessous, aligné à droite) -->
+      <div class="kpler-formats">
+        <div class="kpler-formats__texte kpler-formats__texte--sheet">
+          <h3 class="kpler-label">Data Sheet</h3>
+          <p>An A4 editorial layout bringing together key figures, data visualisation and the wider economic consequences of the incident.</p>
+        </div>
+        <figure class="work kpler-formats__sheet">
+          <img src="img/projects/kpler/kpler-datasheet.webp" alt="Kpler data sheet: Suez Canal blockage, the ripple effect on global trade" width="1600" height="2263" loading="lazy">
+        </figure>
+
+        <div class="kpler-formats__linkedin">
+          <!-- Carrousel : défilement natif (scroll-snap) + flèches, js/kpler.js §2.
+               Sans JS, les flèches restent cachées et le défilement horizontal marche quand même. -->
+          <div class="kpler-car" role="region" aria-roledescription="carousel" aria-label="LinkedIn carousel">
+            <ul class="kpler-car__piste" role="list" tabindex="0" aria-label="Slides: use the arrow keys to browse">
+              <li class="kpler-car__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <figure class="work">
+                  <img src="img/projects/kpler/kpler-linkedin-1.webp" alt="Kpler LinkedIn carousel, slide 1 of 3: What happens when 12% of global trade grinds to a halt?" width="1080" height="1350" loading="lazy">
+                </figure>
+              </li>
+              <li class="kpler-car__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <figure class="work">
+                  <img src="img/projects/kpler/kpler-linkedin-2.webp" alt="Kpler LinkedIn carousel, slide 2 of 3: key figures on the cost of the blockage, $9.6bn of trade held up per day and freight rates rising sharply" width="1080" height="1350" loading="lazy">
+                </figure>
+              </li>
+              <li class="kpler-car__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <figure class="work">
+                  <img src="img/projects/kpler/kpler-linkedin-3.webp" alt="Kpler LinkedIn carousel, slide 3 of 3: how Kpler tracks maritime activity in real time" width="1080" height="1350" loading="lazy">
+                </figure>
+              </li>
+            </ul>
+            <div class="kpler-car__nav" hidden>
+              <button class="kpler-car__btn" type="button" data-pas="-1" aria-label="Previous slide">
+                <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M23 6H1M6 1 1 6l5 5"/></svg>
+              </button>
+              <span class="kpler-car__compteur" aria-live="polite">1 / 3</span>
+              <button class="kpler-car__btn" type="button" data-pas="1" aria-label="Next slide">
+                <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M1 6h22M18 1l5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="kpler-formats__texte kpler-formats__texte--droite">
+            <h3 class="kpler-label">LinkedIn Carousel</h3>
+            <p>A three-slide post adapting the same subject into a shorter, more accessible format for social media. The visual narrative focuses on the scale of the disruption, its impact on global trade and Kpler's ability to track maritime activity in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPLORATIONS : titre à droite, trois affiches, légende dessous ========== -->
+    <section class="kpler-explorations" aria-labelledby="explorations-title">
+      <h2 class="kpler-explorations__titre" id="explorations-title">Additional Visual Explorations</h2>
+      <ul class="kpler-explorations__affiches" role="list">
+        <li>
+          <figure class="work">
+            <img src="img/projects/kpler/kpler-exploration-1.webp" alt="Experimental Kpler poster: red-tinted wind turbines and gas tanks, with the headline Real time data across LNG, onshore gas, and power markets" width="1600" height="2263" loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/kpler/kpler-exploration-2.webp" alt="Experimental Kpler poster: a dark network of connected points around a red ship, with a large Kpler logo" width="1600" height="2263" loading="lazy">
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/kpler/kpler-exploration-3.webp" alt="Experimental Kpler poster: a hand reaching towards a red satellite, with the headline Global trade intelligence at your fingertips" width="1600" height="2263" loading="lazy">
+          </figure>
+        </li>
+      </ul>
+      <div class="kpler-explorations__texte">
+        <p class="kpler-label">Graphic Experiments · Kpler</p>
+        <p>Three additional A4 poster explorations developed before gaining access to Kpler's official brand guidelines and Figma files. These more experimental compositions take a freer approach to the brand's visual universe, exploring alternative graphic directions while retaining a connection to Kpler's identity.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique aux autres pages projet ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

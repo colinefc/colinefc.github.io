@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coline Fernandez-Curiel — Designer and Illustrator</title>
+  <meta name="description" content="Portfolio of Coline Fernandez-Curiel, French illustrator and graphic designer: branding, publication design, illustration and UI/UX.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/hero-dessin.js?v=12" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=12" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!--
+    EMPLACEMENTS
+    Chaque bloc .media contient pour l'instant une image STOCK (picsum.photos) ou un placeholder SVG.
+    Pour mettre ta vraie image : remplacer seulement le src (et l'alt) de l'<img>.
+    Si un .media est vide, il s'affiche hachuré avec son étiquette data-ph.
+  -->
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="top">
+    <!--
+      FOND DU HERO : vidéo OU animation interactive. Un seul des deux dans .hero__media.
+        Vidéo : <video src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
+                (muted + playsinline : obligatoires pour la lecture automatique, surtout sur iPhone)
+        Animation (canvas, Three.js, p5.js…) : <canvas id="hero-canvas"></canvas>
+      S'il y a une vidéo, le bouton pause apparaît tout seul (js/main.js).
+      Vidéo stock actuelle : « flower.mp4 », CC0, exemples MDN.
+    -->
+    <!--
+      DESSIN ANIMÉ (prototype, formes PROVISOIRES) : js/hero-dessin.js + section « HERO : dessin » du CSS.
+        1. Chaque .trait se trace tout seul (stroke-dashoffset), dans l'ordre de --i ;
+        2. puis sa couleur (--c) apparaît ;
+        3. ensuite chaque .calque suit la souris, plus ou moins selon --prof (parallaxe).
+      Pour mettre TON dessin : exporter de Affinity un SVG au trait (des <path>, contours seulement),
+      ranger les tracés dans les <g class="calque"> (du plus loin au plus proche) et leur donner
+      class="trait" + style="--i: ordre; --c: couleur". Garder pathLength="1" sur chaque tracé.
+      Les calques débordent du cadre (x de -100 à 1700) : sinon on verrait leurs bords en bougeant.
+      Ancienne vidéo, si besoin :
+      <video src="video/hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    -->
+    <div class="media hero__media" data-ph="Hero — drawing (SVG 1600 × 900, layers)">
+      <svg class="hero__dessin" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+        <!-- Calque 1 : ciel et étoiles -->
+        <g class="calque" style="--prof: 6">
+          <rect class="ciel" x="-100" y="-100" width="1800" height="1100"/>
+          <circle class="etoile" style="--i: 0" cx="1010" cy="90"  r="2.5"/>
+          <circle class="etoile" style="--i: 1" cx="1220" cy="70"  r="2"/>
+          <circle class="etoile" style="--i: 2" cx="1530" cy="130" r="3"/>
+          <circle class="etoile" style="--i: 3" cx="880"  cy="180" r="2"/>
+          <circle class="etoile" style="--i: 4" cx="1450" cy="40"  r="2"/>
+          <circle class="etoile" style="--i: 5" cx="640"  cy="120" r="2.5"/>
+          <circle class="etoile" style="--i: 6" cx="1560" cy="300" r="2"/>
+          <circle class="etoile" style="--i: 7" cx="420"  cy="70"  r="2"/>
+          <circle class="etoile" style="--i: 8" cx="760"  cy="330" r="2"/>
+          <path class="trait" style="--i: 13; --c: var(--papier)" pathLength="1"
+                d="M960 236 963 257 984 260 963 263 960 284 957 263 936 260 957 257Z"/>
+        </g>
+
+        <!-- Calque 2 : lune et grande étoile (celle du logo) -->
+        <g class="calque" style="--prof: 12">
+          <path class="trait" style="--i: 0; --c: var(--lune)" pathLength="1"
+                d="M1360 170A160 160 0 1 1 1359.9 170Z"/>
+          <path class="trait" style="--i: 1; --c: var(--cratere)" pathLength="1"
+                d="M1300 254A26 26 0 1 1 1299.9 254Z"/>
+          <path class="trait" style="--i: 2; --c: var(--cratere)" pathLength="1"
+                d="M1415 352A38 38 0 1 1 1414.9 352Z"/>
+          <path class="trait" style="--i: 3; --c: var(--cratere)" pathLength="1"
+                d="M1390 235A15 15 0 1 1 1389.9 235Z"/>
+          <path class="trait tourne" style="--i: 4; --c: var(--papier)" pathLength="1"
+                d="M1110 110 1117.5 162.5 1170 170 1117.5 177.5 1110 230 1102.5 177.5 1050 170 1102.5 162.5Z"/>
+        </g>
+
+        <!-- Calque 3 : collines au loin -->
+        <g class="calque" style="--prof: 20">
+          <path class="trait" style="--i: 5; --c: var(--colline-loin)" pathLength="1"
+                d="M-100 600C100 540 260 560 420 590S760 520 980 560 1300 640 1480 580 1650 540 1700 560V1000H-100Z"/>
+        </g>
+
+        <!-- Calque 4 : collines proches et herbes -->
+        <g class="calque" style="--prof: 34">
+          <path class="trait" style="--i: 6; --c: var(--colline)" pathLength="1"
+                d="M-100 720C150 680 350 700 560 740S900 700 1120 690 1450 640 1700 700V1000H-100Z"/>
+          <path class="trait" style="--i: 7; --c: none" pathLength="1"
+                d="M1160 690l-8-24M1172 688l3-28M1184 686l10-22M1290 672l-6-20M1300 670l5-26"/>
+        </g>
+
+        <!-- Calque 5 : plantes au premier plan -->
+        <g class="calque" style="--prof: 60">
+          <path class="trait" style="--i: 8; --c: none" pathLength="1"
+                d="M1520 960C1510 860 1530 780 1580 700"/>
+          <path class="trait" style="--i: 9; --c: var(--feuille)" pathLength="1"
+                d="M1515 880C1460 870 1430 830 1425 800 1470 810 1505 840 1515 880Z"/>
+          <path class="trait" style="--i: 10; --c: var(--feuille)" pathLength="1"
+                d="M1522 820C1570 805 1600 770 1605 740 1560 750 1530 780 1522 820Z"/>
+          <path class="trait" style="--i: 11; --c: var(--feuille)" pathLength="1"
+                d="M1540 760C1495 745 1475 710 1475 685 1515 700 1535 725 1540 760Z"/>
+          <path class="trait" style="--i: 9; --c: none" pathLength="1"
+                d="M1420 960C1425 900 1410 850 1380 810"/>
+          <path class="trait" style="--i: 12; --c: var(--feuille)" pathLength="1"
+                d="M1415 900C1370 905 1340 880 1330 855 1370 860 1400 875 1415 900Z"/>
+        </g>
+      </svg>
+    </div>
+    <button class="hero__pause" type="button" hidden aria-pressed="false">
+      <span class="hero__pause-label">Pause animation</span>
+    </button>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <!-- LOGO : remplacer le <svg> par <img src="img/logo.svg" alt="" width="48" height="48"> -->
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero__titles">
+      <p class="hero__name">Coline Fernandez-Curiel</p>
+      <h1 class="hero__title">Designer and Illustrator</h1>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <!--
+        PORTRAIT AVEC SLIDER : dessin à gauche de la ligne, photo à droite.
+        Deux images à fond transparent (PNG ou SVG), MÊME taille et MÊME cadrage.
+      -->
+      <div class="reveal about__portrait">
+        <div class="media reveal__layer reveal__photo" data-ph="Photo — 800 × 800, transparent">
+          <img src="img/placeholder-photo.svg" alt="Photo of Coline" width="800" height="800">
+        </div>
+        <div class="media reveal__layer reveal__drawing" data-ph="Drawing — 800 × 800, transparent">
+          <img src="img/placeholder-dessin.svg" alt="Self-portrait drawing of Coline" width="800" height="800">
+        </div>
+        <div class="reveal__handle" aria-hidden="true"></div>
+        <input class="reveal__range" type="range" min="0" max="100" value="50"
+               aria-label="Drag left or right to compare my drawn self-portrait with my photo">
+      </div>
+
+      <div class="about__text">
+        <h2 class="title about__title" id="about-title">About</h2>
+        <p>Hey there, I'm Coline! I'm a French illustrator and graphic designer currently studying Multimedia and Internet at Lannion. I work across branding, publication design, typography, illustration, and UI/UX design, with a growing interest in digital experiences and visual storytelling.</p>
+        <p>I love combining my artistic universe with structure, clarity, and purposeful design. From visual identities and editorial layouts to interface design and interactive projects, I enjoy turning ideas into visuals that are both expressive and easy to understand.</p>
+        <p>Outside of design, I'm usually drawing, eating Thai food, or listening to rock and pop on loop.<br>
+        If you like what you see, feel free to reach out—I'd love to collaborate!</p>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 class="title" id="projects-title">Selected projects</h2>
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+
+      <!-- Liens des projets : remplacer les href="#" par les pages des projets -->
+      <ul class="projects__grid" role="list">
+        <li>
+          <a class="project" href="project-kpler.html">
+            <div class="media project__media">
+              <img src="img/projects/kpler/kpler-hero.webp" alt="" width="1920" height="1080" loading="lazy">
+            </div>
+            <h3 class="project__title">Kpler</h3>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="#">
+            <div class="media project__media" data-ph="Inter-Asso — 1600 × 1200 (4:3)">
+              <img src="https://picsum.photos/seed/interasso/1200/900" alt="" width="1200" height="900" loading="lazy">
+            </div>
+            <h3 class="project__title">Inter-Asso</h3>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="project-ale.html">
+            <div class="media project__media">
+              <img src="img/projects/ale/ale-cover.svg" alt="" width="1200" height="900" loading="lazy">
+            </div>
+            <h3 class="project__title">Alé</h3>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="project-abc-books.html">
+            <div class="media project__media">
+              <img src="img/projects/abc-books/abc-books-cover.webp" alt="" width="1200" height="900" loading="lazy">
+            </div>
+            <h3 class="project__title">ABC books</h3>
+          </a>
+        </li>
+      </ul>
+
+      <div class="section-foot">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY (aperçu, la page complète est gallery.html) ========== -->
+    <section class="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 class="title" id="gallery-title">Gallery <span class="title__sub">Work I've created and things that inspire me.</span></h2>
+        <a class="pill pill--dark" href="gallery.html">See more <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+
+      <!-- Même format que la page Gallery : <figure class="work"> = image + légende (survol + modale) -->
+      <ul class="gallery__grid" role="list" data-lightbox-group>
+        <li class="media gallery__item gallery__item--tall" data-ph="Gallery 1 — 3:4"><figure class="work">
+          <img src="https://picsum.photos/seed/g1/600/800" alt="" width="600" height="800" loading="lazy">
+          <figcaption><span class="work__title">Night Watch</span><span class="work__desc">Digital painting, Procreate — 2025</span></figcaption>
+        </figure></li>
+        <li class="media gallery__item gallery__item--medium" data-ph="Gallery 2 — 4:5"><figure class="work">
+          <img src="https://picsum.photos/seed/g2/640/800" alt="" width="640" height="800" loading="lazy">
+          <figcaption><span class="work__title">Hooded Mage</span><span class="work__desc">Character concept — 2025</span></figcaption>
+        </figure></li>
+        <li class="media gallery__item gallery__item--square" data-ph="Gallery 3 — 1:1"><figure class="work">
+          <img src="https://picsum.photos/seed/g3/700/700" alt="" width="700" height="700" loading="lazy">
+          <figcaption><span class="work__title">Outlaw</span><span class="work__desc">Inspiration — key art</span></figcaption>
+        </figure></li>
+        <li class="media gallery__item gallery__item--medium" data-ph="Gallery 4 — 4:5"><figure class="work">
+          <img src="https://picsum.photos/seed/g4/640/800" alt="" width="640" height="800" loading="lazy">
+          <figcaption><span class="work__title">Wasteland</span><span class="work__desc">Inspiration — concept art</span></figcaption>
+        </figure></li>
+      </ul>
+
+      <div class="section-foot section-foot--center">
+        <a class="pill pill--dark" href="gallery.html">See more <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS & SERVICES ========== -->
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 class="title" id="skills-title">Skills &amp; Services <span class="title__sub">Areas of expertise</span></h2>
+
+      <!--
+        ACCORDÉON : chaque compétence = un bouton + un panneau de description.
+        L'image de droite qui correspond porte le même data-skill que le bouton.
+        Pour ajouter une compétence : copier un <li> ET une <img>, avec un nouveau data-skill.
+      -->
+      <div class="skills__body">
+        <ul class="skills__list" role="list">
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="true" aria-controls="skill-art" data-skill="art">Art Direction</button></h3>
+            <div class="skill__panel" id="skill-art"><div><p>Defining the visual line of a project from concept to delivery: moodboards, references, art bibles and creative feedback so that every piece speaks the same language.</p></div></div>
+          </li>
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-brand" data-skill="brand">Brand Identity</button></h3>
+            <div class="skill__panel" id="skill-brand"><div><p>Logos, colour palettes, typography and guidelines: building identities that are recognisable, coherent and easy to apply across print and screen.</p></div></div>
+          </li>
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-illu" data-skill="illu">Illustration</button></h3>
+            <div class="skill__panel" id="skill-illu"><div><p>Digital painting, ink and character design for editorial, book covers and games, from rough sketches to finished artwork.</p></div></div>
+          </li>
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-ui" data-skill="ui">UI/App Design</button></h3>
+            <div class="skill__panel" id="skill-ui"><div><p>User flows, wireframes and high-fidelity interfaces in Figma, with attention to accessibility, hierarchy and design systems.</p></div></div>
+          </li>
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-web" data-skill="web">Web Design</button></h3>
+            <div class="skill__panel" id="skill-web"><div><p>Responsive websites designed and built with HTML, CSS, JavaScript, PHP and WordPress: from the mock-up to a working site.</p></div></div>
+          </li>
+          <li class="skill">
+            <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-anim" data-skill="anim">Animation Direction</button></h3>
+            <div class="skill__panel" id="skill-anim"><div><p>Storyboards, motion principles and timing: guiding animated sequences and interface micro-interactions so they feel alive and intentional.</p></div></div>
+          </li>
+        </ul>
+
+        <div class="media skills__media" data-ph="Skills visual — 1600 × 1200 (4:3)">
+          <img data-skill="art"   class="is-active" src="https://picsum.photos/seed/skill-art/1200/900"   alt="Art direction example" width="1200" height="900" loading="lazy">
+          <img data-skill="brand" src="https://picsum.photos/seed/skill-brand/1200/900" alt="Brand identity example" width="1200" height="900" loading="lazy">
+          <img data-skill="illu"  src="https://picsum.photos/seed/skill-illu/1200/900"  alt="Illustration example" width="1200" height="900" loading="lazy">
+          <img data-skill="ui"    src="https://picsum.photos/seed/skill-ui/1200/900"    alt="UI design example" width="1200" height="900" loading="lazy">
+          <img data-skill="web"   src="https://picsum.photos/seed/skill-web/1200/900"   alt="Web design example" width="1200" height="900" loading="lazy">
+          <img data-skill="anim"  src="https://picsum.photos/seed/skill-anim/1200/900"  alt="Animation direction example" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) ========== -->
+  <footer class="footer" id="contact">
+    <!-- Image du footer : elle se fond dans le blanc vers le haut (mask-image) et est assombrie pour le texte blanc -->
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <!-- Remplacer href="#" par l'URL du profil LinkedIn -->
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <!-- LOGO : même remplacement que dans la navigation -->
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

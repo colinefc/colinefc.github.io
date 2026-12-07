@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Tréma, brand launch — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Atelier Tréma: supporting the founder of a bike electrification workshop in Morlaix with a corporate video, Instagram stories and a logo. In progress.">
+  <link rel="stylesheet" href="css/style.css?v=28">
+  <script src="js/main.js?v=13" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-trema : rouge des croquis de logo, voir css/style.css -->
+<body class="theme-trema">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-pezh.html ==========
+       PROJET EN COURS (SAE 3.02 Créa IUT, sept. 2026 → printemps 2027).
+       Vidéo corporate en montage : le <div class="media"> est un emplacement hachuré.
+       Quand l'export est prêt (img/projects/ateliertrema/trema-film.mp4), remplacer le <div> par le bloc <video>
+       de project-oxxo.html (extrait muet en boucle) et afficher le bouton Pause (WCAG 2.2.2). -->
+  <header class="case-hero case-video">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <div class="case-hero__media media" data-ph="Corporate video, 16:9 — editing in progress"></div>
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Atelier Tréma</h1>
+      <!-- Outils + année : à ajuster selon ce que tu utilises vraiment -->
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Procreate</li>
+        <li>Premiere Pro</li>
+        <li>2026</li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    TEXTES : tirés du dossier SAE (ateliertrema/SAE3.02.pdf), traduits et raccourcis.
+    Le film (emplacement) → les pistes de logo (croquis) → les stories (emplacements) → crédit.
+  -->
+  <main id="main" class="case">
+    <p class="case-intro">Atelier Tréma is a workshop that will electrify, repair and customise bikes in Morlaix, opening in May 2027. Through the Créa IUT programme, our team of four supports its founder in launching the brand: a corporate video, Instagram stories and a logo. Project in progress.</p>
+
+    <!-- ========== LE FILM : emplacement 16:9 tant que le montage n'est pas fini ==========
+         À la place du <div>, coller le bloc <video class="case-film" controls …> de project-oxxo.html. -->
+    <section class="case-row case-row--accent case-row--film" aria-labelledby="film-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="film-title">The film</h2>
+        <p>Shot in Morlaix: the town's streets and hills, then the founder's workshop and two interviews. About two minutes, now in editing.</p>
+      </div>
+      <div class="case-film media" data-ph="Corporate video — coming soon"></div>
+    </section>
+
+    <!-- ========== LOGO : texte à gauche, les trois pistes dessinées à droite ==========
+         Ne pas ajouter la référence tortue de la capture : image Adobe Stock (filigrane, droits). -->
+    <section class="case-row" aria-labelledby="logo-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title case-row__title--droite" id="logo-title">Logo research</h2>
+        <p>First hand-drawn tracks. Three proposals will be presented to the founder in January.</p>
+      </div>
+      <ul class="case-row__visual case-croquis" role="list" data-lightbox-group>
+        <li>
+          <figure class="work">
+            <img src="img/projects/ateliertrema/trema-velo.webp" alt="Red crayon sketch: a bicycle whose frame draws the letters T and A, above the handwritten words atelier trema" width="1443" height="1177" loading="lazy">
+            <figcaption><span class="work__title">The frame</span><span class="work__desc">T and A drawn by the bike</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/ateliertrema/trema-lettrage.webp" alt="Red brush lettering of atelier trema on two lines, sharing one tall T, with two round dots like the diaeresis of the name" width="1351" height="958" loading="lazy">
+            <figcaption><span class="work__title">The lettering</span><span class="work__desc">Two dots for the tréma</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/ateliertrema/trema-pelican.webp" alt="Loose red line sketch of a bird with wide open wings riding a bicycle" width="1088" height="1025" loading="lazy">
+            <figcaption><span class="work__title">The mascot</span><span class="work__desc">A bird on a bike</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== STORIES : emplacements 9:16 ==========
+         Quand une story est prête : remplacer le <div class="media"> par
+         <figure class="work"><img src="img/projects/ateliertrema/trema-story-1.webp" alt="…" width="1080" height="1920" loading="lazy"><figcaption>…</figcaption></figure>
+         (ou une <video muted playsinline loop> si la story est animée). -->
+    <section class="case-row case-row--inverse" aria-labelledby="stories-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="stories-title">Stories</h2>
+        <p>Short vertical formats to show the steps of an electrification and bring people to the workshop.</p>
+      </div>
+      <ul class="case-row__visual case-stories" role="list">
+        <li><div class="media" data-ph="Story 1 — coming soon"></div></li>
+        <li><div class="media" data-ph="Story 2 — coming soon"></div></li>
+        <li><div class="media" data-ph="Story 3 — coming soon"></div></li>
+      </ul>
+    </section>
+
+    <!-- ========== CRÉDIT ========== -->
+    <div class="case-liens">
+      <p class="case-credit">Made with Célia, Maé and Nora, for Atelier Tréma and Créa IUT Lannion</p>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

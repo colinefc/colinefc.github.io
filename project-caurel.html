@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caurel, tourism promotion plan — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Caurel: tourism promotion plan for a village on Lake Guerlédan, in central Brittany. New logo, tourism posters, map and bilingual communication strategy.">
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-caurel : vert forêt et bleu du lac, les couleurs du nouveau logo, voir css/style.css -->
+<body class="theme-caurel">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-alwf.html ==========
+       Sources : caurel/ (fichiers d'origine), images optimisées dans img/projects/caurel/. -->
+  <header class="case-hero">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <img class="case-hero__media" src="img/projects/caurel/caurel-cover.webp" alt="Lake Guerlédan seen from above at dusk: a small boat draws a curved wake on the still water between wooded hills" width="1557" height="556">
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Caurel</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Procreate</li>
+        <li>2025</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Même layout que project-alwf.html : texte collant à gauche, images à droite sur grand écran.
+       Légende au survol et agrandissement au clic (js/lightbox.js). -->
+  <main id="main" class="case case-caurel">
+    <div class="case-caurel__texte">
+      <p>Tourism promotion plan for Caurel, a small village on Lake Guerlédan, in central Brittany. The goal: make the village visible online, especially to British and Irish retirees looking for a quiet life in the countryside.</p>
+      <p>We designed a new logo in the colours of the lake, a series of tourism posters and a map of the places to visit, along with a bilingual website and Instagram plan, local events and a budget.</p>
+
+      <!-- Palette tirée du logo : aplats, pas de dégradé -->
+      <ul class="case-caurel__palette" role="list" aria-label="Village colours">
+        <li style="--c: var(--lac)">Lake</li>
+        <li style="--c: var(--foret)">Forest</li>
+        <li style="--c: #c9e86b">Meadow</li>
+      </ul>
+
+      <p class="case-credit">With Cécile Billault and Imaya Guilloic</p>
+    </div>
+
+    <ul class="case-caurel__visuels" role="list" data-lightbox-group>
+      <li class="case-caurel__large">
+        <figure class="work">
+          <img src="img/projects/caurel/caurel-logos.webp" alt="Four hand-painted logo proposals in blue and green: a lake winding under a cloudy sky, a framed landscape above the word CAUREL in bold capitals, a blue tree line and clouds above CAUREL in brush lettering, and three strokes of sky, hills and water under a yellow sun" width="1400" height="1400" loading="lazy">
+          <figcaption><span class="work__title">New logo</span><span class="work__desc">Four proposals</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/caurel/caurel-breathe.webp" alt="Tourism poster Breathe.: a hiker walks a frosty ridge above a lake at sunrise, with white hand-drawn flowers" width="1131" height="1600" loading="lazy">
+          <figcaption><span class="work__title">Breathe.</span><span class="work__desc">Tourism poster</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/caurel/caurel-drift.webp" alt="Tourism poster Drift.: a small boat on a misty lake at dawn, with white hand-drawn flowers" width="1131" height="1600" loading="lazy">
+          <figcaption><span class="work__title">Drift.</span><span class="work__desc">Tourism poster</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/caurel/caurel-wander.webp" alt="Tourism poster Wander.: two cyclists on a path by a lake, above an aerial view of the lake shore" width="1131" height="1600" loading="lazy">
+          <figcaption><span class="work__title">Wander.</span><span class="work__desc">Tourism poster</span></figcaption>
+        </figure>
+      </li>
+      <li class="case-caurel__large">
+        <figure class="work">
+          <img src="img/projects/caurel/caurel-map.webp" alt="Map of Caurel and the north shore of Lake Guerlédan with six red pins showing photos: the church, the Camping du Lac, the Keriven woods, the Domaine de Guerlédan, the Beau Rivage restaurant and the cruise boat pier" width="1800" height="1169" loading="lazy">
+          <figcaption><span class="work__title">Places to visit</span><span class="work__desc">Map for the website</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique à project-alwf.html ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

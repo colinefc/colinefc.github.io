@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Alé — fabrication du reel</title>
+  <style>
+    @font-face {
+      font-family: "Alte Haas Grotesk";
+      src: url("/alte_haas_grotesk/AlteHaasGroteskRegular.ttf") format("truetype");
+    }
+    body { margin: 0; padding: 16px; background: #1b1b1b; color: #eee; font: 14px system-ui, sans-serif; }
+    canvas { display: block; max-width: 100%; max-height: 80vh; margin-bottom: 12px; background: #000; }
+    .ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input[type="range"] { width: 360px; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="ctrl">
+    <button id="lecture" type="button">Lecture / pause</button>
+    <input id="temps" type="range" min="0" max="7.5" step="0.01" value="0" aria-label="Temps">
+    <span id="affiche">0.00 s</span>
+    <a href="?format=16x9">16:9</a> · <a href="?format=9x16">9:16</a>
+  </div>
+
+  <script type="module">
+  /**
+   * Reel Alé (7,5 s) : montage en CUTS francs, sur un rythme régulier, comme un film de marque.
+   * Aucun fondu, aucun volet : à chaque plan, l'image change d'un coup ; dans le plan,
+   * seul un lent zoom avant (1 → 1,04) et l'ondulation des algues font vivre l'image.
+   *
+   *  0    → 1,4 s  logo jaune pâle sur vert (l'algue ondule)
+   *  1,4  → 2,6 s  les 3 autres déclinaisons, 0,4 s chacune
+   *  2,6  → 4,6 s  les 4 plantes, une par plan, fond alterné jaune pâle / vert
+   *  4,6  → 6,2 s  la gamme à plat
+   *  6,2  → 7,5 s  logo + phrase du brief
+   *
+   * Rendu : ?format=16x9 puis ?format=9x16, et rendre() dans la console. Ne pas cliquer pendant le rendu.
+   * Concepts : canvas 2D (save/translate/rotate/scale), images SVG chargées en mémoire, cut vs transition.
+   */
+  const FPS = 30, DUREE = 7.5;
+  const FORMAT = new URLSearchParams(location.search).get("format") === "9x16" ? "9x16" : "16x9";
+  const [W, H] = FORMAT === "9x16" ? [1080, 1920] : [1920, 1080];
+  const VERT = "#005249", CREME = "#f7ffbf";
+  const TEXTE = "Natural cosmetics made in the Baie de Somme";   // phrase du brief
+  const IMG = "/img/projects/ale/";
+
+  const L = FORMAT === "16x9"
+    ? { logo: 720, plante: 820, piedPlante: 960, gamme: 1480, texteY: 820, taille: 34, marge: 64 }
+    : { logo: 820, plante: 1250, piedPlante: 1640, gamme: 980, texteY: 1260, taille: 40, marge: 64 };
+
+  /* ---------- Chargement des images ---------- */
+  // Un SVG devient une image nette : on lui donne une grande taille « intrinsèque »
+  async function svgEnImage(texte, largeur = 2400) {
+    const doc = new DOMParser().parseFromString(texte, "image/svg+xml").documentElement;
+    const [, , vw, vh] = doc.getAttribute("viewBox").split(" ").map(Number);
+    doc.setAttribute("width", largeur);
+    doc.setAttribute("height", Math.round(largeur * vh / vw));
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], { type: "image/svg+xml" }));
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  }
+  const lire = async (nom) => (await fetch(IMG + nom)).text();
+
+  // Logo coupé en deux images superposables : le corps (A, é) et l'algue, pour la faire onduler seule
+  const logoTexte = await lire("ale-logo.svg");
+  async function logo(couleur) {
+    const morceau = async (garderAlgue) => {
+      const doc = new DOMParser().parseFromString(logoTexte, "image/svg+xml").documentElement;
+      doc.setAttribute("fill", couleur);
+      if (garderAlgue) [...doc.children].forEach((n) => { if (n.id !== "algue") n.remove(); });
+      else doc.querySelector("#algue").remove();
+      return svgEnImage(new XMLSerializer().serializeToString(doc));
+    };
+    return { corps: await morceau(false), algue: await morceau(true) };
+  }
+  const logos = {
+    creme: await logo(CREME), vert: await logo(VERT), noir: await logo("#000"), blanc: await logo("#fff"),
+  };
+  const plantes = {};
+  for (const nom of ["fucus", "laminaire", "varech", "salicorne"]) plantes[nom] = await svgEnImage(await lire(`ale-${nom}.svg`));
+  const gamme = new Image();
+  gamme.src = IMG + "ale-gamme-a-plat.webp";
+  await gamme.decode();
+
+  /* ---------- Les plans ---------- */
+  const PLANS = [
+    { fin: 1.4, fond: VERT,   logo: "creme" },
+    { fin: 1.8, fond: CREME,  logo: "vert" },
+    { fin: 2.2, fond: "#fff", logo: "noir" },
+    { fin: 2.6, fond: "#000", logo: "blanc" },
+    { fin: 3.1, fond: CREME,  plante: "fucus",     nom: "fucus",    texte: VERT },
+    { fin: 3.6, fond: VERT,   plante: "laminaire", nom: "kelp",     texte: CREME },
+    { fin: 4.1, fond: CREME,  plante: "varech",    nom: "wrack",    texte: VERT },
+    { fin: 4.6, fond: VERT,   plante: "salicorne", nom: "samphire", texte: CREME },
+    { fin: 6.2, fond: CREME,  gamme: true },
+    { fin: 7.5, fond: VERT,   logo: "creme", phrase: true },
+  ];
+
+  const canvas = document.getElementById("c");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  await document.fonts.load(`${L.taille}px "Alte Haas Grotesk"`);
+
+  const onde = (t, periode, amplitude) => amplitude * Math.sin(2 * Math.PI * t / periode) * Math.PI / 180;
+
+  function dessinerLogo(jeu, t) {
+    const w = L.logo, h = w * 184 / 230;
+    const x = (W - w) / 2, y = (H - h) / 2 - (FORMAT === "9x16" ? 80 : 40);
+    ctx.drawImage(jeu.corps, x, y, w, h);
+    // Pivot = pied de l'algue (≈ 226 ; 268 dans le viewBox 86 102 230 184 du logo)
+    const px = x + (226 - 86) / 230 * w, py = y + (268 - 102) / 184 * h;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(onde(t, 2.4, 2.5));
+    ctx.translate(-px, -py);
+    ctx.drawImage(jeu.algue, x, y, w, h);
+    ctx.restore();
+  }
+
+  function dessinerPlante(img, t) {
+    const h = L.plante, w = h * img.width / img.height;
+    const x = (W - w) / 2, y = L.piedPlante - h;
+    ctx.save();
+    ctx.translate(W / 2, L.piedPlante);           // pivot au pied de la plante
+    ctx.rotate(onde(t, 1.6, 2));
+    ctx.translate(-W / 2, -L.piedPlante);
+    ctx.drawImage(img, x, y, w, h);
+    ctx.restore();
+  }
+
+  function etiquette(texte, couleur, x, y, align = "left") {
+    ctx.fillStyle = couleur;
+    ctx.font = `${L.taille}px "Alte Haas Grotesk"`;
+    ctx.letterSpacing = "1px";
+    ctx.textAlign = align;
+    ctx.fillText(texte, x, y);
+  }
+
+  function dessiner(t) {
+    let debut = 0, plan = PLANS[PLANS.length - 1];
+    for (const p of PLANS) { if (t < p.fin) { plan = p; break; } debut = p.fin; }
+    const local = t - debut, part = local / (plan.fin - debut);
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = plan.fond;
+    ctx.fillRect(0, 0, W, H);
+
+    // Lent zoom avant dans chaque plan (le cut remet le zoom à 1 : c'est ce qui donne le rythme)
+    const z = 1 + .04 * part;
+    ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+
+    if (plan.logo) dessinerLogo(logos[plan.logo], t);
+    if (plan.plante) dessinerPlante(plantes[plan.plante], local);
+    if (plan.gamme) {
+      const w = L.gamme, h = w * gamme.height / gamme.width;
+      ctx.drawImage(gamme, (W - w) / 2, (H - h) / 2, w, h);
+    }
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);            // textes fixes, hors zoom
+    if (plan.nom) etiquette(plan.nom, plan.texte, L.marge, H - L.marge);
+    if (plan.phrase) etiquette(TEXTE, CREME, W / 2, L.texteY, "center");
+  }
+
+  async function enregistrer(fichier) {
+    const blob = await new Promise((ok) => canvas.toBlob(ok, "image/png"));
+    const r = await fetch("/save?file=" + encodeURIComponent(fichier), { method: "POST", body: blob });
+    if (!r.ok) throw new Error(await r.text());
+  }
+
+  /* ---------- Aperçu ---------- */
+  const curseur = document.getElementById("temps"), affiche = document.getElementById("affiche");
+  let lecture = false, bloque = false;
+  const montrer = (t) => { if (bloque) return; dessiner(t); curseur.value = t; affiche.textContent = t.toFixed(2) + " s"; };
+  curseur.addEventListener("input", () => montrer(+curseur.value));
+  document.getElementById("lecture").addEventListener("click", () => {
+    lecture = !lecture;
+    const debut = performance.now() - +curseur.value * 1000;
+    const boucle = (n) => {
+      if (!lecture) return;
+      montrer(((n - debut) / 1000) % DUREE);
+      requestAnimationFrame(boucle);
+    };
+    requestAnimationFrame(boucle);
+  });
+  montrer(+(new URLSearchParams(location.search).get("t") || 0));
+
+  /* ---------- Rendu image par image ---------- */
+  window.montrer = montrer;
+  window.etat = { fait: 0, total: Math.round(DUREE * FPS), fini: false, erreur: null };
+  window.rendre = async () => {
+    lecture = false; bloque = true;                // l'aperçu ne doit pas redessiner pendant le rendu
+    try {
+      for (let f = 0; f < etat.total; f++) {
+        dessiner(f / FPS);
+        await enregistrer(`frames/${FORMAT}/${String(f).padStart(4, "0")}.png`);
+        etat.fait = f + 1;
+      }
+      etat.fini = true;
+    } catch (e) { etat.erreur = String(e); }
+    bloque = false;
+  };
+  window.pret = true;
+  </script>
+</body>
+</html>

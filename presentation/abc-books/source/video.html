@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>ABC books — vidéo</title>
+  <style>
+    body { margin: 0; background: #d9d9e2; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: min(100vw, 1600px); height: auto; margin: 0 auto; }
+    .barre { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; }
+    input[type=range] { width: 50vw; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" width="1920" height="1080"></canvas>
+  <div class="barre">
+    <button id="lecture" type="button">Lecture</button>
+    <input id="temps" type="range" min="0" max="15.5" step="0.0333" value="0" aria-label="Temps">
+    <output id="affiche">0.00 s</output>
+  </div>
+
+  <script type="module">
+  /**
+   * VIDÉO ABC BOOKS — 1920 × 1080, 30 images/s, 15,5 s
+   * Le livre s'ouvre (intérieur blanc), tourne lentement A·B puis C·D, feuillette en accélérant jusqu'à Y·Z, puis signature.
+   * Le dessin du livre est dans livre.js (partagé avec mockups.html) ; ici, seulement le minutage.
+   * Rendu : `await rendre()` dans la console envoie chaque image au serveur (frames/), puis `bash encoder.sh`.
+   */
+  import { preparer, enregistrer, clamp, lerp, prog, sortie, douce, FOND, ROUGE, GRIS } from "./livre.js";
+
+  const DUREE = 15.5, FPS = 30, W = 1920, H = 1080, CY = 530;
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  const { FEUILLES, dessiner } = await preparer(ctx);
+
+  /* ---------- Storyboard : [début, durée] de chaque feuille qui tourne ---------- */
+  const TOURS = [[0.9, 1.5], [3.0, 1.2], [5.2, 1.1]];         // couverture, page blanche → A·B, → C·D (lents)
+  {
+    let debut = 6.9, ecart = .6;
+    for (let i = 3; i < 13; i++) {                              // feuilletage qui accélère (E·F → W·X)
+      TOURS.push([debut, clamp(ecart * 1.7, .55, 1)]);
+      debut += ecart;
+      ecart *= .84;
+    }
+    TOURS.push([debut + .2, 1.3]);                              // dernière feuille plus lente : on se pose sur Y·Z
+  }
+  const angle = (i, t) => (TOURS[i] ? Math.PI * douce(prog(t, TOURS[i][0], TOURS[i][0] + TOURS[i][1])) : 0);
+
+  function scene(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = FOND;
+    ctx.fillRect(0, 0, W, H);
+
+    // Intro : le livre monte doucement. Outro : il recule et laisse la place au titre.
+    const kIn = sortie(prog(t, 0, .8));
+    const kFin = douce(prog(t, 12.9, 13.9));
+    const e = lerp(1, .8, kFin);
+    ctx.globalAlpha = kIn;
+    ctx.setTransform(e, 0, 0, e, W / 2 * (1 - e), (1 - kIn) * 40 - kFin * 70 + CY * (1 - e));
+    dessiner(W / 2, CY, FEUILLES.map((_, i) => angle(i, t)));
+
+    // Signature de fin
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    const kT = sortie(prog(t, 13.4, 14.2)), kS = sortie(prog(t, 13.7, 14.5));
+    texte("ABC books", W / 2, 930 + (1 - kT) * 14, 64, 700, ROUGE, kT);
+    texte("Illustration · Typographie · 2026", W / 2, 985 + (1 - kS) * 10, 26, 400, GRIS, kS, 1);
+  }
+
+  function texte(str, x, y, taille, graisse, couleur, opacite, espacement = 0) {
+    if (opacite <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = opacite;
+    ctx.font = `${graisse} ${taille}px "Alte Haas Grotesk", Helvetica, Arial, sans-serif`;
+    ctx.fillStyle = couleur;
+    ctx.textAlign = "center";
+    ctx.letterSpacing = `${espacement}px`;
+    ctx.fillText(str, x, y);
+    ctx.restore();
+  }
+
+  /* ---------- Aperçu ---------- */
+  const curseur = document.getElementById("temps"), affiche = document.getElementById("affiche");
+  let lecture = false, debut = 0;
+  const montrer = (t) => { scene(t); curseur.value = t; affiche.textContent = t.toFixed(2) + " s"; };
+  curseur.addEventListener("input", () => montrer(+curseur.value));
+  document.getElementById("lecture").addEventListener("click", () => {
+    lecture = !lecture;
+    debut = performance.now() - +curseur.value * 1000;
+    const boucle = (n) => {
+      if (!lecture) return;
+      let t = (n - debut) / 1000;
+      if (t > DUREE) { t = 0; debut = n; }
+      montrer(t);
+      requestAnimationFrame(boucle);
+    };
+    requestAnimationFrame(boucle);
+  });
+  montrer(+(new URLSearchParams(location.search).get("t") || 0));
+
+  /* ---------- Rendu image par image (appelé depuis la console) ----------
+     JPEG qualité 0,95 : visuellement sans perte, ~6× plus léger que le PNG sur des illustrations très colorées */
+  window.scene = montrer;
+  window.etat = { fait: 0, total: Math.round(DUREE * FPS), fini: false, erreur: null };
+  window.rendre = async () => {
+    try {
+      for (let f = 0; f < etat.total; f++) {
+        scene(f / FPS);
+        await enregistrer(canvas, `frames/${String(f).padStart(4, "0")}.jpg`, "image/jpeg", .95);
+        etat.fait = f + 1;
+      }
+      etat.fini = true;
+    } catch (e) { etat.erreur = String(e); }
+  };
+  window.pret = true;
+  </script>
+</body>
+</html>

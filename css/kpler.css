@@ -1,0 +1,249 @@
+/* =========================================================
+   PAGE PROJET KPLER (project-kpler.html)
+   Complète css/style.css (« PAGE PROJET »), comme css/ale.css.
+   Mise en page : kplerlayout.jpg. Projet corporate : sobre, aux couleurs de la charte Kpler.
+   Concepts : variables CSS, CSS Grid (zones nommées, alignements), aspect-ratio,
+   scroll-snap, position absolute centrée avec inset + margin auto.
+   ========================================================= */
+
+/* ---------- Couleurs de la charte Kpler ----------
+   Le corail (#f0443d) n'a que 3,6:1 sur blanc : trop faible pour du texte (AA = 4,5:1).
+   Le texte reste donc foncé ; le corail ne sert qu'au logo, posé sur le bleu nuit (contraste suffisant). */
+.theme-kpler {
+  --kpler-nuit: #1c262f;
+  --kpler-corail: #f0443d;
+  --kpler-gris: #ececec;                 /* bandeau « Data Storytelling » */
+  --accent: var(--kpler-nuit);
+}
+
+/* =========================================================
+   HERO : logo au centre de l'image, disciplines à gauche, outils + année à droite
+   ========================================================= */
+.kpler-hero__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+}
+.kpler-hero__logo img { width: clamp(6rem, 22vw, 20rem); height: auto; }
+
+/* Mobile : textes sous l'image, foncés sur blanc */
+.kpler-hero__bas {
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--encre);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.kpler-hero__infos { display: flex; gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 48em) {
+  /* Grand écran : textes blancs posés sur le bas de l'image (bleu nuit, 15:1).
+     Pas de voile blanc ici : le bas de l'image est volontairement vide. */
+  .kpler-hero .case-hero__frame::after { display: none; }
+  .kpler-hero__bas { color: var(--papier); }
+  .kpler-hero__infos { gap: var(--s6); }
+}
+
+/* =========================================================
+   CORPS DE PAGE
+   ========================================================= */
+.kpler {
+  display: grid;
+  gap: var(--s8);
+  padding-top: var(--s5);
+  font-size: var(--fs-m);
+}
+.kpler > :not(.kpler-suez),
+.kpler-suez > :not(.kpler-bandeau) {
+  /* Marge latérale : la gouttière, ou ce qu'il faut pour centrer 90rem de contenu.
+     (Un % de padding se calcule sur la largeur du parent : ici toute la page.) */
+  --bord: max(var(--gouttiere), (100% - var(--contenu)) / 2 + var(--gouttiere));
+  padding-inline: var(--bord);
+}
+
+/* Contexte : bloc de 40rem max, calé à droite, texte aligné à droite */
+/* (aligné à droite seulement sur grand écran : sur mobile, un long texte à droite se lit mal) */
+.kpler .kpler-contexte { padding-left: max(var(--bord), 100% - var(--bord) - 40rem); }
+@media (min-width: 48em) { .kpler-contexte { text-align: right; } }
+.kpler-contexte a { color: inherit; text-underline-offset: .2em; }
+
+/* Intro : bloc de 46rem max, à gauche */
+.kpler .kpler-intro { padding-right: max(var(--bord), 100% - var(--bord) - 46rem); }
+.kpler-intro--serre { margin-top: var(--s5); }
+
+/* Petits titres en gras (Data Sheet, LinkedIn Carousel, Graphic Experiments) */
+.kpler-label { margin: 0; font-size: var(--fs-s); font-weight: 700; }
+.kpler-formats__texte p,
+.kpler-explorations__texte p:not(.kpler-label) { font-size: var(--fs-s); }
+
+/* ---------- APAC : deux affiches + légende en bas à droite ; titre centré sous les affiches ---------- */
+.kpler-apac {
+  display: grid;
+  gap: var(--s4);
+}
+.kpler-apac__affiches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kpler-apac__legende { max-width: 18rem; font-size: var(--fs-s); }
+.kpler-apac__titre { font-size: var(--fs-m); font-weight: 700; text-align: center; }
+
+@media (min-width: 48em) {
+  .kpler-apac {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    column-gap: var(--s4);
+  }
+  .kpler-apac__affiches { grid-column: 1; }
+  .kpler-apac__legende { grid-column: 2; align-self: end; }
+  .kpler-apac__titre { grid-column: 1; margin-top: var(--s5); }
+}
+
+/* ---------- Bandeau gris pleine largeur ---------- */
+.kpler-bandeau {
+  padding: var(--s6) max(var(--gouttiere), (100% - var(--contenu)) / 2 + var(--gouttiere));
+  background: var(--kpler-gris);
+  font-size: var(--fs-l);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.kpler-bandeau strong { font-weight: 700; margin-right: .3em; }
+
+/* ---------- Data sheet + carrousel ----------
+   Mobile : empilés. Grand écran : data sheet à gauche (texte au-dessus),
+   carrousel à droite, aligné sur le haut de la data sheet, texte dessous aligné à droite. */
+.kpler-formats {
+  display: grid;
+  gap: var(--s5);
+  margin-top: var(--s7);
+}
+.kpler-formats__texte { display: grid; gap: var(--s1); max-width: 22rem; }
+.kpler-formats .work img { height: auto; }
+.kpler-formats__linkedin { display: grid; gap: var(--s4); }
+
+@media (min-width: 48em) {
+  .kpler-formats {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 1.5fr) minmax(0, 3.8fr);
+    grid-template-areas:
+      "texte  .  .       "
+      "sheet  .  linkedin";
+    row-gap: var(--s3);
+    align-items: start;
+  }
+  .kpler-formats__texte--sheet { grid-area: texte; }
+  .kpler-formats__sheet { grid-area: sheet; }
+  .kpler-formats__linkedin { grid-area: linkedin; }
+  .kpler-formats__texte--droite { justify-self: end; text-align: right; }
+}
+
+/* ---------- Explorations : titre à droite, 3 affiches, légende dessous ---------- */
+.kpler-explorations { display: grid; gap: var(--s5); }
+.kpler-explorations__titre { justify-self: end; font-size: var(--fs-l); font-weight: 700; }
+.kpler-explorations__affiches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kpler-explorations__affiches .work img { height: auto; }
+.kpler-explorations__texte { display: grid; gap: var(--s1); max-width: 60rem; }
+@media (min-width: 48em) {
+  .kpler-explorations__affiches { gap: var(--s6); padding-inline: var(--s5); }
+  .kpler-explorations__texte { padding-inline: var(--s5); }
+}
+
+/* =========================================================
+   COMPOSANTS (js/kpler.js)
+   ========================================================= */
+
+/* ---------- Affiches à deux versions (§1) ----------
+   La version claire est posée sur la sombre et apparaît en fondu. */
+.kpler-2v { display: grid; gap: var(--s2); justify-items: start; }
+.kpler-2v .work { width: 100%; height: auto; }
+.kpler-2v .work img { height: auto; }
+.kpler-2v .work .kpler-2v__b {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;                 /* le survol reste sur la figure */
+  transition: opacity .6s ease;
+}
+.kpler-2v.is-alt .kpler-2v__b { opacity: 1; }
+/* Pas de zoom ici : ni agrandissement au clic (js/lightbox.js n'est pas chargé), ni grossissement au survol */
+.kpler .work:hover img { scale: none; }
+.kpler-2v .work figcaption { z-index: 1; }
+
+/* Bouton texte souligné, comme « Pause video » des autres pages */
+.kpler-2v__btn {
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+.kpler-2v__btn[aria-pressed="true"] { text-decoration-thickness: 2px; }
+
+/* ---------- Carrousel LinkedIn (§2) ----------
+   Défilement natif avec aimantation (scroll-snap) ; une diapositive = toute la largeur. */
+.kpler-car { width: 100%; }
+.kpler-car__piste {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--rayon);
+}
+.kpler-car__piste::-webkit-scrollbar { display: none; }
+.kpler-car__piste:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.kpler-car__slide { flex: 0 0 100%; scroll-snap-align: start; }
+.kpler-car__slide .work { border-radius: 0; }
+
+/* Flèches fines, sans cercle : seul le trait bouge au survol */
+.kpler-car__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+.kpler-car__nav[hidden] { display: none; }
+.kpler-car__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;                       /* cible tactile de 44 px */
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.kpler-car__btn svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  transition: translate .3s ease;
+}
+.kpler-car__btn[data-pas="-1"]:hover svg { translate: -3px 0; }
+.kpler-car__btn[data-pas="1"]:hover svg { translate: 3px 0; }
+.kpler-car__compteur { min-width: 3.5em; font-size: var(--fs-xs); text-align: center; font-variant-numeric: tabular-nums; }

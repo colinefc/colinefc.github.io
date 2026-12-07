@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Taolenn — mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=block" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 24px; background: #e9ecec; font: 14px system-ui, sans-serif; display: grid; gap: 24px; justify-items: center; }
+    canvas { max-width: 100%; height: auto; background: #fff; }
+  </style>
+</head>
+<body>
+  <script type="module">
+  /**
+   * MOCKUPS STATIQUES TAOLENN — une fonction par visuel.
+   * Les écrans sont les exports Figma à l'échelle 1 (ou moins) : jamais agrandis au-delà de leur export.
+   * Rendu : window.rendreTout() enregistre chaque visuel en PNG dans exports/mockups/png/.
+   */
+  import { charger, dessinerEcran, dessinerLogo, largeur, hauteurNative, texte, enregistrer, BLEU, ENCRE, GRIS } from "./commun.js";
+  const { ecrans, logo } = await charger();
+
+  const VISUELS = {
+    /* A. Hero (16:10, format des cartes du portfolio) : logotype + 3 écrans qui se chevauchent */
+    "taolenn-hero": [1600, 1000, (ctx, W, H) => {
+      dessinerLogo(ctx, logo, 330, H / 2 - 30, 2.9);
+      texte(ctx, "A web app for live shows", 113, H / 2 + 50, { taille: 26, couleur: GRIS });
+      texte(ctx, "in the Lannion-Trégor area", 113, H / 2 + 86, { taille: 26, couleur: GRIS });
+      const arriere = 740, avant = 860;
+      const poser = (e, cx, h, y, options) => dessinerEcran(ctx, e, cx - largeur(e, h) / 2, y, h, options);
+      poser(ecrans.carte, 830, arriere, 150);
+      poser(ecrans.fiche, 1370, arriere, 150);
+      poser(ecrans.accueil, 1100, avant, (H - avant) / 2);
+    }],
+
+    /* B. Gros plan : l'accueil à sa taille d'export, recadré par le bord ; l'anneau du logo en très grand derrière */
+    "taolenn-gros-plan": [1600, 1000, (ctx, W, H) => {
+      // L'anneau du O agrandi sert de « projecteur » : le texte se pose dans son centre blanc
+      const cx = 360, cy = 500;
+      dessinerLogo(ctx, logo, cx, cy + 5 * 17.5 * logo.rapportIcone, 17.5, { icone: 1, lettres: 0, points: 0 });
+      const e = ecrans.accueil;
+      // Téléphone à la taille d'export (1 px d'export = 1 px d'image : netteté maximale), recadré par le bord
+      dessinerEcran(ctx, e, 880, -330, hauteurNative(e), { defil: .3 });
+      texte(ctx, "Recommendations,", cx, cy - 24, { taille: 30, couleur: ENCRE, align: "center" });
+      texte(ctx, "trailer, categories:", cx, cy + 16, { taille: 30, couleur: ENCRE, align: "center" });
+      texte(ctx, "a home that knows", cx, cy + 66, { taille: 24, couleur: GRIS, align: "center" });
+      texte(ctx, "what you like.", cx, cy + 98, { taille: 24, couleur: GRIS, align: "center" });
+    }],
+
+    /* C. Parcours : les 4 écrans dans l'ordre, reliés par les points du logo */
+    "taolenn-parcours": [2400, 1000, (ctx, W, H) => {
+      const etapes = [
+        ["accueil", "A personal home"], ["carte", "Find a venue"],
+        ["fiche", "Everything to decide"], ["confirmation", "Booked"],
+      ];
+      const h = 760, y = 70, pas = 520, x0 = W / 2 - pas * 1.5;
+      etapes.forEach(([nom, titre], i) => {
+        const e = ecrans[nom], cx = x0 + i * pas;
+        dessinerEcran(ctx, e, cx - largeur(e, h) / 2, y, h);
+        texte(ctx, titre, cx, y + h + 90, { taille: 34, couleur: ENCRE, align: "center" });
+        if (i < etapes.length - 1) {                 // deux petits points entre les écrans, comme dans le logo
+          ctx.fillStyle = BLEU;
+          [-14, 14].forEach((d) => { ctx.beginPath(); ctx.arc(cx + pas / 2 + d, y + h / 2, 7, 0, Math.PI * 2); ctx.fill(); });
+        }
+      });
+    }],
+
+    /* D. Pages longues (4:5) : l'accueil et la fiche en entier, pour montrer la structure */
+    "taolenn-pages-longues": [1080, 1350, (ctx, W, H) => {
+      const lg = 250, y = 64;
+      const pleine = (e, cx) => {
+        const h = e.h * lg / e.w;
+        ctx.save();
+        ctx.shadowColor = "rgba(20, 40, 45, .12)";
+        ctx.shadowBlur = 50;
+        ctx.shadowOffsetY = 18;
+        ctx.drawImage(e.img, cx - lg / 2, y, lg, h);
+        ctx.restore();
+        return h;
+      };
+      const hA = pleine(ecrans.accueil, 380);
+      pleine(ecrans.fiche, 700);
+      dessinerLogo(ctx, logo, 380, y + hA + 90, 1.25);
+    }],
+
+    /* E. Identité (carré) : fond bleu canard, logotype blanc, un écran recadré par le bas */
+    "taolenn-identite": [1080, 1080, (ctx, W, H) => {
+      ctx.fillStyle = BLEU;
+      ctx.fillRect(0, 0, W, H);
+      dessinerLogo(ctx, logo, W / 2, 190, 3.2, { couleur: "#fff" });
+      const e = ecrans.confirmation, h = 892;
+      dessinerEcran(ctx, e, W / 2 - largeur(e, h) / 2, 330, h, { ombre: false });
+    }],
+
+    /* F. Wireframe → maquette : l'accueil en deux téléphones entiers, côte à côte (premier écran visible).
+       Hauteur = taille native du wireframe (export ×1) : aucun agrandissement. */
+    "taolenn-wireframe-maquette": [1240, 1090, (ctx, W, H) => {
+      const h = Math.min(hauteurNative(ecrans.wireframe), hauteurNative(ecrans.accueil));
+      const y = 50, ecart = 90;
+      const wf = ecrans.wireframe, mq = ecrans.accueil;
+      const total = largeur(wf, h) + ecart + largeur(mq, h);
+      const x1 = (W - total) / 2, x2 = x1 + largeur(wf, h) + ecart;
+      dessinerEcran(ctx, wf, x1, y, h);
+      dessinerEcran(ctx, mq, x2, y, h);
+      texte(ctx, "Wireframe", x1 + largeur(wf, h) / 2, y + h + 70, { taille: 30, couleur: GRIS, align: "center" });
+      texte(ctx, "Mock-up", x2 + largeur(mq, h) / 2, y + h + 70, { taille: 30, couleur: GRIS, align: "center" });
+    }],
+  };
+
+  for (const [nom, [W, H, dessiner]] of Object.entries(VISUELS)) {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H; c.id = nom;
+    document.body.append(c);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+    dessiner(ctx, W, H);
+  }
+
+  window.rendreUn = async (nom) => { await enregistrer(document.getElementById(nom), `exports/mockups/png/${nom}.png`); return "ok"; };
+  window.rendreTout = async () => {
+    for (const nom of Object.keys(VISUELS)) await enregistrer(document.getElementById(nom), `exports/mockups/png/${nom}.png`);
+    return "ok";
+  };
+  </script>
+</body>
+</html>

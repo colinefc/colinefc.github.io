@@ -1,0 +1,68 @@
+/* ===== SCÈNE ===== */
+.scene {
+  position: absolute;   /* dans .h-stage (css/home.css), collé en haut de l'écran */
+  inset: 0;
+  background: var(--noir);
+}
+
+/* Décor (grille de points, particules) derrière les formes */
+.decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;          /* le mélange des couleurs reste dans la scène */
+  touch-action: pan-y;         /* au doigt, on peut faire défiler la page vers la galerie… */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---- Formes : elles se superposent et leurs couleurs se mélangent ---- */
+.shape {
+  touch-action: none;          /* …mais glisser une lettre la déplace, sans faire défiler */
+  cursor: grab;
+  outline: none;
+  mix-blend-mode: screen;
+}
+.shape.decor { pointer-events: none; cursor: default; }
+
+/* Zone de saisie invisible, plus large que la lettre (utile pour le « I ») */
+.hit { fill: transparent; pointer-events: all; }
+.scene svg.is-dragging,
+.scene svg.is-dragging .shape { cursor: grabbing; }
+
+/* Focus clavier : contour discret autour de la forme */
+.shape:focus-visible { outline: 1px dashed var(--blanc-casse); outline-offset: 8px; }
+
+/* Couches : seul .base reçoit le pointeur. L'opacité de .tex, .grain et .echo est pilotée par morph.js */
+.tex, .grain, .echo { pointer-events: none; }
+.tex { opacity: 0; }
+
+.echo {
+  stroke: var(--blanc-casse);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- Liens entre les formes (--s : 1 = noué, 0 = délié, piloté par links.js) ---- */
+.link {
+  --s: 1;
+  stroke: var(--blanc-casse);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: calc(0.3 * var(--s));
+  transition: stroke-width 0.5s ease;
+}
+.link.is-dashed, .link.is-loose { stroke-dasharray: 3 7; }
+.link.is-active { opacity: calc(0.9 * var(--s)); stroke-width: 1.4; }

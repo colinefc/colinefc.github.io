@@ -1,0 +1,149 @@
+/* ===== LOOSE LETTERS (lettres.html) : la scène en haut, les outils en bas ===== */
+.l-body {
+  --trait: rgba(239, 235, 225, 0.25);
+  --discret: rgba(239, 235, 225, 0.62);   /* ≈ 6:1 sur --noir : AA */
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100dvh;
+}
+
+/* La scène occupe tout l'espace au-dessus des outils : les lettres ne passent jamais dessous */
+.l-stage { position: relative; min-height: 0; }
+
+.l-entete {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--discret);
+  pointer-events: none;   /* on peut attraper une lettre qui passe sous le titre… */
+}
+.l-entete a { color: var(--blanc-casse); pointer-events: auto; }   /* …mais le lien reste cliquable */
+.l-titre { font: inherit; color: var(--blanc-casse); }
+
+/* ---- Outils ---- */
+.l-outils {
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.l-champ input {
+  width: 100%;
+  padding: 4px 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--blanc-casse);
+  border-radius: 0;
+  background: none;
+  color: var(--blanc-casse);
+  font: 900 clamp(1.75rem, 6vw, 2.75rem) / 1.1 var(--font-titre);
+  text-transform: uppercase;
+}
+.l-champ input::placeholder { color: var(--discret); text-transform: none; font-weight: 400; }
+.l-champ input:focus-visible { outline: none; border-bottom-width: 3px; padding-bottom: 4px; }
+
+/* Choix de police : boutons radio natifs (clavier : flèches), chaque nom écrit dans sa police */
+.l-polices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  border: 0;
+}
+.l-polices legend {
+  float: left;            /* la légende se place dans la ligne au lieu de chevaucher la bordure */
+  margin-right: 4px;
+  color: var(--discret);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.l-police { position: relative; cursor: pointer; font-size: 1.05rem; }
+.l-police input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.l-police span { padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.l-police:hover span { border-bottom-color: var(--trait); }
+.l-police input:checked + span { border-bottom-color: var(--blanc-casse); }
+.l-police input:focus-visible + span { outline: 2px solid var(--blanc-casse); outline-offset: 4px; }
+.l-police--grotesk { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
+.l-police--didone { font-family: Didot, "Bodoni 72", "Bodoni MT", Georgia, serif; font-weight: 700; }
+.l-police--mono { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-weight: 700; }
+
+/* Police et couleurs, l'une sous l'autre */
+.l-reglages { display: grid; gap: 12px; }
+
+/* Couleurs : sélecteurs natifs (clavier et lecteurs d'écran compris), affichés en pastilles carrées */
+.l-couleurs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; }
+.l-couleurs legend {
+  float: left;
+  margin-right: 10px;
+  color: var(--discret);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.l-couleur { display: block; line-height: 0; }
+.l-couleur input {
+  width: 32px;            /* cible ≥ 24 px (WCAG 2.2, taille de cible minimale) */
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--trait);
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.l-couleur input::-webkit-color-swatch-wrapper { padding: 0; }
+.l-couleur input::-webkit-color-swatch { border: 0; }
+.l-couleur input::-moz-color-swatch { border: 0; }
+.l-couleur input:hover { border-color: var(--blanc-casse); }
+.l-couleur input:focus-visible { outline: 2px solid var(--blanc-casse); outline-offset: 2px; }
+
+/* Bouton discret, en texte souligné */
+.l-lien {
+  margin-left: 6px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--discret);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.l-lien:hover { color: var(--blanc-casse); }
+
+.l-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.l-bouton {
+  min-height: 44px;       /* cible tactile confortable */
+  padding: 10px 18px;
+  border: 1px solid var(--blanc-casse);
+  background: none;
+  color: var(--blanc-casse);
+  font: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.l-bouton:hover, .l-bouton--plein { background: var(--blanc-casse); color: var(--noir); }
+.l-bouton--plein:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--blanc-casse); }
+
+.l-aide { color: var(--discret); }
+.l-statut { margin-left: 12px; color: var(--blanc-casse); word-break: break-all; }
+
+/* ---- Écran large : une seule ligne d'outils ---- */
+@media (min-width: 900px) {
+  .l-outils {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    column-gap: 32px;
+    padding-inline: 32px;
+  }
+  .l-entete { top: 28px; left: 32px; }
+  .l-aide { grid-column: 1 / -1; }
+}

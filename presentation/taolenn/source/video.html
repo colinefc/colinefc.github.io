@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Taolenn — vidéo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=block" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #e9ecec; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: min(100vw, 1600px); height: auto; margin: 0 auto; background: #fff; }
+    .barre { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; }
+    input[type=range] { width: 50vw; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" width="1920" height="1080"></canvas>
+  <div class="barre">
+    <button id="lecture" type="button">Lecture</button>
+    <input id="temps" type="range" min="0" max="14.3" step="0.0333" value="0" aria-label="Temps">
+    <output id="affiche">0.00 s</output>
+  </div>
+
+  <script type="module">
+  /**
+   * VIDÉO TAOLENN — 1920 × 1080, 30 images/s, 14,3 s
+   * scene(t) dessine l'image au temps t (en secondes). Le storyboard validé est découpé en plans ci-dessous.
+   * Aperçu : bouton Lecture ou curseur. Rendu : window.rendre() envoie chaque image au serveur (frames/).
+   */
+  import { charger, dessinerEcran, dessinerLogo, largeur, texte, enregistrer,
+           prog, sortie, douce, lerp, BLEU, ENCRE, GRIS } from "./commun.js";
+
+  const DUREE = 14.3, FPS = 30, W = 1920, H = 1080;
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  const { ecrans, logo } = await charger();
+
+  /* ---------- Réglages de mise en page ---------- */
+  const HAUT_TEL = 860;                // hauteur des téléphones (écrans à ~95 % de leur taille d'export : aucun agrandissement)
+  const Y_TEL = (H - HAUT_TEL) / 2 + 6;
+  const X_TEL = 1150;                  // centre horizontal du téléphone actif
+  const X_TEXTE = 240;                 // colonne de texte à gauche
+  const GLISSE = 160;                  // déplacement latéral pendant les transitions
+
+  /* Les 4 écrans du parcours. entree/sortie : début de l'arrivée et du départ (s) */
+  const PLANS = [
+    { ecran: "accueil",      titre: "A personal home",       sous: "Picks based on what you watched and booked.", entree: 3.6,  depart: 6.0 },
+    { ecran: "carte",        titre: "Find a venue",          sous: "Every stage of the area, on one map.",          entree: 6.0,  depart: 7.8 },
+    { ecran: "fiche",        titre: "Everything to decide",  sous: "Prices, duration, accessibility, trailer.",     entree: 7.8,  depart: 10.6 },
+    { ecran: "confirmation", titre: "Booked",                sous: "A clear confirmation, in a few taps.",          entree: 10.6, depart: 12.4 },
+  ];
+  const T_TRANS = .7;                  // durée d'une transition entre deux écrans
+
+  function scene(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+
+    /* ---------- Forme du logo derrière l'écran 4 (dialogue identité / interface) ---------- */
+    const kAnneau = sortie(prog(t, 11.15, 12.0)) * (1 - douce(prog(t, 12.4, 12.9)));
+    if (kAnneau > 0) {
+      ctx.save();
+      ctx.globalAlpha = kAnneau;
+      ctx.translate(lerp(160, 0, kAnneau), 0);
+      // L'anneau du O, très agrandi, à moitié caché par le téléphone
+      dessinerLogo(ctx, logo, X_TEL + 150, 600, 15, { icone: 1, lettres: 0, points: 0, anneau: 1 });
+      ctx.restore();
+    }
+
+    /* ---------- Écrans ---------- */
+    PLANS.forEach((p, i) => {
+      const e = ecrans[p.ecran];
+      const w = largeur(e, HAUT_TEL);
+      // Transition en deux temps : l'écran sortant s'efface (0,45 s), le suivant arrive 0,25 s après le début
+      // → les deux téléphones ne se superposent presque pas (pas de mélange de transparences)
+      const debutIn = i === 0 ? p.entree : p.entree + .25;
+      const kIn = douce(prog(t, debutIn, debutIn + T_TRANS));
+      const kOut = douce(prog(t, p.depart, p.depart + .45));
+      const finale = i === PLANS.length - 1;
+      if (kIn <= 0 || (kOut >= 1)) return;
+
+      let dx = 0, dy = 0, echelle = 1, op = 1;
+      if (i === 0) { dy = (1 - kIn) * 60; op = kIn; }                       // 1er écran : monte doucement
+      else { dx = (1 - kIn) * GLISSE; op = kIn; }                           // les suivants arrivent de la droite
+      if (finale) { echelle = lerp(1, .94, kOut); op *= 1 - kOut; }         // dernier : s'éloigne pour l'outro
+      else { dx -= kOut * GLISSE; echelle = lerp(1, .94, kOut); op *= 1 - kOut; }
+
+      // Défilement des pages longues / léger zoom sur la carte
+      let defil = 0;
+      if (p.ecran === "accueil") defil = douce(prog(t, 4.4, 5.9)) * .5;
+      if (p.ecran === "fiche")   defil = douce(prog(t, 8.6, 10.2)) * .8;
+      if (p.ecran === "carte")   echelle *= lerp(1, 1.045, douce(prog(t, 6.7, 7.9)));
+
+      const h = HAUT_TEL * echelle;
+      const x = X_TEL + dx - largeur(e, h) / 2;
+      const y = Y_TEL + dy + (HAUT_TEL - h) / 2;
+      dessinerEcran(ctx, e, x, y, h, { defil, opacite: op });
+
+      /* Texte du plan : titre + phrase courte (pas de numéro) */
+      const tIn = sortie(prog(t, debutIn + .15, debutIn + .15 + T_TRANS));
+      const tOut = douce(prog(t, p.depart - .1, p.depart + .35));
+      const opT = tIn * (1 - tOut);
+      if (opT > 0) {
+        const yT = 470 + (1 - tIn) * 18 - tOut * 12;
+        texte(ctx, p.titre, X_TEXTE, yT + 50, { taille: 60, graisse: 400, couleur: ENCRE, opacite: opT });
+        texte(ctx, p.sous, X_TEXTE, yT + 104, { taille: 28, couleur: GRIS, opacite: opT });
+      }
+    });
+
+    /* ---------- Logo : intro → signature en haut à gauche → outro ---------- */
+    const S_GRAND = 5.2, S_COIN = 1.05;
+    const coin = { x: X_TEXTE + logo.largeur * S_COIN / 2, y: 104 };   // aligné sur la colonne de texte
+    const kCoin = douce(prog(t, 3.2, 4.0));
+    const kFin = douce(prog(t, 12.6, 13.5));
+    let s = lerp(S_GRAND, S_COIN, kCoin), cx = lerp(W / 2, coin.x, kCoin), cy = lerp(H / 2, coin.y, kCoin);
+    if (kFin > 0) { s = lerp(S_COIN, 3.4, kFin); cx = lerp(coin.x, W / 2, kFin); cy = lerp(coin.y, H / 2 - 20, kFin); }
+
+    dessinerLogo(ctx, logo, cx, cy, s, {
+      points: prog(t, 0.1, 0.6),                 // les deux points apparaissent
+      anneau: prog(t, 0.35, 1.25),               // l'anneau se trace : l'icône est formée
+      icone: 1 - douce(prog(t, 1.75, 2.6)),      // l'icône devient le O du mot, le point bas tourne vers la droite
+      lettres: prog(t, 2.15, 3.05),              // les lettres sortent du O
+    });
+
+    /* Signature de fin */
+    const kSig = sortie(prog(t, 13.1, 13.7));
+    if (kSig > 0) texte(ctx, "UX/UI design · BUT MMI · 2026", W / 2, H / 2 + 110 + (1 - kSig) * 10,
+      { taille: 26, couleur: GRIS, opacite: kSig, align: "center", espacement: 1 });
+  }
+
+  /* ---------- Aperçu ---------- */
+  const curseur = document.getElementById("temps"), affiche = document.getElementById("affiche");
+  let lecture = false, debut = 0;
+  const montrer = (t) => { scene(t); curseur.value = t; affiche.textContent = t.toFixed(2) + " s"; };
+  curseur.addEventListener("input", () => montrer(+curseur.value));
+  document.getElementById("lecture").addEventListener("click", () => {
+    lecture = !lecture;
+    debut = performance.now() - +curseur.value * 1000;
+    const boucle = (n) => {
+      if (!lecture) return;
+      let t = (n - debut) / 1000;
+      if (t > DUREE) { t = 0; debut = n; }
+      montrer(t);
+      requestAnimationFrame(boucle);
+    };
+    requestAnimationFrame(boucle);
+  });
+  montrer(+(new URLSearchParams(location.search).get("t") || 0));
+
+  /* ---------- Rendu image par image (appelé depuis la console) ---------- */
+  window.scene = montrer;
+  window.etat = { fait: 0, total: Math.round(DUREE * FPS), fini: false, erreur: null };
+  window.rendre = async () => {
+    try {
+      for (let f = 0; f < etat.total; f++) {
+        scene(f / FPS);
+        await enregistrer(canvas, `frames/${String(f).padStart(4, "0")}.png`);
+        etat.fait = f + 1;
+      }
+      etat.fini = true;
+    } catch (e) { etat.erreur = String(e); }
+  };
+  window.pret = true;
+  </script>
+</body>
+</html>

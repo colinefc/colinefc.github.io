@@ -1,0 +1,53 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-v2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765"],
+      "port": 8765
+    },
+    {
+      "name": "portfolio-v2-bis",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8770"],
+      "port": 8770
+    },
+    {
+      "name": "portfolio-v2-ter",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8771"],
+      "port": 8771
+    },
+    {
+      "name": "portfolio-v2-quater",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8772"],
+      "port": 8772
+    },
+    {
+      "name": "taolenn-render",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["presentation/taolenn/source/server.mjs"],
+      "port": 8766
+    },
+    {
+      "name": "abc-render",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["presentation/abc-books/source/server.mjs"],
+      "port": 8767
+    },
+    {
+      "name": "ale-render",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["presentation/ale/source/server.mjs"],
+      "port": 8768
+    },
+    {
+      "name": "kpler-render",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["presentation/kpler/source/server.mjs"],
+      "port": 8769
+    }
+  ]
+}

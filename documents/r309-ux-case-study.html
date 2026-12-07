@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R3.09 — Designing a web app that gathers live shows — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Full R3.09 report (BUT MMI), translated from French: exploration, ideation and generation of a web app gathering the live show venues of the LTC area.">
+  <link rel="stylesheet" href="../css/style.css?v=12">
+  <link rel="stylesheet" href="../css/document.css?v=12">
+</head>
+<!--
+  Traduction fidèle du dossier original (R3.09_MerienAinoa_FernandezCurielColine_TDB) :
+  même plan, mêmes paragraphes, mêmes images, dans le même ordre. Ne pas résumer ni réécrire.
+  Images converties en WebP dans img/projects/taolenn/dossier/ (noms d'origine conservés).
+-->
+<body class="doc theme-scenes">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="doc-nav" aria-label="Document">
+    <a href="../project-taolenn.html"><span aria-hidden="true">←</span> Back to the project</a>
+    <a href="../index.html">Coline Fernandez-Curiel</a>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <p class="doc-kicker">R3.09 Creation and interactive design</p>
+    <h1>Designing a web app that gathers live shows across the LTC area</h1>
+    <p class="doc-meta">Ainoa Merien &amp; Coline Fernandez-Curiel · MMI TDB · 2026–2027<br>
+      Translated from the original French report.</p>
+
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image12.webp" alt="Cover: a stage plunged into blue light, with performers under a large suspended structure" width="641" height="482">
+    </figure>
+
+    <nav aria-label="Contents">
+      <ol class="doc-toc">
+        <li><a href="#exploration">I) Exploration</a>
+          <ol>
+            <li><a href="#i1">I.1) Analysis of programmes and venues</a></li>
+            <li><a href="#i2">I.2) Desk research</a></li>
+            <li><a href="#i3">I.3) Benchmark and interaction principles</a></li>
+          </ol>
+        </li>
+        <li><a href="#ideation">II) Ideation</a>
+          <ol>
+            <li><a href="#ii1">II.1) User stories</a></li>
+            <li><a href="#ii2">II.2) User journey study</a></li>
+            <li><a href="#ii3">II.3) Feature list and prioritisation</a></li>
+          </ol>
+        </li>
+        <li><a href="#generation">III) Generation</a>
+          <ol>
+            <li><a href="#iii1">III.1) Wireframes</a></li>
+            <li><a href="#iii2">III.2) Mock-ups</a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- ===================== I) EXPLORATION ===================== -->
+    <h2 id="exploration">I) Exploration</h2>
+
+    <h3 id="i1">I.1) Analysis of programmes and venues</h3>
+
+    <h4>La Saison — Carré Magique</h4>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image7.webp" alt="Carré Magique website: the season's shows listed as cards with a photo, title, company and dates" width="1600" height="690" loading="lazy">
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image9.webp" alt="Contents page of the Carré Magique season brochure, shows listed month by month from September to May" width="1197" height="802" loading="lazy">
+    </figure>
+
+    <h4>La programmation — SKOPE — LTC events park</h4>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image16.webp" alt="SKOPE programme page: a show poster next to its date, venue and booking information" width="1600" height="788" loading="lazy">
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image10.webp" alt="SKOPE programme: event posters on a black background, with category filters above" width="1600" height="816" loading="lazy">
+    </figure>
+
+    <h4>An Dour Meur — shows — Plestin-les-Grèves</h4>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image4.webp" alt="An Dour Meur website: a grid of six show photos" width="1287" height="866" loading="lazy">
+    </figure>
+
+    <h4>Le Sémaphore cultural centre, Trébeurden — shows and events in the Côtes d'Armor</h4>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image5.webp" alt="Le Sémaphore website: a concert page with a banner photo, title and three columns of practical information" width="1600" height="740" loading="lazy">
+    </figure>
+
+    <h4>L'Arche and Le Sillon, show venues in Pleubian and Tréguier</h4>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image1.webp" alt="Show page “Le poids des fourmis” on the L'Arche and Le Sillon website: a photo, the date, a long description and booking details" width="580" height="854" loading="lazy">
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image11.webp" alt="L'Arche and Le Sillon programme: a calendar strip of dates above a row of show photos" width="1600" height="610" loading="lazy">
+    </figure>
+
+    <h4>Conclusion</h4>
+    <p>The examples studied show a varied cultural offer: theatre, circus, dance, music, concerts, festivals and one-off events. However, the programmes are presented on different websites, with organisations and levels of detail that vary from one venue to another.</p>
+    <p>The information available includes, in particular:</p>
+    <ul>
+      <li>the title and genre of the show;</li>
+      <li>the date and time;</li>
+      <li>the venue;</li>
+      <li>prices and booking terms;</li>
+      <li>the duration and recommended age, when this information is given;</li>
+      <li>accessibility information, sometimes presented in a dedicated section;</li>
+      <li>additional content such as photos, videos or a presentation of the artists.</li>
+    </ul>
+    <p>The cultural offer of the area is rich, but the information is scattered across several websites and presented unevenly. To compare shows or organise an outing, users have to consult different sources and sometimes look for essential information, such as prices, recommended age or accessibility.</p>
+    <p>The web app must therefore centralise events and make their information comparable. It must let users filter shows by practical criteria (date, venue, genre, age and accessibility) and offer a clear page for each event.</p>
+
+    <h3 id="i2">I.2) Desk research</h3>
+    <div class="doc-table-wrap">
+      <table>
+        <thead><tr><th scope="col">Service studied</th><th scope="col">Main role</th><th scope="col">Value for the project</th><th scope="col">Limit noted</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pass Culture</th><td>Help people, especially young people, discover cultural offers. Search and buy tickets online.</td><td>Can encourage cultural discovery among a young audience. Fully on topic. Has a personalised system.</td><td>Not all the show venues studied are listed.</td></tr>
+          <tr><th scope="row">Ticketmaster</th><td>Search and buy tickets online.</td><td>Booking journey and ticketing offer.</td><td>Does not list every venue of the area.</td></tr>
+          <tr><th scope="row">Base des lieux culturels (national database of cultural venues)</th><td>List cultural venues nationwide.</td><td>Information on venues, their addresses, contacts and fields.</td><td>Does not show the show programmes.</td></tr>
+          <tr><th scope="row">Atlas Culture</th><td>Create maps from cultural data.</td><td>Source of data and territorial context.</td><td>An information tool, not meant to search for or book a show.</td></tr>
+          <tr><th scope="row">Tourist websites and Breton agendas</th><td>Present regional outings and events.</td><td>Give visibility to local events.</td><td>Little detail and frequent redirection to the organisers' websites.</td></tr>
+          <tr><th scope="row">Sortir.eu and press agendas</th><td>Relay cultural events.</td><td>Additional sources to spot outings.</td><td>Do not list all the venues studied.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Other</strong></p>
+    <p>Newspapers: <a href="https://www.letelegramme.fr/agenda/">letelegramme.fr/agenda</a><br>
+      Tourist offices: <a href="https://www.bretagne-cotedegranitrose.com/ca-bouge/fetes-et-manifestations/">bretagne-cotedegranitrose.com</a>, <a href="https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine-de-bretagne/">tourismebretagne.com</a></p>
+
+    <h4>Conclusion</h4>
+    <p>The resources consulted complement each other well: some list venues, others publicise events and offer ticketing. This desk research gave us a broader knowledge of the culture in which this environment operates.</p>
+    <p>The complementarity of these resources broadened our view of tools that aggregate cultural venues, and so allows us to propose new features such as a map or an agenda on top of the usual ones (to find out more, see <a href="#ii3">II.3</a>).</p>
+    <p>Our project is therefore positioned as a tool that gathers shows and guides you towards the ones that suit you. It centralises events and makes them easy to browse, while letting you book a ticket inside the web app.</p>
+
+    <h3 id="i3">I.3) Benchmark and interaction principles</h3>
+    <div class="doc-table-wrap">
+      <table class="doc-bench">
+        <thead><tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col">Pass Culture</th><th scope="col">Carré Magique</th><th scope="col">TicketMaster</th><th scope="col">Breton cultural agenda</th><th scope="col">French cultural venues database</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Navigability</th><td class="is-bon">Good</td><td class="is-moyen">Average</td><td class="is-moyen">Average</td><td class="is-moyen">Average</td><td class="is-bon">Good</td></tr>
+          <tr><th scope="row">Completeness</th><td class="is-moyen">Average</td><td class="is-bon">Good</td><td class="is-moyen">Average</td><td class="is-moyen">Average</td><td class="is-moyen">Average</td></tr>
+          <tr><th scope="row">UI</th><td class="is-bon">Good</td><td class="is-bon">Good</td><td class="is-moyen">Average</td><td class="is-mauvais">Poor</td><td class="is-bon">Good</td></tr>
+          <tr><th scope="row">Features</th><td class="is-bon">Good</td><td class="is-bon">Good</td><td class="is-mauvais">Poor</td><td class="is-moyen">Average</td><td class="is-moyen">Average</td></tr>
+          <tr><th scope="row">Interactivity</th><td class="is-bon">Good</td><td class="is-bon">Good</td><td class="is-moyen">Average</td><td class="is-bon">Good</td><td class="is-bon">Good</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>What we keep: missing location map; user reviews, an artist section, accessibility of the offer, trailers, directions, favourites.</p>
+
+    <h4>Conclusion</h4>
+    <p>This benchmark confirms the value of an interface that combines event search, detailed event pages and venue location. The web app does not try to replace the venues' websites: it makes discovery and comparison easier, then directs users to the appropriate booking source.</p>
+    <p>The principles kept are therefore readability, centralised information, search by criteria, and highlighting practical and accessibility information.</p>
+
+    <!-- ===================== II) IDÉATION ===================== -->
+    <h2 id="ideation">II) Ideation</h2>
+
+    <h3 id="ii1">II.1) User stories</h3>
+    <p>The profiles of Camille and Maurice represent two complementary usage situations. Camille is familiar with digital tools and looks for detailed information. Maurice uses the service more occasionally and wants to be able to organise an outing with his grandchildren without running into any difficulty.</p>
+
+    <h4>II.1.a) User story of a site subscriber: Camille, a 22-year-old student</h4>
+    <!-- Fiche persona de l'original (image) traduite en texte -->
+    <div class="doc-persona">
+      <p class="doc-persona__nom">Camille Bréhat <span>Young student, 22</span></p>
+      <div>
+        <p class="doc-persona__titre">Profile &amp; usage</p>
+        <p>Did theatre in an amateur company during her teenage years. Has a fine knowledge of the world of live shows. Is used to buying online, especially for concerts, cinema and theatre. Lives in the town centre and has no car.</p>
+      </div>
+      <div>
+        <p class="doc-persona__titre">Needs</p>
+        <p>Is willing to create an account or become a member to get a ticket. Needs to be sure she will like the play. Only buys shows by her favourite companies. Only buys reduced-price tickets. Likes going to shows with company.</p>
+      </div>
+    </div>
+    <ul>
+      <li>As a regular user of the site, I want to access my favourites.</li>
+      <li>As a regular user of the site, I want personalised show recommendations.</li>
+      <li>As a demanding person, I want to be able to filter the show offers precisely by date, time and category.</li>
+      <li>As a regular user of the site, I want access to preview videos and photos of the show.</li>
+      <li>As a theatre lover, I want to know the team behind the show.</li>
+      <li>As a working person, I want to see the shows coming up soon.</li>
+      <li>As a student, I want to know which reduced prices I'm entitled to.</li>
+      <li>As someone in a couple, I want to know whether I can get Duo offers.</li>
+    </ul>
+
+    <h4>II.1.b) User story of an occasional visitor: a 73-year-old Breton-speaking man</h4>
+    <div class="doc-persona">
+      <p class="doc-persona__nom">Maurice Correc <span>Retired man, 73</span></p>
+      <div>
+        <p class="doc-persona__titre">Profile &amp; usage</p>
+        <p>Lives in the Trégor countryside and has a car. Has his grandchildren over every week and enjoys taking them to puppet shows every weekend. Uses shopping websites occasionally.</p>
+      </div>
+      <div>
+        <p class="doc-persona__titre">Needs</p>
+        <p>To get preferential rates thanks to how often he goes. To be sure he picks shows <strong>suited</strong> to his grandchildren. To be able to plan sessions in advance to get organised.</p>
+      </div>
+    </div>
+    <ul>
+      <li>As a grandfather, I want to be able to take my grandchildren to shows to keep our bond alive.</li>
+      <li>As an older person, I want to be able to buy a ticket very quickly, without creating an account.</li>
+      <li>As a person with reduced mobility, I want to be certain I can access a show when I book it.</li>
+      <li>As the grandparent of three grandchildren, I want to be able to filter my searches by age.</li>
+      <li>As someone not comfortable with computers, I want to search for and access my booking in a few clicks.</li>
+      <li>As a grandfather, I want to see the dates in a calendar in order to organise our outings.</li>
+      <li>As a grandfather, I want to know the total price of the tickets before booking in order to plan my budget.</li>
+      <li>As a grandfather living in the countryside, I want to see where the venue is and know the travel time in order to plan the journey.</li>
+      <li>As someone not used to booking websites, I want the steps to be clearly shown so I can book without getting lost.</li>
+    </ul>
+
+    <h3 id="ii2">II.2) User journey study</h3>
+    <p>To keep this file readable, we invite you to follow this link to discover the satisfying and unsatisfying user journeys studied as part of the user stories: <a href="https://canva.link/gcangaf139eg3tc">user journeys on Canva</a>.</p>
+    <p>The journeys show that search must let users quickly check whether a show meets their expectations. Filters, prices, recommended age, accessibility and booking terms will have to be easy to spot.</p>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image14.webp" alt="Journey 1 on the Carré Magique website, rated unsatisfying: the user looks for a show to see with her younger sister, from the home page to booking in five steps. Notes: if the user changes her mind she must find her own way back to the home page; booking redirects to another page, which feels unsafe; no direct access to purchase, which can put people off paying." width="1419" height="776" loading="lazy">
+      <figcaption>Journey 1, Carré Magique: unsatisfying (steps 1 to 5).</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image17.webp" alt="Journey 1 on Pass Culture, rated satisfying: search filtered by relevance, the chosen show, then a check of artists, accessibility, description, video preview, directions and reviews." width="1379" height="790" loading="lazy">
+      <figcaption>Journey 1, Pass Culture: satisfying (steps 1 to 3).</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image19.webp" alt="End of the Carré Magique journey: the user scrolls the menu and lands back on a catalogue, then chooses a price and goes to payment." width="1133" height="334" loading="lazy">
+      <figcaption>Journey 1, Carré Magique (steps 6 and 7).</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/projects/taolenn/dossier/image13.webp" alt="End of the Pass Culture journey: the user chooses a booking date, a time slot, then goes to payment and confirms the booking." width="1397" height="658" loading="lazy">
+      <figcaption>Journey 1, Pass Culture (steps 5 to 7).</figcaption>
+    </figure>
+
+    <h3 id="ii3">II.3) Feature list and prioritisation</h3>
+    <ol>
+      <li><strong>Personalisation and alerts (the real added value of our web app)</strong><br>
+        <em>Essential feature</em><br>
+        Shows similar to those already bought or viewed by the user are highlighted on the home page, in several sections. Users can enable push notifications to be warned that a show is coming up. And a favourites system.</li>
+      <li><strong>Search bar with advanced filters</strong><br>
+        <em>Essential feature</em><br>
+        Users can search for a show with the following filters: genre, accessibility, date, time, minimum age, venue, price.</li>
+      <li><strong>Detailed show page</strong> (genre, types of accessibility, audio description, video trailers, photo gallery, map and directions, all prices, duration, venue, artists involved)<br>
+        <em>Essential feature</em><br>
+        To meet the user need according to which a major barrier would be not liking the play, our web app gives as much information as possible, concisely and visually (icons, keywords, figures…), on the show page. The web application also offers public transport directions to the venue through Google Maps.</li>
+      <li><strong>Interactive map of the show venues</strong><br>
+        <em>Main feature</em><br>
+        Users can look for a show venue, its opening hours and the recommended events of the moment on an interactive map.</li>
+      <li><strong>Read user reviews</strong><br>
+        <em>Secondary feature</em><br>
+        On the home page as well as on the detailed page, users can read other people's reviews if they have already seen the play.</li>
+    </ol>
+
+    <!-- ===================== III) GÉNÉRATION ===================== -->
+    <h2 id="generation">III) Generation</h2>
+    <p>For this step, we drew the wireframes of the two user journeys, then created the mock-ups and the interactive prototypes. For the design, we used Google's Material 3 Design Kit to keep the graphic elements consistent. We also optimised media by reducing their size and weight so as not to slow the site down. Finally, we applied several eco-design good practices: compressing images, using suitable formats, avoiding unnecessary media and limiting the elements loaded on each page, to make the site lighter and less energy-hungry.</p>
+    <p>To limit the weight of this document and keep it readable, only a few representative screens of the user journeys are included in this file. The full structure of the wireframes, as well as all the mock-ups and the interactions of the interactive prototype, can be viewed on our Figma: <a href="https://www.figma.com/design/VLUXckZQ3mPiXzAi5bNHP8/R3.09?node-id=1-2">R3.09 on Figma</a>.</p>
+
+    <h3 id="iii1">III.1) Wireframes</h3>
+    <p>Based on the user journeys and the features identified during the ideation phase, we drew the wireframes of both journeys: that of the regular user (Camille) and that of the new user (Maurice).</p>
+    <p>This step allowed us to define the structure of the interfaces, the layout of content, the hierarchy of information and the different navigation paths. Particular attention was paid to ease of use and accessibility, to meet the habits and needs of these two profiles.</p>
+    <p>The wireframes are thus a first functional representation of the web app, used to validate the organisation and consistency of the interfaces before applying the visual identity in the mock-ups.</p>
+
+    <h4>Home page (regular user)</h4>
+    <div class="doc-ecran">
+      <figure class="is-ecran">
+        <img src="../img/projects/taolenn/dossier/image6.webp" alt="Annotated wireframe of the home page for a regular user, with six numbered areas matching the list" width="390" height="1298" loading="lazy">
+      </figure>
+      <ol>
+        <li><strong>Personalised notification</strong><br>Reminder of the upcoming show and interactive notification button.</li>
+        <li><strong>Show suggestions related to the latest tickets bought and the latest shows viewed</strong><br>A horizontal slider is used to browse this widget (a frequent pattern on mobile).</li>
+        <li><strong>Thumbnail video hosted on YouTube, leading to the teaser of a trending show</strong><br>The video plays embedded in the web app. Tapping the play button starts the video. Tapping the lower third of the card opens a show page.</li>
+        <li><strong>Shows sorted by section</strong><br>Illustrations are created for each category. They are directly clickable. The sections are:
+          <ul>
+            <li>Family: shows accessible to all ages, to share as a family.</li>
+            <li>Comedy: plays that rely on humour and funny situations to entertain the audience.</li>
+            <li>Drama: plays that tackle deep stories and sometimes difficult subjects through strong emotions.</li>
+            <li>Musical: shows that combine theatre, music, singing and dance.</li>
+            <li>Classical theatre: plays from the traditional theatre repertoire, such as the works of Molière or Racine.</li>
+            <li>Young audiences: shows designed especially for children, with stories and staging suited to their age.</li>
+          </ul>
+        </li>
+        <li><strong>Highlight of the most imminent shows</strong><br>They can be added straight to the basket or to the favourites list. Dates and duration of the show are shown.</li>
+        <li><strong>Personalised recommendations based on a particular show</strong><br>A horizontal slider is used to browse this widget (a frequent pattern on mobile).</li>
+      </ol>
+    </div>
+
+    <h4>Category page</h4>
+    <div class="doc-ecran">
+      <figure class="is-ecran">
+        <img src="../img/projects/taolenn/dossier/image3.webp" alt="Annotated wireframe of a category page, with five numbered areas matching the list" width="572" height="1454" loading="lazy">
+      </figure>
+      <ol>
+        <li><strong>Category preview</strong><br>The same visual as the one just tapped introduces the category before exploring the shows.</li>
+        <li><strong>Category explanation</strong><br>A short presentation specifies the types of shows offered and defines the category.</li>
+        <li><strong>Additional filtering by labels</strong><br>Optional selection of labels to refine the results within the category. The category the user is in is therefore already selected.</li>
+        <li><strong>Guided discovery</strong><br>Suggestions, good deals and user recommendations to guide the choice. Horizontal scrolling to browse each selection. It goes from the most personalised to the most general.</li>
+        <li><strong>Access to the other shows</strong><br>“See the 23 other shows” lets users go beyond the highlighted selections.</li>
+      </ol>
+    </div>
+
+    <h3 id="iii2">III.2) Mock-ups</h3>
+    <div class="doc-ecran">
+      <p>We chose duck blue (#30A0A6) as the main colour, combined with a dominance of white to obtain a clear and readable interface. Rounded shapes give the different elements a softer look.</p>
+      <figure class="is-ecran">
+        <img src="../img/projects/taolenn/dossier/image18.webp" alt="Mock-up of the “My bookings” page: a booking for L'Avare at Le Carré Magique, with the bottom navigation bar" width="412" height="892" loading="lazy">
+      </figure>
+    </div>
+    <div class="doc-ecran">
+      <p>The visual identity is deliberately simple, to leave room for the many show photos in the application. Since they are often very colourful, a busier graphic identity would have risked creating visual confusion.</p>
+      <figure class="is-ecran">
+        <img src="../img/projects/taolenn/dossier/image8.webp" alt="Mock-up of the Search page: a search bar, an “Explore the map” banner and venue photos to search by place" width="428" height="934" loading="lazy">
+      </figure>
+    </div>
+    <p>We also kept the Roboto typeface from Google's design system, a familiar and easy-to-read font, to make the application easy to pick up.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kpler — hero paysage</title>
+<!--
+  Adapte l'affiche APAC Insight Forum 2026 (version sombre, A4 portrait) en bannière 16:9 pour le hero de project-kpler.html.
+  Rien n'est redessiné : les cercles, le titre et les dates sont découpés dans l'export de l'affiche
+  (assets/apac1.png, 3508 × 4961) puis replacés sur une grille horizontale.
+  Mise en page (kplerlayout.jpg) : deux blocs de 2 × 3 cercles sur les bords, « 20 … 26 » en haut ;
+  le centre reste libre pour le logo (posé en HTML), le bas pour les textes. rendreLogo() exporte le logo détouré.
+
+  Export : lancer le serveur kpler-render (.claude/launch.json), ouvrir cette page, puis dans la console : rendre()
+  → presentation/kpler/exports/kpler-hero.png (puis conversion WebP, voir ../LISEZMOI.md).
+  Concepts : canvas 2D, drawImage avec découpe source, clip() sur un cercle.
+-->
+<style>
+  body { margin: 0; padding: 24px; background: #888; }
+  canvas { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="2400" height="1350"></canvas>
+<script>
+  const W = 2400, H = 1350;
+  const ctx = document.getElementById("c").getContext("2d");
+  const img = new Image();
+  img.src = "assets/apac1.png";
+
+  // Toutes les coordonnées sont en pixels de l'affiche réduite à 1600 px de large ;
+  // K les convertit vers l'export d'origine (3508 px).
+  const K = 3508 / 1600;
+  const R = 164.5;                                   // rayon d'un cercle (pas de la grille : 329 px)
+
+  // Centres des cercles dans l'affiche, mesurés sur les bords du fond bleu nuit
+  // (les rangées 3 et 4 de la grille sont décalées de 2,7 px dans l'affiche)
+  const GRILLE = {
+    x: [[226.3, 555, 883.7], [226.3, 555, 883.7], [229, 557.8, 886.4], [229, 557.8, 886.4]],
+    y: [222.7, 551.6, 880.5, 1209.4],
+  };
+  const DROITE = { x: 1382.8, y: [216.5, 543] };
+  const DATES = { x: [1375.5, 1375.5, 1381], y: [1382, 1713, 2043.6] };
+
+  // Copie le cercle centré en (sx, sy) de l'affiche vers (dx, dy) du hero
+  function cercle(sx, sy, dx, dy, r = R) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(dx, dy, r, 0, Math.PI * 2);
+    ctx.clip();
+    const m = r + 4;
+    ctx.drawImage(img, (sx - m) * K, (sy - m) * K, 2 * m * K, 2 * m * K, dx - m, dy - m, 2 * m, 2 * m);
+    ctx.restore();
+  }
+
+  // Copie un rectangle de l'affiche (x, y, l, h) vers (dx, dy) avec une échelle
+  function bloc(x, y, l, h, dx, dy, echelle = 1) {
+    ctx.drawImage(img, x * K, y * K, l * K, h * K, dx, dy, l * echelle, h * echelle);
+  }
+
+  function composer() {
+    // Fond : la couleur de l'affiche, relevée dans une zone vide
+    ctx.drawImage(img, 1590 * K, 1000 * K, 4, 4, 0, 0, W, H);
+
+    // Croix de la grille de fond (même pas que l'affiche : 215 px)
+    ctx.strokeStyle = "rgba(150, 165, 180, .55)";
+    ctx.lineWidth = 2;
+    for (let x = 155 - 215; x < W; x += 215) {
+      for (let y = 128 - 215; y < H; y += 215) {
+        ctx.beginPath();
+        ctx.moveTo(x - 9, y); ctx.lineTo(x + 9, y);
+        ctx.moveTo(x, y - 9); ctx.lineTo(x, y + 9);
+        ctx.stroke();
+      }
+    }
+
+    // Layout kplerlayout.jpg : le centre reste libre pour le logo (posé en HTML par-dessus),
+    // le bas pour les textes. Deux blocs de 2 × 3 cercles collés aux bords ;
+    // la 1re rangée se lit « 2 0 · · · 2 6 » de part et d'autre du logo.
+    const pas = 2 * R;
+    const marge = 60;
+    const y = [0, 1, 2].map((i) => marge + R + i * pas);
+    const xG = [marge + R, marge + R + pas];                 // bloc de gauche
+    const xD = [W - marge - R - pas, W - marge - R];         // bloc de droite
+    const g = (ligne, col) => [GRILLE.x[ligne][col], GRILLE.y[ligne]];   // cercle de la grille (0 = 1re ligne / colonne)
+    const R1 = [DROITE.x, DROITE.y[0]], R2 = [DROITE.x, DROITE.y[1]];
+    const gauche = [[g(0, 2), g(1, 2)], [g(0, 0), g(0, 1)], [g(1, 0), g(1, 1)]];   // « 2 0 » puis textures
+    const droite = [[g(2, 2), g(3, 2)], [g(2, 1), R1], [g(3, 0), R2]];             // « 2 6 » puis textures
+    gauche.forEach((rang, i) => rang.forEach(([sx, sy], j) => cercle(sx, sy, xG[j], y[i])));
+    droite.forEach((rang, i) => rang.forEach(([sx, sy], j) => cercle(sx, sy, xD[j], y[i])));
+  }
+
+  /* Logo kpler détouré : découpé dans l'affiche, le bleu nuit devient transparent.
+     Opacité de chaque pixel = sa distance au fond rapportée à celle du corail (bords anti-crénelés gardés). */
+  window.rendreLogo = async () => {
+    const zone = { x: 40, y: 2110, l: 310, h: 140 };       // autour du logo, en px de l'affiche réduite
+    const t = document.createElement("canvas");
+    t.width = Math.round(zone.l * K); t.height = Math.round(zone.h * K);
+    const g = t.getContext("2d");
+    g.drawImage(img, zone.x * K, zone.y * K, t.width, t.height, 0, 0, t.width, t.height);
+    const data = g.getImageData(0, 0, t.width, t.height);
+    const p = data.data;
+    const fond = [p[0], p[1], p[2]];                        // coin haut gauche : bleu nuit
+    let corail = [0, 0, 0], max = 0, box = [t.width, t.height, 0, 0];
+    for (let i = 0; i < p.length; i += 4) { const d = p[i] - fond[0]; if (d > max) { max = d; corail = [p[i], p[i + 1], p[i + 2]]; } }
+    for (let i = 0; i < p.length; i += 4) {
+      const a = Math.min(1, Math.max(0, (p[i] - fond[0]) / (corail[0] - fond[0])));
+      p[i] = corail[0]; p[i + 1] = corail[1]; p[i + 2] = corail[2]; p[i + 3] = Math.round(a * 255);
+      if (a > .5) { const x = (i / 4) % t.width, yy = Math.floor(i / 4 / t.width); box = [Math.min(box[0], x), Math.min(box[1], yy), Math.max(box[2], x), Math.max(box[3], yy)]; }
+    }
+    g.putImageData(data, 0, 0);
+    // recadrage serré (+ 4 px de marge)
+    const [x1, y1, x2, y2] = [box[0] - 4, box[1] - 4, box[2] + 5, box[3] + 5];
+    const s = document.createElement("canvas");
+    s.width = x2 - x1; s.height = y2 - y1;
+    s.getContext("2d").drawImage(t, x1, y1, s.width, s.height, 0, 0, s.width, s.height);
+    const blob = await new Promise((ok) => s.toBlob(ok, "image/png"));
+    const rep = await fetch("/save?file=exports/kpler-logo.png", { method: "POST", body: blob });
+    return { reponse: await rep.text(), taille: [s.width, s.height], corail };
+  };
+
+  window.rendre = () => new Promise((ok) => {
+    document.getElementById("c").toBlob(async (b) => {
+      const rep = await fetch("/save?file=exports/kpler-hero.png", { method: "POST", body: b });
+      ok(await rep.text());
+    }, "image/png");
+  });
+
+  img.onload = composer;
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taolenn, UX case study — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Taolenn: a mobile web app gathering every live show of the Lannion-Trégor area, from a UX audit of the existing offer to wireframes and mock-ups.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=12" defer></script>
+</head>
+<!-- theme-scenes : couleur d'accent du projet (bleu canard de l'app), voir css/style.css -->
+<body class="theme-scenes">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : la vidéo en grand, la nav et le titre posés dessus (grand écran) ==========
+       Mobile : nav, vidéo et titre empilés (une vidéo 16:9 est trop basse pour porter la nav).
+       Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2), voir js/main.js §6. -->
+  <header class="case-hero case-video">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <video class="case-hero__media" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             poster="img/projects/taolenn/taolenn-presentation-poster.webp"
+             aria-label="Presentation of the Taolenn app: the logo takes shape, then the home page, the venue map, a show page and a booking confirmation">
+        <source src="img/projects/taolenn/taolenn-presentation.webm" type="video/webm">
+        <source src="img/projects/taolenn/taolenn-presentation.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Taolenn</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Figma</li>
+        <li>2026</li>
+      </ul>
+      <button class="case-hero__pause case-video__toggle" type="button" hidden>Pause video</button>
+    </div>
+  </header>
+
+  <!--
+    TEXTES : résumés fidèles du dossier R3.09 (traduits, rien d'ajouté).
+    Les étapes alternent : texte / image, puis image / texte ; Ideation sur un bandeau bleu canard.
+  -->
+  <main id="main" class="case">
+    <p class="case-intro">A web app that gathers the live shows of the Lannion-Trégor area. We studied the existing offer, imagined the journeys of two users, then designed the wireframes and mock-ups of the app.</p>
+
+    <!-- ========== EXPLORATION : texte à gauche, image à droite ========== -->
+    <section class="case-row" aria-labelledby="exploration-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title case-row__title--droite" id="exploration-title">Exploration</h2>
+        <p>We analysed the programmes of five venues in the area, the services that list cultural venues or events, and compared five of them. The offer is rich, but scattered across several websites and presented unevenly: prices, recommended age or accessibility are often hard to find. The web app must centralise events, make them comparable and let users filter them by date, venue, genre, age and accessibility.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/taolenn/dossier/image4.webp" alt="Programme of An Dour Meur, one of the five venues analysed: a grid of six show photos" width="1287" height="866" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ========== IDEATION : bandeau bleu, image à gauche, texte blanc à droite ========== -->
+    <section class="case-row case-row--inverse case-row--bande" aria-labelledby="ideation-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="ideation-title">Ideation</h2>
+        <p>Two user stories: Camille, a 22-year-old student who knows the world of live shows well, and Maurice, 73, who wants to take his grandchildren to shows without any difficulty. Their journeys on existing websites showed that filters, prices, age, accessibility and booking terms must be easy to spot. We then ranked the features: personalisation and alerts, advanced search, a detailed show page, a map of the venues, and user reviews.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/taolenn/dossier/image14.webp" alt="User journey on the Carré Magique website, rated unsatisfying: a user looks for a show to see with her younger sister, in five annotated steps from the home page to booking" width="1419" height="776" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ========== GENERATION : wireframe + maquette à gauche, texte à droite ========== -->
+    <section class="case-generation" aria-labelledby="generation-title">
+      <div class="case-row case-row--inverse case-row--accent">
+        <div class="case-row__text case-row__text--titre-bas">
+          <h2 class="case-row__title" id="generation-title">Generation</h2>
+          <p>We drew the wireframes of both journeys, the regular user and the new user, to define the structure of the screens, the hierarchy of information and the navigation, with particular attention to ease of use and accessibility. We then applied the visual identity in the mock-ups, built with Google's Material 3 Design Kit: 41 wireframes and 51 mock-ups in all, more than 90 screens.</p>
+        </div>
+        <figure class="case-row__visual work">
+          <img src="img/projects/taolenn/taolenn-wireframe-maquette.webp" alt="The home page, as a wireframe then as a mock-up, in two phones side by side: greeting, show reminder with a notification button, recommendations and trailer" width="1240" height="1090" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="case-row case-row--accent">
+        <div class="case-row__text">
+          <p>Duck blue (#30A0A6), a dominance of white and rounded shapes: a deliberately simple identity that leaves room for the many colourful show photos. Roboto, familiar and easy to read, makes the app easy to pick up.</p>
+        </div>
+        <figure class="case-row__visual work">
+          <img src="img/projects/taolenn/taolenn-hero.webp" alt="The Taolenn logotype next to three phones: venue map, personalised home and Tartuffe show page" width="1600" height="1000" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== LIENS + CRÉDIT ========== -->
+    <div class="case-liens">
+      <a class="pill pill--dark" href="documents/r309-ux-case-study.html">Read the full report <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      <a class="pill pill--dark" href="https://www.figma.com/design/VLUXckZQ3mPiXzAi5bNHP8/R3.09?node-id=1-2">Figma file <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      <p class="case-credit">Designed with <a href="https://www.linkedin.com/in/ainoa-merien-737b75266/">Ainoa Merien</a></p>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

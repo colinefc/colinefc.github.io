@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OXXO, video ad — Coline Fernandez-Curiel</title>
+  <meta name="description" content="OXXO: the advert of a new household-appliance brand, from storyboard to shoot and edit in DaVinci Resolve, along with its visual identity.">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <script src="js/main.js?v=13" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-oxxo : orange brûlé de la charte, assombri pour le contraste, voir css/style.css -->
+<body class="theme-oxxo">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : extrait muet de la pub en boucle, nav et titre posés dessus (grand écran) ==========
+       Même fichier que la pub complète : l'extrait est choisi avec data-debut / data-fin (secondes),
+       js/main.js fait boucler ce passage. #t= dans l'URL : le navigateur démarre directement au début de l'extrait
+       (pas de fin dans #t=, sinon le navigateur met la vidéo en pause au lieu de boucler).
+       Pour changer de passage, modifie les trois valeurs ensemble.
+       Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2), voir js/main.js. -->
+  <header class="case-hero case-video">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <video class="case-hero__media" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             data-debut="24" data-fin="34"
+             aria-label="Extract from the OXXO advert, played without sound: Clara and Victor baking together">
+        <source src="img/projects/oxxo/oxxo-pub.mp4#t=24" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">OXXO</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Category and year">
+        <li>Video ad</li>
+        <li>2025</li>
+      </ul>
+      <button class="case-hero__pause case-video__toggle" type="button" hidden>Pause video</button>
+    </div>
+  </header>
+
+  <!--
+    TEXTES : résumés fidèles de la fiche mémoire (traduits, rien d'ajouté). La vidéo d'abord, la DA en un paragraphe.
+    La pub → making-of (storyboard, tournage, montage) → version verticale non tournée → identité (pile d'images dans un coin).
+  -->
+  <main id="main" class="case">
+    <p class="case-intro">OXXO is a household-appliance brand we invented as a team, starting with a hand whisk. At the heart of the project is its advert: a short film to make the brand known, show its positioning and convey its values through storytelling.</p>
+
+    <!-- ========== LA PUB : la vidéo en grand, le texte à côté ==========
+         preload="none" : la vidéo ne se télécharge qu'au clic sur lecture.
+         À FAIRE (accessibilité, WCAG 1.2.2) : ajouter des sous-titres dans un fichier .vtt
+         avec <track kind="captions" src="..." srclang="fr" label="Français">. -->
+    <section class="case-row case-row--accent case-row--film" aria-labelledby="ad-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="ad-title">The ad</h2>
+        <p>After a fight with Clara, Victor orders an OXXO whisk. When she comes home, they bake a cake together and make up. 45 seconds; we recorded the voices and slogans in French and in English, this is the French version.</p>
+      </div>
+      <video class="case-film" controls playsinline preload="none" width="1920" height="1080"
+             poster="img/projects/oxxo/oxxo-keyvisual.webp" aria-label="The OXXO advert, French version">
+        <source src="img/projects/oxxo/oxxo-pub.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="img/projects/oxxo/oxxo-pub.mp4">Download the advert (MP4)</a>.</p>
+      </video>
+    </section>
+
+    <!-- ========== MAKING-OF : texte à gauche, storyboard à droite ========== -->
+    <section class="case-row" aria-labelledby="making-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title case-row__title--droite" id="making-title">Making of</h2>
+        <p>I drew the storyboard, then took part in preparing the shoot. On set, I was in charge of sound, lighting and logistics.</p>
+        <p>I edited the advert in DaVinci Resolve, including colour grading, sound mixing and visual effects.</p>
+      </div>
+      <!-- Planche très haute : recadrée sur le haut (case-storyboard), le clic l'ouvre en entier -->
+      <figure class="case-row__visual case-storyboard work">
+        <img src="img/projects/oxxo/oxxo-storyboard.webp" alt="Pencil storyboard of the advert in 14 shots, annotated in orange with sounds and dialogue: Clara and Victor argue, Victor sighs on the sofa, orders an OXXO whisk online, greets Clara by revving it, they bake with flour, watch the cake through the oven door, share it at the table, then a product shot" width="1400" height="2399" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ========== VERSION VERTICALE (non tournée) : planche paysage à gauche, texte à droite ========== -->
+    <section class="case-row case-row--inverse" aria-labelledby="vertical-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="vertical-title">Vertical cut</h2>
+        <p>We also storyboarded a vertical version for social media, in 9:16 with quick cuts, from unboxing to the logo. It was not shot in the end.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/oxxo/oxxo-storyboard-vertical.webp" alt="Storyboard of a vertical 9:16 version in ten frames: the OXXO box falls (“Boum”), is torn open, the whisk appears (“Wow!”), whisks batter, a woman hugs it, hearts and “xoxo” over the bowl, then the logo “whisking with love”" width="1600" height="1200" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ========== IDENTITÉ : un paragraphe, les visuels empilés dans un coin ==========
+         La dernière image de la liste est au-dessus de la pile. Survol ou focus : la pile s'ouvre ;
+         clic : la lightbox enchaîne les cinq images. -->
+    <section class="case-row case-row--accent case-row--pile" aria-labelledby="brand-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title" id="brand-title">Brand</h2>
+        <p>I also designed the brand identity: a name that echoes “xoxo”, a kiss and the movement of the whisk; orange, black and cream; rounded lettering, hearts and wavy lines; then the print ads.</p>
+      </div>
+      <ul class="case-pile" role="list" data-lightbox-group>
+        <li><figure class="work"><img src="img/projects/oxxo/oxxo-charte.webp" alt="Brand guidelines: orange #ff5400 and its lighter shades, black, cream #ffedd1, the Berthold Block typeface, wavy lines and hearts" width="1622" height="852" loading="lazy"></figure></li>
+        <li><figure class="work"><img src="img/projects/oxxo/oxxo-branding.webp" alt="The OXXO logo in cream on orange and on black, in black on cream, its variant with wavy brackets and the signature “whisking with love”, and a tote bag printed with hearts" width="1624" height="902" loading="lazy"></figure></li>
+        <li><figure class="work"><img src="img/projects/oxxo/oxxo-affiche.webp" alt="Orange OXXO poster: the cream whisk in two arches, the slogan “a little xoxo in every recipe” and the logo" width="457" height="645" loading="lazy"></figure></li>
+        <li><figure class="work"><img src="img/projects/oxxo/oxxo-magazine.webp" alt="Mock-up of a woman reading a cooking magazine open on the OXXO full-page ad" width="775" height="512" loading="lazy"></figure></li>
+        <li><figure class="work"><img src="img/projects/oxxo/oxxo-keyvisual.webp" alt="OXXO key visual: the cream whisk among orange hearts, with the slogan “a little xoxo in every recipe”" width="1920" height="1080" loading="lazy"></figure></li>
+      </ul>
+    </section>
+
+    <!-- ========== CRÉDIT ==========
+         L'équipe du tournage, chacun avec son LinkedIn ou son portfolio. -->
+    <div class="case-liens">
+      <p class="case-credit">Made with <a href="https://www.linkedin.com/in/giulia-vourch-558781395/">Giulia Vourch</a>, <a href="https://www.linkedin.com/in/anna-rouillon/">Anna Rouillon</a>, <a href="https://lucarytales.github.io/portfolio/index.html">Leeloup Robert</a> and <a href="https://matheo2904.github.io/portfolio/">Mathéo</a></p>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

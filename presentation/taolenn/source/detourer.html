@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Taolenn — détourage des écrans</title>
+</head>
+<body>
+  <p>Ouvre la console et lance <code>detourer()</code>.</p>
+  <script type="module">
+  /**
+   * DÉTOURAGE DES EXPORTS FIGMA
+   * Les écrans exportés ont, dans leurs coins, le fond gris très foncé du canevas Figma (#1e1e1e, opaque) :
+   * sur une page blanche, on voit un carré noir autour de l'arrondi du téléphone.
+   * On rend ce fond transparent :
+   *  1. remplissage par diffusion (flood fill) depuis les 4 coins : tous les pixels #1e1e1e reliés au bord → transparents ;
+   *  2. bord de l'arrondi (pixels anti-crénelés, mélange de fond et de cadre gris) : on retrouve leur opacité
+   *     avec la formule du mélange  pixel = a × cadre + (1 − a) × fond  → a = (pixel − fond) / (cadre − fond).
+   * L'intérieur de l'écran n'est jamais touché : le cadre gris du téléphone le sépare du fond.
+   */
+  import { enregistrer } from "./commun.js";
+  const FICHIERS = ["accueil-habitue", "accueil-wireframe", "carte-salle", "categorie-famille",
+                    "reservation-confirmation", "spectacle-habitue", "spectacle-wireframe"];
+  const FOND = [0x1e, 0x1e, 0x1e];
+  const TOLERANCE = 14;
+
+  async function detourerUn(nom) {
+    const img = new Image();
+    img.src = `/img/projects/scenes-ltc/${nom}.png?original`;
+    await img.decode();
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const im = ctx.getImageData(0, 0, W, H), d = im.data;
+    const ecart = (i) => Math.max(Math.abs(d[i] - FOND[0]), Math.abs(d[i + 1] - FOND[1]), Math.abs(d[i + 2] - FOND[2]));
+
+    // 1. Diffusion depuis tous les pixels du bord de l'image
+    const fond = new Uint8Array(W * H);
+    const pile = [];
+    for (let x = 0; x < W; x++) pile.push(x, (H - 1) * W + x);
+    for (let y = 0; y < H; y++) pile.push(y * W, y * W + W - 1);
+    while (pile.length) {
+      const p = pile.pop();
+      if (fond[p] || ecart(p * 4) > TOLERANCE) continue;
+      fond[p] = 1;
+      const x = p % W, y = (p / W) | 0;
+      if (x > 0) pile.push(p - 1);
+      if (x < W - 1) pile.push(p + 1);
+      if (y > 0) pile.push(p - W);
+      if (y < H - 1) pile.push(p + W);
+    }
+
+    // Couleur du cadre gris, lue au milieu du bord gauche (premier pixel qui n'est pas du fond)
+    const yMil = (H / 2) | 0;
+    let xc = 0;
+    while (xc < W && fond[yMil * W + xc]) xc++;
+    const iC = (yMil * W + xc + 2) * 4;
+    const CADRE = [d[iC], d[iC + 1], d[iC + 2]];
+
+    // 2. Pixels du fond → transparents ; pixels voisins (bord anti-crénelé) → opacité recalculée
+    for (let p = 0; p < W * H; p++) {
+      const i = p * 4;
+      if (fond[p]) { d[i + 3] = 0; continue; }
+      const x = p % W, y = (p / W) | 0;
+      // bord anti-crénelé : jusqu'à 2 px du fond
+      let voisin = false;
+      for (let dy = -2; dy <= 2 && !voisin; dy++) for (let dx = -2; dx <= 2 && !voisin; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx >= 0 && yy >= 0 && xx < W && yy < H && fond[yy * W + xx]) voisin = true;
+      }
+      if (!voisin) continue;
+      const lum = (r, g, b) => r + g + b;
+      const a = Math.min(1, Math.max(0, (lum(d[i], d[i + 1], d[i + 2]) - lum(...FOND)) / (lum(...CADRE) - lum(...FOND))));
+      d[i] = CADRE[0]; d[i + 1] = CADRE[1]; d[i + 2] = CADRE[2];
+      d[i + 3] = Math.round(a * 255);
+    }
+    ctx.putImageData(im, 0, 0);
+    await enregistrer(c, `exports/ecrans-detoures/${nom}.png`);
+    return [nom, W, H, `cadre rgb(${CADRE})`];
+  }
+
+  window.detourer = async () => {
+    const r = [];
+    for (const n of FICHIERS) r.push(await detourerUn(n));
+    return r;
+  };
+  window.pret = true;
+  </script>
+</body>
+</html>

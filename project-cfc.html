@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFC editions, book covers — Coline Fernandez-Curiel</title>
+  <meta name="description" content="CFC editions: the covers of three classic books reimagined for a fictional publishing house during a timed design challenge.">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=12" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=11" defer></script>
+</head>
+<!-- theme-cfc : bleu nuit de la couverture Harpman, voir css/style.css -->
+<body class="theme-cfc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-kpler.html (image fixe, pas de bouton Pause) ==========
+       Le mockup est en 5:4 : sur grand écran il est recadré en 16:9 (haut et bas coupés).
+       Sources : cfc/ (PNG d'origine), images optimisées dans img/projects/cfc/. -->
+  <header class="case-hero">
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <img class="case-hero__media" src="img/projects/cfc/cfc-mockup.webp" alt="The three CFC editions paperbacks laid out on a grey table: To Kill a Mockingbird in pink and orange, I Who Have Never Known Men in midnight blue with coral circles, The Stranger in green and white" width="1402" height="1122">
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">CFC editions</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Illustrator</li>
+        <li>2026</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Texte : celui fourni pour le projet, rien d'ajouté.
+       Grand écran : couvertures en colonne à gauche sur fond sombre, texte collant à droite (voir .case-cfc).
+       Légende au survol et agrandissement au clic (js/lightbox.js). -->
+  <main id="main" class="case case-cfc">
+    <div class="case-cfc__texte">
+      <p>Reimagined the covers of three classic books for a fictional publishing house during a timed design challenge, creating a cohesive visual identity across the collection while respecting each story's unique character.</p>
+    </div>
+
+    <ul class="case-cfc__couvertures" role="list" data-lightbox-group>
+      <li>
+        <figure class="work">
+          <img src="img/projects/cfc/cfc-mockingbird.webp" alt="To Kill a Mockingbird cover: the title scattered in dark red, blue and orange on powder pink, above an orange rectangle where swifts fly, one of them blue" width="1600" height="2262" loading="lazy">
+          <figcaption><span class="work__title">To Kill a Mockingbird</span><span class="work__desc">Harper Lee</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/cfc/cfc-iwhnkm.webp" alt="I Who Have Never Known Men cover: the title spread across a midnight blue background between coral and blue circles, above a two-tone portrait of a woman in profile" width="1600" height="2262" loading="lazy">
+          <figcaption><span class="work__title">I Who Have Never Known Men</span><span class="work__desc">Jacqueline Harpman</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/cfc/cfc-stranger.webp" alt="The Stranger cover: a yellow sun setting on a green band at the top, and below, on white, a lone black figure walking with a long shadow" width="1600" height="2262" loading="lazy">
+          <figcaption><span class="work__title">The Stranger</span><span class="work__desc">Albert Camus</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique à project-abc-books.html ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
+        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
+        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>
