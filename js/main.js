@@ -1,11 +1,11 @@
 /**
  * Petits comportements de la page (script classique, chargé avec defer).
  *  1. Hero : bouton pause si le fond est une vidéo
- *  2. About : slider dessin / photo
+ *  2. (About : voir js/about.js)
  *  3. Skills : accordéon + image qui change
  *  4. Apparitions en fondu au défilement
  *  5. Page projet : vidéo (pause, animations réduites)
- *  6. Page projet : animation CSS (pause)
+ *  6. Page projet : flèche retour
  * Chaque bloc vérifie que ses éléments existent : le même fichier sert à toutes les pages.
  */
 
@@ -35,32 +35,47 @@
   maj();
 })();
 
-/* ---------- 2. ABOUT : slider dessin / photo ----------
-   Le vrai contrôle est un <input type="range"> invisible posé sur l'image :
-   souris, doigt ET clavier (flèches) fonctionnent sans rien coder de plus.
-   Le JS se contente de recopier sa valeur dans la variable CSS --v (de 0 à 1). */
-document.querySelectorAll(".reveal").forEach((reveal) => {
-  const range = reveal.querySelector(".reveal__range");
-  const maj = () => reveal.style.setProperty("--v", range.value / 100);
-  range.addEventListener("input", maj);
-  maj();
-});
-
-/* ---------- 3. SKILLS : accordéon + image ----------
+/* ---------- 3. SKILLS : accordéon + visuel ----------
    Un seul panneau ouvert à la fois. aria-expanded dit aux lecteurs d'écran si le panneau
-   est ouvert ; le CSS s'en sert aussi pour l'animation (pas de classe en double). */
+   est ouvert ; le CSS s'en sert aussi pour l'animation (pas de classe en double).
+   Le cadre prend la proportion du visuel actif (--ratio) : chaque image est vue entière.
+   La vidéo (Motion) ne joue que si son panneau est ouvert ; un clic la met en pause. */
 (() => {
   const boutons = [...document.querySelectorAll(".skill__btn")];
-  const images = [...document.querySelectorAll(".skills__media img[data-skill]")];
-  if (!boutons.length) return;
+  const cadre = document.querySelector(".skills__media");
+  if (!boutons.length || !cadre) return;
+  const visuels = [...cadre.querySelectorAll(":scope > [data-skill]")];
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const ratio = (el) => el.dataset.ratio || (el.getAttribute("width") / el.getAttribute("height"));
+  const montrer = (skill) => {
+    visuels.forEach((v) => {
+      const actif = v.dataset.skill === skill;
+      v.classList.toggle("is-active", actif);
+      if (actif) cadre.style.setProperty("--ratio", ratio(v));
+      if (v.tagName === "VIDEO") {
+        if (actif && !reduit) { v.currentTime = parseFloat(v.dataset.debut) || 0; v.play().catch(() => {}); }
+        else v.pause();
+      }
+    });
+  };
 
   boutons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const ouvrir = btn.getAttribute("aria-expanded") !== "true";
       boutons.forEach((b) => b.setAttribute("aria-expanded", String(b === btn && ouvrir)));
-      // L'image suit la compétence cliquée (et reste en place si on referme le panneau)
-      if (ouvrir) images.forEach((img) => img.classList.toggle("is-active", img.dataset.skill === btn.dataset.skill));
+      // Le visuel suit la compétence cliquée (et reste en place si on referme le panneau)
+      if (ouvrir) montrer(btn.dataset.skill);
     });
+  });
+  montrer(boutons.find((b) => b.getAttribute("aria-expanded") === "true")?.dataset.skill ?? boutons[0].dataset.skill);
+
+  // Vidéo : boucle sur l'extrait data-debut → data-fin ; clic = pause / lecture
+  cadre.querySelectorAll("video[data-fin]").forEach((v) => {
+    const debut = parseFloat(v.dataset.debut) || 0, fin = parseFloat(v.dataset.fin);
+    // (avant le chargement, le navigateur peut ignorer currentTime : on recale aussi si on est AVANT l'extrait)
+    v.addEventListener("timeupdate", () => { if (v.currentTime >= fin || v.currentTime < debut - 0.5) v.currentTime = debut; });
+    v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
   });
 })();
 
@@ -70,7 +85,7 @@ document.querySelectorAll(".reveal").forEach((reveal) => {
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cibles = document.querySelectorAll(
-    ".about__portrait, .about__text, .section-head, .projects__grid > li, .gallery__grid > li, .masonry > li, .skills__body, .footer__top, .case-intro, .case-row__text, .case-row__visual, .case-liens"
+    ".portrait, .about__title, .section-head, .projects__grid > li, .gallery__grid > li, .masonry > li, .skills__body, .footer__top, .case-intro, .case-row__text, .case-row__visual, .case-liens"
   );
   const io = new IntersectionObserver((entrees) => {
     entrees.forEach((e) => {
@@ -126,17 +141,16 @@ document.querySelectorAll(".case-video").forEach((bloc) => {
   maj();
 });
 
-/* ---------- 6. PAGE PROJET : animation CSS (Alé) ----------
-   Même règle que la vidéo (WCAG 2.2.2) : l'attribut data-pause sur le bloc
-   met toutes ses animations en pause (animation-play-state, voir css/ale.css).
-   Animations réduites : le CSS les supprime déjà, le bouton reste donc caché. */
-document.querySelectorAll(".case-anim").forEach((bloc) => {
-  const bouton = bloc.querySelector(".case-anim__toggle");
-  if (!bouton || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  bouton.hidden = false;
-  bouton.addEventListener("click", () => {
-    const enPause = bloc.toggleAttribute("data-pause");
-    bouton.textContent = enPause ? "Play animation" : "Pause animation";
+/* ---------- 6. PAGE PROJET : flèche retour ----------
+   Le lien mène à projects.html (sans JS, ou si on arrive d'un autre site / d'un favori).
+   Si la page précédente est sur ce site, on y retourne avec l'historique :
+   on retrouve la page où on était, à la même position de défilement. */
+document.querySelectorAll("[data-retour]").forEach((lien) => {
+  lien.addEventListener("click", (e) => {
+    const depuisLeSite = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (depuisLeSite && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
   });
 });

@@ -7,11 +7,11 @@ import { tracerLettre, POLICES } from "./trace.js";
 
 export const MAX_LETTRES = 14;
 export const MAX_MOTS = 3;
-export const MOT_PAR_DEFAUT = "PLAY";
+export const MOT_PAR_DEFAUT = "Play";
 
-/** Nettoie la saisie : majuscules, espaces réduits, 3 mots et 14 lettres au plus. */
+/** Nettoie la saisie : espaces réduits, 3 mots et 14 lettres au plus (majuscules et minuscules gardées). */
 export function nettoyer(texte) {
-  const mots = (texte || "").toUpperCase().trim().split(/\s+/).filter(Boolean).slice(0, MAX_MOTS);
+  const mots = (texte || "").trim().split(/\s+/).filter(Boolean).slice(0, MAX_MOTS);
   const out = [];
   let reste = MAX_LETTRES;
   for (const mot of mots) {
@@ -65,7 +65,7 @@ function composer(ids, ratio, rnd) {
  */
 export function construireMot(texte, police, palette, decorBase) {
   const rnd = hasard(texte + police);
-  const fonte = POLICES[police] ?? POLICES.grotesk;
+  const fonte = POLICES[police] ?? POLICES.geometric;
 
   // --- Lettres ---
   const lettres = [];

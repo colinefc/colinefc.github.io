@@ -5,8 +5,9 @@
   <title>Alé — fabrication du reel</title>
   <style>
     @font-face {
-      font-family: "Alte Haas Grotesk";
-      src: url("/alte_haas_grotesk/AlteHaasGroteskRegular.ttf") format("truetype");
+      font-family: "Geist Mono";   /* police de la marque Alé (licence OFL, voir fonts/OFL.txt) */
+      src: url("fonts/GeistMono-VariableFont_wght.ttf") format("truetype");
+      font-weight: 100 900;
     }
     body { margin: 0; padding: 16px; background: #1b1b1b; color: #eee; font: 14px system-ui, sans-serif; }
     canvas { display: block; max-width: 100%; max-height: 80vh; margin-bottom: 12px; background: #000; }
@@ -18,27 +19,28 @@
   <canvas id="c"></canvas>
   <div class="ctrl">
     <button id="lecture" type="button">Lecture / pause</button>
-    <input id="temps" type="range" min="0" max="7.5" step="0.01" value="0" aria-label="Temps">
+    <input id="temps" type="range" min="0" max="19.5" step="0.01" value="0" aria-label="Temps">
     <span id="affiche">0.00 s</span>
     <a href="?format=16x9">16:9</a> · <a href="?format=9x16">9:16</a>
   </div>
 
   <script type="module">
   /**
-   * Reel Alé (7,5 s) : montage en CUTS francs, sur un rythme régulier, comme un film de marque.
+   * Reel Alé (19,5 s) : montage en CUTS francs, sur un rythme lent et posé.
    * Aucun fondu, aucun volet : à chaque plan, l'image change d'un coup ; dans le plan,
-   * seul un lent zoom avant (1 → 1,04) et l'ondulation des algues font vivre l'image.
+   * seuls un lent zoom avant (1 → 1,03) et l'ondulation des algues font vivre l'image.
+   * Seules les versions vert / jaune pâle du logo (le noir et blanc reste un usage technique).
    *
-   *  0    → 1,4 s  logo jaune pâle sur vert (l'algue ondule)
-   *  1,4  → 2,6 s  les 3 autres déclinaisons, 0,4 s chacune
-   *  2,6  → 4,6 s  les 4 plantes, une par plan, fond alterné jaune pâle / vert
-   *  4,6  → 6,2 s  la gamme à plat
-   *  6,2  → 7,5 s  logo + phrase du brief
+   *  0     → 3,2 s   logo jaune pâle sur vert (l'algue ondule)
+   *  3,2   → 5,6 s   logo vert sur jaune pâle
+   *  5,6   → 12,8 s  les 4 plantes, 1,8 s chacune, fond alterné
+   *  12,8  → 16 s    la gamme à plat
+   *  16    → 19,5 s  logo + phrase du brief
    *
    * Rendu : ?format=16x9 puis ?format=9x16, et rendre() dans la console. Ne pas cliquer pendant le rendu.
    * Concepts : canvas 2D (save/translate/rotate/scale), images SVG chargées en mémoire, cut vs transition.
    */
-  const FPS = 30, DUREE = 7.5;
+  const FPS = 30, DUREE = 19.5;
   const FORMAT = new URLSearchParams(location.search).get("format") === "9x16" ? "9x16" : "16x9";
   const [W, H] = FORMAT === "9x16" ? [1080, 1920] : [1920, 1080];
   const VERT = "#005249", CREME = "#f7ffbf";
@@ -46,8 +48,8 @@
   const IMG = "/img/projects/ale/";
 
   const L = FORMAT === "16x9"
-    ? { logo: 720, plante: 820, piedPlante: 960, gamme: 1480, texteY: 820, taille: 34, marge: 64 }
-    : { logo: 820, plante: 1250, piedPlante: 1640, gamme: 980, texteY: 1260, taille: 40, marge: 64 };
+    ? { logo: 720, plante: 820, piedPlante: 960, gamme: 1480, texteY: 880, taille: 32, marge: 64 }
+    : { logo: 820, plante: 1250, piedPlante: 1640, gamme: 980, texteY: 1330, taille: 34, marge: 64 };
 
   /* ---------- Chargement des images ---------- */
   // Un SVG devient une image nette : on lui donne une grande taille « intrinsèque »
@@ -87,22 +89,20 @@
 
   /* ---------- Les plans ---------- */
   const PLANS = [
-    { fin: 1.4, fond: VERT,   logo: "creme" },
-    { fin: 1.8, fond: CREME,  logo: "vert" },
-    { fin: 2.2, fond: "#fff", logo: "noir" },
-    { fin: 2.6, fond: "#000", logo: "blanc" },
-    { fin: 3.1, fond: CREME,  plante: "fucus",     nom: "fucus",    texte: VERT },
-    { fin: 3.6, fond: VERT,   plante: "laminaire", nom: "kelp",     texte: CREME },
-    { fin: 4.1, fond: CREME,  plante: "varech",    nom: "wrack",    texte: VERT },
-    { fin: 4.6, fond: VERT,   plante: "salicorne", nom: "samphire", texte: CREME },
-    { fin: 6.2, fond: CREME,  gamme: true },
-    { fin: 7.5, fond: VERT,   logo: "creme", phrase: true },
+    { fin: 3.2,  fond: VERT,  logo: "creme" },
+    { fin: 5.6,  fond: CREME, logo: "vert" },
+    { fin: 7.4,  fond: CREME, plante: "fucus",     nom: "fucus",    texte: VERT },
+    { fin: 9.2,  fond: VERT,  plante: "laminaire", nom: "kelp",     texte: CREME },
+    { fin: 11.0, fond: CREME, plante: "varech",    nom: "wrack",    texte: VERT },
+    { fin: 12.8, fond: VERT,  plante: "salicorne", nom: "samphire", texte: CREME },
+    { fin: 16.0, fond: CREME, gamme: true },
+    { fin: 19.5, fond: VERT,  logo: "creme", phrase: true },
   ];
 
   const canvas = document.getElementById("c");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  await document.fonts.load(`${L.taille}px "Alte Haas Grotesk"`);
+  await document.fonts.load(`${L.taille}px "Geist Mono"`);
 
   const onde = (t, periode, amplitude) => amplitude * Math.sin(2 * Math.PI * t / periode) * Math.PI / 180;
 
@@ -114,7 +114,7 @@
     const px = x + (226 - 86) / 230 * w, py = y + (268 - 102) / 184 * h;
     ctx.save();
     ctx.translate(px, py);
-    ctx.rotate(onde(t, 2.4, 2.5));
+    ctx.rotate(onde(t, 4, 2.5));
     ctx.translate(-px, -py);
     ctx.drawImage(jeu.algue, x, y, w, h);
     ctx.restore();
@@ -125,7 +125,7 @@
     const x = (W - w) / 2, y = L.piedPlante - h;
     ctx.save();
     ctx.translate(W / 2, L.piedPlante);           // pivot au pied de la plante
-    ctx.rotate(onde(t, 1.6, 2));
+    ctx.rotate(onde(t, 3.6, 2.5));
     ctx.translate(-W / 2, -L.piedPlante);
     ctx.drawImage(img, x, y, w, h);
     ctx.restore();
@@ -133,8 +133,8 @@
 
   function etiquette(texte, couleur, x, y, align = "left") {
     ctx.fillStyle = couleur;
-    ctx.font = `${L.taille}px "Alte Haas Grotesk"`;
-    ctx.letterSpacing = "1px";
+    ctx.font = `${L.taille}px "Geist Mono"`;
+    ctx.letterSpacing = "0px";
     ctx.textAlign = align;
     ctx.fillText(texte, x, y);
   }
@@ -149,7 +149,7 @@
     ctx.fillRect(0, 0, W, H);
 
     // Lent zoom avant dans chaque plan (le cut remet le zoom à 1 : c'est ce qui donne le rythme)
-    const z = 1 + .04 * part;
+    const z = 1 + .03 * part;
     ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
 
     if (plan.logo) dessinerLogo(logos[plan.logo], t);

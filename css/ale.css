@@ -1,9 +1,9 @@
 /* =========================================================
    PAGE PROJET ALÉ (project-ale.html)
-   Mise en page d'étude de cas : infos fixes à gauche, grille d'images à droite,
-   légende courte au survol. Aplats uniquement (pas de dégradé).
-   Concepts : CSS Grid, position: sticky, aspect-ratio, object-fit,
-   @keyframes, transform-box (pivot d'un élément SVG), prefers-reduced-motion.
+   Même trame que les autres pages projet (style.css : .case-hero, .case-row),
+   avec trois différences : aucun dégradé, plus d'air entre les étapes,
+   et des blocs propres au process (logo, plantes, paires et trios d'images).
+   Concepts : CSS Grid, aspect-ratio, object-fit, transform-box, prefers-reduced-motion.
    ========================================================= */
 
 /* ---------- Couleurs (relevées dans les SVG d'Affinity) ----------
@@ -18,233 +18,94 @@
   --accent: var(--ale-vert);
 }
 
-/* ---------- En-tête : la nav du site, en encre sur blanc ---------- */
-.ale-entete { color: var(--encre); }
-.ale-entete .logo { color: var(--encre); }
+/* ---------- Hero ----------
+   Même layout que les autres pages projet (style.css, .case-hero) : vidéo plein cadre,
+   nav et titre posés dessus. Les voiles de style.css (sombre en haut, blanc en bas) gardent
+   la nav et le titre lisibles malgré les plans clairs du reel (jaune pâle, blanc). */
 
-/* ---------- Mise en page ---------- */
-.ale-page {
-  display: grid;
-  gap: var(--s6);
-  max-width: var(--contenu);
-  margin-inline: auto;
-  padding: var(--s4) var(--gouttiere) var(--s8);
-}
-
-/* Colonne d'infos */
-.ale-info {
-  display: grid;
-  gap: var(--s5);
-  align-content: start;
-  color: var(--ale-vert);
-}
-.ale-info__titre {
-  padding-bottom: var(--s3);
-  border-bottom: 1px solid currentColor;   /* filet, comme la référence ØNSK */
-  font-size: var(--fs-hero);
-  font-weight: 700;
-  line-height: .95;
-  letter-spacing: -.02em;
-}
-.ale-info__texte { max-width: 30rem; font-size: var(--fs-m); }
-.ale-info__meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--s4);
-  margin: 0;
-  font-size: var(--fs-s);
-}
-.ale-info__meta dt { text-transform: uppercase; letter-spacing: .04em; font-size: var(--fs-xs); }
-.ale-info__meta dd { margin: 0; color: var(--encre); }
-.ale-info__credits { max-width: 30rem; font-size: var(--fs-xs); color: var(--encre); opacity: .7; }
-
-/* Grille d'images : une colonne sur mobile, deux ensuite ; « --large » prend toute la largeur */
-.ale-galerie {
-  display: grid;
-  gap: var(--s2);
-}
-.ale-galerie > figure { margin: 0; }
-
-@media (min-width: 40em) {
-  .ale-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ale-tuile--large { grid-column: 1 / -1; }
+/* ---------- Très aéré : plus d'espace entre les étapes ---------- */
+.theme-ale .case-intro { padding-top: var(--s6); font-size: var(--fs-m); }
+.theme-ale .case-row { padding-block: var(--s8); }
+.theme-ale .case-row__text p { max-width: 24rem; }
+@media (min-width: 48em) {
+  .theme-ale .case-row { padding-block: var(--s9); gap: var(--s8); }
+  /* « --large » : l'image prend les deux tiers (gamme, mock-ups 3D) */
+  .theme-ale .case-row--large { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 
-@media (min-width: 64em) {
-  .ale-page { grid-template-columns: minmax(17rem, 1fr) 2.4fr; gap: var(--s7); }
-  .ale-info { position: sticky; top: var(--s5); align-self: start; }
-}
+/* ---------- Images ---------- */
+.theme-ale .case-row__visual { margin: 0; }
+.theme-ale .work { border-radius: var(--rayon); }
 
-/* ---------- Tuiles ----------
-   Paires : même format (4:5) pour que les deux images s'alignent ; grandes : 16:10. */
-.ale-galerie > .work,
-.ale-tuile {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--rayon);
-}
-.ale-galerie > .ale-tuile--large { aspect-ratio: 16 / 10; }
-
-/* Fonds des images détourées ou sur fond clair : on les montre entières (contain) */
+/* Images détourées ou sur fond clair : on les montre entières (contain) sur un aplat */
 .ale-fond--blanc { background: #fff; }
 .ale-fond--creme { background: var(--ale-creme); }
 .ale-fond--gris  { background: #c8c8c8; }  /* gris de la planche de croquis */
 .ale-fond--blanc img,
 .ale-fond--creme img,
 .ale-fond--gris img { object-fit: contain; }
-.ale-fond--creme img { padding: var(--s5); }
+.theme-ale .case-row__visual.ale-fond--creme img { padding: var(--s5); }
+
+/* Paire (croquis, pinceau → vecteur) et trio (mock-ups 3D) : cases de même format */
+.ale-duo,
+.ale-trio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  padding: 0;
+  list-style: none;
+}
+.ale-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ale-duo > *,
+.ale-duo .work { aspect-ratio: 4 / 5; }
+.ale-trio .work { aspect-ratio: 3 / 5; }
+.ale-fond--blanc.ale-recadre img { object-fit: cover; }   /* photo en paysage : recadrée sur le flacon au centre */
+.ale-duo li,
+.ale-trio li { min-width: 0; }
 
 /* Légende au survol : petite étiquette en aplat (remplace le voile dégradé de .work) */
-.theme-ale .work figcaption,
-.ale-tuile figcaption {
-  position: absolute;
+.theme-ale .work figcaption {
   inset: auto auto var(--s2) var(--s2);
-  display: grid;
-  gap: 1px;
   max-width: calc(100% - var(--s4));
   padding: var(--s1) var(--s2);
   border-radius: 3px;
   background: var(--papier);
   color: var(--encre);
-  pointer-events: none;
-  opacity: 0;
-  translate: 0 .25rem;
-  transition: opacity .25s ease, translate .25s ease;
 }
-.theme-ale .work:hover figcaption,
-.theme-ale .work:focus-within figcaption,
-.ale-tuile:hover figcaption,
-.ale-tuile:focus-within figcaption,
-.ale-tuile:focus-visible figcaption { opacity: 1; translate: 0 0; }
-.ale-tuile:focus-visible { outline: 2px solid var(--ale-vert); outline-offset: 3px; }
 .theme-ale .work:hover img { scale: 1.02; }
 
-/* Bouton Pause (animation et vidéo) : coin bas droit, en aplat */
-.ale-pause {
-  position: absolute;
-  right: var(--s2);
-  bottom: var(--s2);
-  padding: var(--s1) var(--s2);
-  border: 0;
-  border-radius: 3px;
-  background: var(--papier);
-  color: var(--encre);
-  font: inherit;
-  font-size: var(--fs-xs);
-  cursor: pointer;
-}
-
-/* SVG : la couleur vient du texte de leur bloc */
-.ale-scene__logo,
-.ale-variantes svg,
-.ale-symbole svg { fill: currentColor; }
-
-/* ---------- 1. Scène animée (logo, algues, vagues, bulles) ----------
-   Aucune apparition « en volet » : la composition est là tout de suite,
-   seul le courant bouge (ondulation lente, vagues, bulles). */
-.ale-scene {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--ale-vert);
-  color: var(--ale-creme);
-}
-.ale-scene__vagues { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ale-vague {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  opacity: .22;
-  vector-effect: non-scaling-stroke;
-  animation: ale-courant var(--d, 40s) linear infinite;   /* motif de 400 : glisser de 800 boucle sans à-coup */
-}
-.ale-scene__logo {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: min(34%, 24rem);
-  translate: -50% -50%;
-  overflow: visible;
-}
-.ale-logo__algue {
-  transform-box: fill-box;                 /* pivot = pied de l'algue, pas le coin du SVG */
-  transform-origin: 50% 100%;
-  animation: ale-ondule 7s ease-in-out infinite alternate;
-}
-.ale-scene__plante {
-  position: absolute;
-  bottom: -6%;
-  height: 52%;
-  fill: currentColor;
-  transform-origin: 50% 100%;
-}
-.ale-scene__plante--gauche {
-  left: 3%;
-  aspect-ratio: 3424 / 3742;               /* ratio du symbole #ale-varech */
-  color: var(--ale-varech);
-  animation: ale-ondule 8s ease-in-out infinite alternate;
-}
-.ale-scene__plante--droite {
-  right: 4%;
-  height: 58%;
-  aspect-ratio: 2794 / 3996;               /* ratio du symbole #ale-laminaire */
-  color: var(--ale-laminaire);
-  animation: ale-ondule 9s ease-in-out infinite alternate-reverse;
-}
-.ale-bulle {
-  position: absolute;
-  left: var(--x);
-  bottom: -2rem;
-  width: var(--s);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ale-creme);
-  opacity: 0;
-  animation: ale-remonte var(--t) ease-in var(--r) infinite;
-}
-@keyframes ale-ondule  { from { rotate: -2deg; } to { rotate: 2deg; } }
-@keyframes ale-courant { to { translate: -800px 0; } }
-@keyframes ale-remonte {
-  10% { opacity: .55; }
-  80% { opacity: .35; }
-  to  { opacity: 0; translate: 1.5rem -60svh; }
-}
-/* Bouton Pause (js/main.js §6) */
-.case-anim[data-pause] .ale-scene * { animation-play-state: paused; }
-
-/* ---------- 2. Les 4 déclinaisons du logo ---------- */
+/* ---------- Le logo : 4 versions en 2 × 2 ---------- */
 .ale-variantes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  padding: 0;
+  list-style: none;
 }
-.ale-variantes li { display: grid; place-items: center; }
-.ale-variantes svg { width: 70%; aspect-ratio: 230 / 184; }
+.ale-variantes li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--rayon);
+}
+.ale-variantes svg { width: 62%; aspect-ratio: 230 / 184; fill: currentColor; }
 .ale-variante--creme { background: var(--ale-creme); color: var(--ale-vert); }
 .ale-variante--vert  { background: var(--ale-vert); color: var(--ale-creme); }
 .ale-variante--blanc { background: #fff; color: #000; box-shadow: inset 0 0 0 1px #e4e4e4; }
 .ale-variante--noir  { background: #000; color: #fff; }
 
-/* ---------- 3. Le symbole : l'algue seule, posée sur le bas du cadre ---------- */
-.ale-symbole {
+/* ---------- Les 4 plantes vectorielles, alignées sur leur pied ---------- */
+.ale-plantes {
   display: grid;
-  place-items: end center;
-  background: var(--ale-vert);
-  color: var(--ale-creme);
-}
-.ale-symbole svg { width: 42%; height: auto; aspect-ratio: 91 / 162; }
-
-/* ---------- 4. Les 4 plantes, alignées sur leur pied ---------- */
-.ale-plantes { background: var(--ale-creme); }
-.ale-plantes ul {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2 × 2 : en 4 colonnes, la largeur rendait les plantes minuscules */
+  grid-template-rows: repeat(2, minmax(0, 1fr));      /* les rangées partagent toute la hauteur de la case */
   align-items: end;
-  gap: var(--s4);
-  height: 100%;
-  padding: 8% 6% 6%;
+  gap: var(--s4) var(--s3);
+  margin: 0;
+  padding: 10% 8%;
+  border-radius: var(--rayon);
+  list-style: none;
+  background: var(--ale-creme);
 }
 .ale-plantes li { height: 100%; }
 .ale-plantes svg {
@@ -252,32 +113,20 @@
   width: 100%;
   height: 100%;
   fill: var(--c);
-  transform-box: fill-box;
+  transform-box: fill-box;                 /* pivot = pied de la plante, pas le coin du SVG */
   transform-origin: 50% 100%;
 }
-/* Au survol, les plantes ondulent (ne bouge pas sans action de l'utilisateur) */
+/* Au survol, les plantes ondulent (rien ne bouge sans action de l'utilisateur) */
 .ale-plantes:hover svg { animation: ale-ondule 1.6s ease-in-out infinite alternate; }
 .ale-plantes li:nth-child(even) svg { animation-direction: alternate-reverse; }
-
-/* ---------- 5. Vidéo ---------- */
-.ale-galerie > .ale-tuile:has(.ale-video) { aspect-ratio: 16 / 9; }  /* format exact : rien n'est rogné */
-.ale-video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ale-vert); }
-
-/* Mobile : les 4 déclinaisons passent en 2 × 2 dans une tuile carrée */
-@media (max-width: 40em) {
-  .ale-galerie > .ale-tuile--large:has(.ale-variantes) { aspect-ratio: 1; }
-  .ale-variantes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@keyframes ale-ondule { from { rotate: -2deg; } to { rotate: 2deg; } }
 
 /* ---------- Écrans tactiles : pas de survol, la légende reste visible ---------- */
 @media (hover: none) {
-  .theme-ale .work figcaption,
-  .ale-tuile figcaption { opacity: 1; translate: 0 0; }
+  .theme-ale .work figcaption { opacity: 1; translate: 0 0; }
 }
 
-/* ---------- Animations réduites : tout est affiché immobile ---------- */
+/* ---------- Animations réduites ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .ale-scene *,
-  .ale-plantes * { animation: none !important; }
-  .ale-bulle { display: none; }
+  .ale-plantes svg { animation: none !important; }
 }

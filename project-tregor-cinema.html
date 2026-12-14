@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trégor Cinéma, interactive greeting card — Coline Fernandez-Curiel</title>
   <meta name="description" content="Trégor Cinéma: an interactive greeting card for the cinemas of the Trégor. Survive the night, a horror mini-game drawn in Procreate and coded in JavaScript.">
-  <link rel="stylesheet" href="css/style.css?v=28">
-  <script src="js/main.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <script src="js/main.js?v=16" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=11" defer></script>
 </head>
@@ -15,8 +15,13 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ========== HERO : même structure que project-caurel.html ==========
-       Sources : tregorcinema/ (fichiers d'origine), images optimisées dans img/projects/tregor-cinema/. -->
+       Sources : sources/tregor-cinema/ (fichiers d'origine), images optimisées dans img/projects/tregor-cinema/. -->
   <header class="case-hero">
+    <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
+    <a class="retour" href="projects.html" data-retour>
+      <svg class="retour__fleche" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>
+      <span class="retour__label">Back</span>
+    </a>
     <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
     <nav class="nav" aria-label="Main">
       <div class="nav__group nav__group--start">
@@ -24,9 +29,10 @@
         <a class="nav__link" href="projects.html">Projects</a>
       </div>
       <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
-        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
-          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        <svg class="logo__svg" viewBox="0 0 767 1025" aria-hidden="true" focusable="false">
+          <use class="logo__corps" href="img/logo.svg#corps"/>
+          <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+          <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
         </svg>
       </a>
       <div class="nav__group">
@@ -50,20 +56,22 @@
   </header>
 
   <!-- Même layout que project-caurel.html : texte collant à gauche, jeu et images à droite sur grand écran.
-       Le jeu complet est dans survivre-a-la-nuit/ (copie web de tregorcinema/cartedevoeux/). -->
+       La carte complète (accueil + 3 mini-jeux) est dans tregor-cinema-carte/ : copie web de « sources/tregor-cinema/Carte de voeux/ », images en WebP, dossiers sans espaces. -->
   <main id="main" class="case case-tregor">
     <div class="case-tregor__texte">
       <p>A greeting card for Trégor Cinéma: “What will your script be for 2027?” Three film genres, three mini-games, one mission: survive the new year.</p>
-      <p>For the horror film, I drew the forest and three monsters in Procreate, then coded the game in HTML, CSS and JavaScript. Click their weak points before they reach you.</p>
+      <p>For the horror film, I drew the forest and three monsters in Procreate, then coded the game in HTML, CSS and JavaScript. Pick a genre in the card to play each game.</p>
       <!-- Avertissement aussi affiché dans le jeu (WCAG 2.3.1 : flashs) -->
-      <p class="case-tregor__alerte">Contains flashing lights and sound.</p>
-      <p><a class="pill pill--dark" href="survivre-a-la-nuit/index.html">Play full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
+      <p class="case-tregor__alerte">The horror game contains flashing lights. All games have sound.</p>
+      <p><a class="pill pill--dark" href="tregor-cinema-carte/index.html">Play full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
+      <!-- Équipe : d’après le pied de page de sources/tregor-cinema/bonne année.pdf (projet de vœux 2027, BUT MMI, IUT de Lannion) -->
+      <p class="case-credit">Made with <a href="https://www.linkedin.com/in/c%C3%A9lia-le-mau-b4274b1b8/">Célia Le Mau</a> and <a href="https://www.linkedin.com/in/nohad-faouzi-897171296/">Nohad Faouzi</a></p>
     </div>
 
     <div class="case-tregor__visuels">
-      <!-- Le son ne démarre qu'au clic sur « Jouer » (règle des navigateurs) -->
+      <!-- Accueil de la carte : on choisit un genre, la flèche jaune ramène à l.accueil. Le son ne démarre qu.au clic (règle des navigateurs) -->
       <div class="case-tregor__jeu">
-        <iframe src="survivre-a-la-nuit/index.html" title="Survive the night: horror mini-game, click the monsters' weak points" loading="lazy"></iframe>
+        <iframe src="tregor-cinema-carte/index.html" title="Trégor Cinéma greeting card: choose a film genre and play its mini-game" loading="lazy"></iframe>
       </div>
 
       <ul class="case-tregor__grille" role="list" data-lightbox-group>
@@ -91,10 +99,17 @@
             <figcaption><span class="work__title">The caterpillar</span><span class="work__desc">Procreate cut-out</span></figcaption>
           </figure>
         </li>
-        <li class="case-tregor__large">
+        <!-- Premiers croquis Procreate : les points faibles en spirale bleue, avant le passage au tout noir et rouge -->
+        <li class="case-tregor__double">
           <figure class="work">
-            <img src="img/projects/tregor-cinema/tregor-menu.webp" alt="Home screen of the card on a yellow background: the Trégor Cinéma logo, the question What will your script be for 2027, and three blocks for horror, romance and action films" width="1316" height="858" loading="lazy">
-            <figcaption><span class="work__title">Home screen</span><span class="work__desc">Choose your genre</span></figcaption>
+            <img src="img/projects/tregor-cinema/tregor-croquis-bete.webp" alt="Early sketch: an arched black creature on four long legs in a pink-red forest, with three blue spirals marking its weak points" width="1600" height="1132" loading="lazy">
+            <figcaption><span class="work__title">First sketch</span><span class="work__desc">Weak points in blue</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/tregor-cinema/tregor-croquis-serpent.webp" alt="Early sketch: a black serpent coiling between dark trees against an orange sky, with three blue spirals on its body" width="1000" height="1415" loading="lazy">
+            <figcaption><span class="work__title">First sketch</span><span class="work__desc">The serpent</span></figcaption>
           </figure>
         </li>
       </ul>
@@ -122,9 +137,10 @@
     </div>
 
     <div class="footer__logo" aria-hidden="true">
-      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
-        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
-        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      <svg class="logo__svg" viewBox="0 0 767 1025" focusable="false">
+        <use class="logo__corps" href="img/logo.svg#corps"/>
+        <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+        <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
       </svg>
     </div>
 

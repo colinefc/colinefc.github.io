@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Course au Scénario – Vœux 2027 Trégor Cinéma</title>
+    <meta name="description" content="Les vœux 2027 de Trégor Cinéma : un mini-jeu en pixel art.">
+
+    <!-- Polices Google Fonts : Anton (titres) et Press Start 2P (texte du jeu) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="conteneur">
+        <h1 class="titre">La Course au Scénario</h1>
+
+        <!-- Le jeu est dessiné dans ce canvas de 320 x 180 pixels.
+             Le CSS l'agrandit à l'écran sans le rendre flou. -->
+        <canvas id="jeu" width="320" height="180" aria-label="Jeu : La Course au Scénario"></canvas>
+
+        <!-- Aides : une version clavier et une version tactile (le CSS montre la bonne) -->
+        <p class="aide aide-clavier">↑ ou ESPACE : sauter &nbsp;·&nbsp; ↓ : glisser &nbsp;·&nbsp; M : son</p>
+        <p class="aide aide-tactile">↑ : sauter &nbsp;·&nbsp; ↓ : glisser</p>
+    </main>
+
+    <!-- Bouton pour couper le son -->
+    <button id="bouton-son" class="bouton-son" type="button">SON : OUI</button>
+
+    <!-- ÉTAPE 6 : boutons tactiles (visibles seulement sur les écrans tactiles) -->
+    <div class="controles-tactiles">
+        <button id="bouton-bas" class="bouton-tactile" type="button" aria-label="Glisser">↓</button>
+        <button id="bouton-haut" class="bouton-tactile" type="button" aria-label="Sauter">↑</button>
+    </div>
+
+    <!-- ÉTAPE 5 : écran de fin (caché au début avec la classe "cache") -->
+    <section id="ecran-fin" class="ecran-fin cache" aria-live="polite">
+        <div class="carte-fin">
+            <img id="logo" class="logo" src="images/logo-tregor-cinema.webp" alt="Logo de Trégor Cinéma">
+
+            <h2 class="voeux">
+                Trégor Cinéma vous souhaite une bonne année
+                <span class="annee">2027</span>
+            </h2>
+
+            <ul class="activites">
+                <li>Résidences d'écriture</li>
+                <li>Masterclass</li>
+                <li>Tutorats</li>
+                <li>Projections</li>
+            </ul>
+
+            <p class="score">Scénario livré à minuit pile, avec <span id="score-final">0 page</span> !</p>
+
+            <button id="bouton-rejouer" class="bouton-rejouer" type="button">Rejouer</button>
+
+            <p class="credit">Réalisé par Nohad FAOUZI</p>
+        </div>
+    </section>
+
+    <script src="js/jeu.js"></script>
+<!-- Flèche de retour vers la page d'accueil -->
+<script src="../accueil/retour.js"></script>
+</body>
+</html>

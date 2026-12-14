@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OXXO, video ad — Coline Fernandez-Curiel</title>
   <meta name="description" content="OXXO: the advert of a new household-appliance brand, from storyboard to shoot and edit in DaVinci Resolve, along with its visual identity.">
-  <link rel="stylesheet" href="css/style.css?v=25">
-  <script src="js/main.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <script src="js/main.js?v=16" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=11" defer></script>
 </head>
@@ -21,6 +21,11 @@
        Pour changer de passage, modifie les trois valeurs ensemble.
        Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2), voir js/main.js. -->
   <header class="case-hero case-video">
+    <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
+    <a class="retour" href="projects.html" data-retour>
+      <svg class="retour__fleche" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>
+      <span class="retour__label">Back</span>
+    </a>
     <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
     <nav class="nav" aria-label="Main">
       <div class="nav__group nav__group--start">
@@ -28,9 +33,10 @@
         <a class="nav__link" href="projects.html">Projects</a>
       </div>
       <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
-        <svg class="logo__placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
-          <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+        <svg class="logo__svg" viewBox="0 0 767 1025" aria-hidden="true" focusable="false">
+          <use class="logo__corps" href="img/logo.svg#corps"/>
+          <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+          <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
         </svg>
       </a>
       <div class="nav__group">
@@ -149,9 +155,10 @@
     </div>
 
     <div class="footer__logo" aria-hidden="true">
-      <svg class="logo__placeholder" viewBox="0 0 48 48" focusable="false">
-        <path d="M24 0 27 21 48 24 27 27 24 48 21 27 0 24 21 21Z"/>
-        <path d="M24 10 25.6 22.4 38 24 25.6 25.6 24 38 22.4 25.6 10 24 22.4 22.4Z" transform="rotate(45 24 24)"/>
+      <svg class="logo__svg" viewBox="0 0 767 1025" focusable="false">
+        <use class="logo__corps" href="img/logo.svg#corps"/>
+        <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+        <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
       </svg>
     </div>
 

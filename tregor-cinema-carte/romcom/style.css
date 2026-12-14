@@ -1,0 +1,412 @@
+/* ===== Variables : couleurs et taille des personnages ===== */
+:root {
+  --rouge: #d7263d;
+  --rose: #ff7aa2;
+  --creme: #fff4f0;
+  --papier: #f3ebdc; /* couleur du papier, changée à chaque acte plus bas */
+  --texte: #3a1020;
+
+  /* Taille des personnages (en % de la scène) : à régler ici */
+  --largeur-homme: 18%;
+  --hauteur-homme: 38%;
+  --largeur-femme: 15%;
+  --hauteur-femme: 20%;
+  --largeur-obstacle: 9%;
+  --hauteur-obstacle: 14%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #ffd6e0, #b3123a);
+  font-family: "Nunito", sans-serif;
+  color: var(--texte);
+}
+
+.jeu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+/* ===== La scène 16:9, centrée et responsive ===== */
+.scene {
+  position: relative;
+  width: min(96vw, calc(85vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  /* Papier teinté + léger grain (petite texture SVG générée par le navigateur) */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--papier);
+  transition: background-color 0.8s;
+  container-type: size; /* permet d'utiliser les unités cqw / cqh */
+}
+
+/* ===== La pellicule : bandes noires perforées en haut et en bas ===== */
+.pellicule {
+  padding: 22px 0;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, #f5f0e6 0 12px, transparent 12px 28px) left 14px top 6px / calc(100% - 28px) 9px no-repeat,
+    repeating-linear-gradient(90deg, #f5f0e6 0 12px, transparent 12px 28px) left 14px bottom 6px / calc(100% - 28px) 9px no-repeat,
+    #161616;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Le décor "recule" : un peu sépia et moins contrasté (pas d'opacité) ===== */
+.decor {
+  filter: sepia(0.35) contrast(0.85) brightness(1.04);
+}
+
+/* ===== Décor : en bas à droite, taille différente pour chaque couple ===== */
+.fond {
+  position: absolute;
+  right: var(--fond-droite);
+  bottom: var(--fond-bas);
+  height: var(--fond-hauteur); /* la largeur suit pour garder les proportions */
+  pointer-events: none;
+}
+
+/* Réglages du décor et couleur du papier de chaque couple (en % de la scène) */
+.scene[data-couple="couple1"] { --fond-hauteur: 100%; --fond-droite: 0%; --fond-bas: 0%; --papier: #e4edf0; } /* bleu glacier */
+.scene[data-couple="couple2"] { --fond-hauteur: 55%; --fond-droite: 1.8%; --fond-bas: 4.5%; --papier: #f3ebdc; } /* crème */
+.scene[data-couple="couple3"] { --fond-hauteur: 83%; --fond-droite: 2.5%; --fond-bas: 2.5%; --papier: #f5e3e1; } /* rose poudré */
+
+/* ===== Éléments de décor en plus (cachés, sauf ceux du couple en cours) ===== */
+.deco {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+.scene[data-couple="couple1"] .deco[data-pour="couple1"],
+.scene[data-couple="couple2"] .deco[data-pour="couple2"],
+.scene[data-couple="couple3"] .deco[data-pour="couple3"] {
+  display: block;
+}
+
+.projecteur { top: 2%; left: 2%; height: 22%; }
+.public     { bottom: 0; left: 0; height: 30%; }      /* le public regarde la scène */
+.lampadaire { bottom: 0; left: 2%; height: 72%; }
+.banc       { bottom: 0; left: 8%; height: 20%; }
+
+/* La mouette traverse le ciel de droite à gauche, par à-coups */
+.mouette {
+  top: 22%;
+  left: 100%;
+  height: 10%;
+  animation: vol 11s steps(88) infinite 3s;
+}
+
+/* Les ballons cœurs montent doucement */
+.ballons {
+  left: 38%;
+  top: 100%;
+  height: 22%;
+  animation: monte 16s steps(128) infinite;
+}
+
+@keyframes monte {
+  to { translate: 0 calc(-100cqh - 100%); }
+}
+
+/* ===== L'avion "Je t'aime !" qui traverse le ciel de droite à gauche ===== */
+.avion {
+  position: absolute;
+  top: 5%;
+  left: 100%;   /* il part juste à droite de la scène */
+  width: 30%;
+  pointer-events: none;
+  /* steps() : il avance par à-coups, petit clin d'œil au stop motion */
+  animation: vol 14s steps(112) infinite;
+}
+
+.avion img {
+  display: block;
+  width: 100%;
+}
+
+/* Le texte posé sur la banderole (réglé à l'œil sur l'image) */
+.avion span {
+  position: absolute;
+  left: 45%;
+  width: 47%;
+  top: 30%;
+  transform: translateY(-50%) rotate(-8deg); /* suit la pente de la banderole */
+  text-align: center;
+  font-family: "Lobster", cursive;
+  font-size: 2.4cqw;
+  color: var(--rouge);
+}
+
+@keyframes vol {
+  0% { translate: 0 0; }
+  70% { translate: calc(-100cqw - 100%) 0; } /* sorti à gauche */
+  100% { translate: calc(-100cqw - 100%) 0; } /* petite pause avant le prochain passage */
+}
+
+/* ===== Personnages et obstacles : contour blanc "découpé aux ciseaux" + ombre ===== */
+.perso,
+.avion img {
+  filter:
+    drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white)
+    drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white)
+    drop-shadow(3px 5px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* ===== Personnages ===== */
+.perso {
+  position: absolute;
+  object-fit: contain; /* garde les proportions des PNG */
+  pointer-events: none;
+}
+
+.homme {
+  bottom: 0;
+  left: 8%; /* à gauche, comme sur les maquettes */
+  width: var(--largeur-homme);
+  height: var(--hauteur-homme);
+  object-position: bottom;
+}
+
+.femme {
+  top: -30%;
+  width: var(--largeur-femme);
+  height: var(--hauteur-femme);
+  visibility: hidden;
+}
+
+.obstacle {
+  width: var(--largeur-obstacle);
+  height: var(--hauteur-obstacle);
+}
+
+/* ===== Carton de film muet "Acte I…" ===== */
+.intertitre {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  background: #111;
+  outline: 3px double #f5f0e6; /* double cadre blanc, comme au cinéma muet */
+  outline-offset: -4cqh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.intertitre.visible {
+  opacity: 1;
+}
+
+.intertitre .acte {
+  color: #f5f0e6;
+  font-family: "Lobster", cursive;
+  font-size: clamp(16px, 3.5cqw, 36px);
+  letter-spacing: 0.1em;
+}
+
+.intertitre h2 {
+  color: #f5f0e6;
+}
+
+/* Petit rebond quand l'homme attrape la femme */
+.rebond {
+  animation: rebond 0.4s ease;
+}
+
+@keyframes rebond {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10%) scale(1.06); }
+}
+
+/* ===== Compteur ❤ 0/3 ===== */
+.compteur {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 0.2em 0.8em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--rouge);
+  font-weight: 700;
+  font-size: clamp(14px, 3.5cqw, 32px);
+}
+
+/* Les vies, en haut à gauche */
+.vies {
+  left: auto;
+  right: 3%; /* à droite, pour laisser la place au projecteur */
+  transform: none;
+  letter-spacing: 0.15em;
+}
+
+/* L'homme déçu en grand sur l'écran "perdu" */
+.grand-homme {
+  height: 45cqh;
+  object-fit: contain;
+}
+
+/* ===== Écrans d'accueil et de fin (avec fondu) ===== */
+.ecran {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  padding: 4cqw;
+  text-align: center;
+  background: rgba(255, 244, 240, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.ecran.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+h1, h2 {
+  font-family: "Lobster", cursive;
+  font-weight: 400;
+  color: var(--rouge);
+}
+
+h1 { font-size: clamp(28px, 8cqw, 80px); }
+h2 { font-size: clamp(22px, 5.5cqw, 56px); }
+
+.ecran p {
+  max-width: 70cqw;
+  font-size: clamp(12px, 2.6cqw, 24px);
+}
+
+/* Les couples réunis, côte à côte */
+.couples {
+  display: flex;
+  justify-content: center;
+  gap: 3cqw;
+}
+
+.couples img {
+  height: 45cqh;
+  max-width: 28cqw;
+  object-fit: contain;
+}
+
+/* Les couples apparaissent avec un petit zoom */
+.ecran.visible .couples img {
+  animation: apparition 1s ease;
+}
+
+@keyframes apparition {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+}
+
+/* ===== Boutons ===== */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2cqw;
+}
+
+.bouton {
+  padding: 0.6em 1.6em;
+  border: 2px solid var(--rouge);
+  border-radius: 999px;
+  background: var(--rouge);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(12px, 2.6cqw, 24px);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.bouton:hover {
+  transform: scale(1.06);
+  background: var(--rose);
+}
+
+.bouton.secondaire {
+  background: white;
+  color: var(--rouge);
+}
+
+/* ===== Flèches tactiles : seulement sur mobile / tablette ===== */
+.tactile {
+  display: none;
+  gap: 32px;
+}
+
+@media (pointer: coarse) {
+  .tactile { display: flex; }
+}
+
+.fleche {
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: var(--rouge);
+  color: white;
+  font-size: 28px;
+  touch-action: none; /* évite le zoom / défilement pendant l'appui */
+  user-select: none;
+}
+
+.fleche:active {
+  background: var(--rose);
+}
+
+/* ===== Bouton musique (en bas à droite de la scène) ===== */
+.bouton-musique {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  z-index: 20; /* reste visible au-dessus des écrans d'accueil et de fin */
+  width: clamp(30px, 5cqw, 48px);
+  aspect-ratio: 1;
+  border: 2px solid var(--rouge);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--rouge);
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(14px, 2.6cqw, 24px);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.bouton-musique:hover {
+  transform: scale(1.08);
+  background: white;
+}
+
+/* Musique coupée : bouton barré et plus discret */
+.bouton-musique.coupe {
+  opacity: 0.6;
+  text-decoration: line-through;
+}

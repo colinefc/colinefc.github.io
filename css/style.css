@@ -8,13 +8,13 @@
    Alte Haas Grotesk (Yann Le Coroller, freeware : le fichier de licence doit rester à côté des fichiers) */
 @font-face {
   font-family: "Alte Haas Grotesk";
-  src: url("../alte_haas_grotesk/AlteHaasGroteskRegular.ttf") format("truetype");
+  src: url("../fonts/alte-haas-grotesk/AlteHaasGroteskRegular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Alte Haas Grotesk";
-  src: url("../alte_haas_grotesk/AlteHaasGroteskBold.ttf") format("truetype");
+  src: url("../fonts/alte-haas-grotesk/AlteHaasGroteskBold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
@@ -24,9 +24,13 @@
   /* Palette */
   --encre: #0b0b0f;          /* texte principal */
   --papier: #ffffff;         /* fond */
-  --lavande: #959cf6;        /* fond Projects + haut du footer */
+  --lavande: #959cf6;        /* haut du footer */
+  --rose: #fc4c9d;           /* fond Selected projects (texte indigo dessus : ~5,8:1) */
   --nuit: #474c94;           /* bas du footer */
   --indigo: #14163d;         /* texte sur lavande (contraste AA : ~7:1) */
+  --bleu-dessin: #3c2fac;    /* fond du dessin du hero (texte blanc dessus : ~9:1) */
+  --bleu-surface: #5548d0;   /* haut du hero : l'eau éclairée par la surface */
+  --bleu-abysse: #160f58;    /* bas du hero : les profondeurs */
   --gris-filet: #b9b9bf;     /* filets de la liste Skills */
   --ph-fond: #ececf1;        /* emplacement vide */
   --ph-trait: #d9d9e2;
@@ -181,9 +185,43 @@ a { color: inherit; }
 }
 .section-foot--center { justify-content: center; }
 
-/* Logo (placeholder étoile) */
+/* Logo : img/logo.svg affiché par 3 <use> (corps + 2 étoiles), donc chaque partie s'anime à part.
+   Le corps prend la couleur du texte (fill: currentColor), les étoiles gardent le rouge du logo.
+   transform-box: fill-box = chaque étoile tourne autour de SON centre, pas du coin du SVG.
+   Animation retenue : rotation des étoiles au survol / focus */
 .logo { display: block; color: var(--papier); }
-.logo__placeholder { display: block; width: 3rem; height: 3rem; fill: currentColor; }
+.logo__svg { display: block; width: auto; height: 3.5rem; aspect-ratio: 767 / 1025; overflow: visible; }
+.logo__corps { fill: currentColor; }
+.logo__etoile {
+  fill: var(--logo-etoile, #e90000);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate .6s cubic-bezier(.3, 1.5, .5, 1), scale .6s cubic-bezier(.3, 1.5, .5, 1);
+}
+/* Survol / focus : les étoiles tournent d'un huitième de tour (leur nombre de branches) et grossissent un peu */
+.logo:hover .logo__etoile,
+.logo:focus-visible .logo__etoile { rotate: 45deg; scale: 1.15; }
+.logo:hover .logo__etoile--bas,
+.logo:focus-visible .logo__etoile--bas { rotate: -45deg; }
+
+/* Étoiles aux couleurs du projet : chaque page projet a une classe theme-… sur <body>.
+   Couleurs vives des marques (pas les --accent, assombris pour le texte) : l'étoile est décorative.
+   Accueil, Projects et Gallery gardent le rouge du logo. */
+.theme-scenes  { --logo-etoile: #1f8f95; }   /* Taolenn : bleu canard */
+.theme-oxxo    { --logo-etoile: #ff5400; }   /* orange OXXO */
+.theme-pezh    { --logo-etoile: #4c8c79; }   /* vert du logo PEZH */
+.theme-trema   { --logo-etoile: #a01f2d; }   /* rouge des croquis Atelier Tréma */
+.theme-abc     { --logo-etoile: #d9482b; }   /* orange des ABC books */
+.theme-kpler   { --logo-etoile: #f0443d; }   /* corail Kpler */
+.theme-ale     { --logo-etoile: #2bac04; }   /* vert salicorne Alé */
+.theme-cfc     { --logo-etoile: #c8963e; }   /* or des dorures (le marine disparaissait sur le hero sombre) */
+.theme-lettres { --logo-etoile: #ff3e8a; }   /* rose Loose Letters */
+/* À l'West Fest : jaune soleil, ressort sur le fond bluebonnet du hero */
+.theme-alwf    { --logo-etoile: #ffb000; }
+.theme-caurel  { --logo-etoile: #2479dd; }   /* bleu du lac de Caurel */
+.theme-locfit  { --logo-etoile: #3a8a1c; }   /* vert LOCFIT */
+.theme-tregor  { --logo-etoile: #8fb3d9; }   /* Trégor : bleu de lune (« Survivre à la nuit »), visible sur le noir */
+.theme-oups    { --logo-etoile: #b5562a; }   /* terre cuite OuPS! */
 
 /* ---------- 4. SECTIONS ---------- */
 
@@ -219,60 +257,219 @@ a { color: inherit; }
 }
 .hero { isolation: isolate; }
 
-/* HERO : dessin animé (SVG en calques, voir index.html et js/hero-dessin.js)
-   1. tracé : chaque .trait a pathLength="1", donc un tiret de longueur 1 couvre tout le tracé ;
-      on décale ce tiret (stroke-dashoffset 1 → 0) et la ligne se dessine.
-   2. remplissage : la couleur --c apparaît une fois les lignes tracées.
-   3. parallaxe : le JS écrit --mx et --my (de -1 à 1) ; chaque calque se décale de --prof px. */
+/* HERO : dessin en calques (voir index.html et js/hero-dessin.js)
+   - fond : le bleu du dessin ; les calques sont des WebP transparents, empilés (position absolute) ;
+   - mobile : le visage est centré (il est à 38,5 % de la largeur de la toile) ;
+   - à partir de la tablette : le dessin est calé à droite, le titre reste sur le bleu ;
+   - parallaxe : le JS écrit --mx et --my (de -1 à 1) ; tout le dessin se décale de --prof px,
+     les cheveux de derrière un peu moins, ceux de devant un peu plus : effet de profondeur. */
+/* Fond en profondeur : clair en haut (la surface), le bleu du dessin au milieu, sombre en bas.
+   + une lueur venant de la surface, au-dessus du visage. */
+.hero__media {
+  background:
+    radial-gradient(ellipse 65% 50% at 60% -8%, rgb(170 175 255 / .4), transparent 70%),
+    linear-gradient(to bottom, var(--bleu-surface), var(--bleu-dessin) 38%, #291e8c 68%, var(--bleu-abysse));
+}
 .hero__dessin {
-  /* Palette du dessin (provisoire, dérivée de la palette du site) */
-  --lune: var(--lavande);
-  --cratere: #7f86e8;
-  --colline-loin: var(--nuit);
-  --colline: #24275e;
-  --feuille: #33388a;
-  --pas: .18s;               /* écart entre deux tracés */
-  --duree-trait: 1.4s;
-  --debut-couleur: 2.4s;
-}
-.hero__dessin .ciel { fill: var(--indigo); }
-.hero__dessin .calque {
+  --prof: 10;
+  position: absolute;
+  bottom: -2%;               /* le buste est coupé en bas : on déborde un peu pour la parallaxe */
+  left: 50%;
+  height: 104%;
+  aspect-ratio: 2000 / 1499; /* la largeur suit la hauteur, comme une image */
+  translate: -38.5% 0;
   transform: translate(calc(var(--mx, 0) * var(--prof) * 1px), calc(var(--my, 0) * var(--prof) * .6px));
+  animation: emerger 1.6s cubic-bezier(.2, .7, .2, 1) both;
 }
-.hero__dessin .trait {
-  fill: var(--c);
-  fill-opacity: 0;
-  stroke: var(--papier);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation:
-    tracer var(--duree-trait) cubic-bezier(.6, .05, .3, 1) calc(var(--i) * var(--pas)) forwards,
-    colorier .9s ease calc(var(--debut-couleur) + var(--i) * .07s) forwards;
+.hero__dessin .couche {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-/* La grande étoile tourne lentement sur elle-même, une fois colorée */
-.hero__dessin .tourne {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation:
-    tracer var(--duree-trait) cubic-bezier(.6, .05, .3, 1) calc(var(--i) * var(--pas)) forwards,
-    colorier .9s ease calc(var(--debut-couleur) + var(--i) * .07s) forwards,
-    tourner 40s linear 3.5s infinite;
-}
-.hero__dessin .etoile {
-  fill: var(--papier);
-  opacity: 0;
-  animation: scintiller 3s ease-in-out calc(3s + var(--i) * .4s) infinite alternate;
-}
-@keyframes tracer   { to { stroke-dashoffset: 0; } }
-@keyframes colorier { to { fill-opacity: 1; stroke-opacity: .55; } }
-@keyframes tourner  { to { rotate: 360deg; } }
-@keyframes scintiller { from { opacity: .15; } to { opacity: .9; } }
+@keyframes emerger { from { bottom: -14%; opacity: 0; } }
 
-/* Bouton pause (WCAG 2.2.2) : fige toutes les animations du dessin */
-.hero[data-pause] .hero__dessin * { animation-play-state: paused; }
+/* Cheveux : ondulation liquide (filtre SVG) ; décalage en plus (ou en moins) de celui du dessin.
+   Derrière : -4 px au maximum, la « mini bordure » sous la tête suffit à cacher l'écart. */
+.couche--cheveux-derriere,
+.couche--cheveux-devant { filter: url(#liquide); }
+.couche--cheveux-derriere { transform: translate(calc(var(--mx, 0) * -2px), calc(var(--my, 0) * -1.5px)); }
+.couche--cheveux-devant   { transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px)); }
+/* Stabilité autour du visage : l'exemplaire qui ondule est effacé près du visage (masque en anneau),
+   l'exemplaire « stable » (sans filtre) n'est visible que là. Les masques se chevauchent
+   (le fixe reste plein tant que l'autre n'est pas revenu) : pas de zone transparente entre les deux. Ellipse centrée sur le visage (39 % × 52 % de la toile). */
+.hero__dessin {
+  --visage: ellipse 17% 27% at 39% 52%;
+}
+.couche--cheveux-derriere:not(.couche--stable),
+.couche--cheveux-devant:not(.couche--stable) {
+  -webkit-mask-image: radial-gradient(var(--visage), transparent 45%, #000 78%);
+          mask-image: radial-gradient(var(--visage), transparent 45%, #000 78%);
+}
+.couche--stable {
+  filter: none;
+  -webkit-mask-image: radial-gradient(var(--visage), #000 72%, transparent 100%);
+          mask-image: radial-gradient(var(--visage), #000 72%, transparent 100%);
+}
+.filtre-svg { position: absolute; }   /* hors du flux : ne décale pas la nav et les titres */
+
+/* Regard (blanc des yeux + pupilles + paupières) : s'ouvre à l'arrivée, puis cligne toutes les 7 s.
+   transform-origin = centre des yeux sur la toile (778 × 742 px sur 2000 × 1499) */
+.regard {
+  transform-origin: 38.9% 49.5%;
+  animation:
+    ouvrir .5s cubic-bezier(.3, 1.4, .5, 1) 1.1s both,
+    cligner 7s ease-in-out 4s infinite;
+}
+@keyframes ouvrir  { from { scale: 1 0; } }
+@keyframes cligner { 0%, 93%, 100% { scale: 1 1; } 95% { scale: 1 .08; } }
+/* Pupilles : suivent la souris. translate en % = % de la taille du calque,
+   donc le mouvement reste proportionnel au dessin quelle que soit la taille de l'écran.
+   ±0,9 % × ±0,7 % : les pupilles restent dans le blanc des yeux. */
+.couche--pupilles { translate: calc(var(--mx, 0) * .9%) calc(var(--my, 0) * .7%); }
+
+/* Veines : se propagent depuis LES DEUX yeux en même temps qu'ils s'ouvrent.
+   Le masque = deux disques (un par œil) qui grandissent ; @property rend la variable --rayon animable.
+   --rayon part de -10 % : avec le bord flou de 10 %, rien n'est visible au départ. */
+@property --rayon {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -10%;
+}
+.couche--veines {
+  --disque: #000 var(--rayon), transparent calc(var(--rayon) + 10%);
+  -webkit-mask-image:
+    radial-gradient(circle at 34% 49%, var(--disque)),
+    radial-gradient(circle at 44.5% 51%, var(--disque));
+          mask-image:
+    radial-gradient(circle at 34% 49%, var(--disque)),
+    radial-gradient(circle at 44.5% 51%, var(--disque));
+  animation: propager 2.6s ease-in-out 1s both;
+}
+@keyframes propager { to { --rayon: 60%; } }   /* 60 % : la veine la plus lointaine est couverte */
+
+/* Fond marin (js/hero-fond.js) : créatures, bulles et particules qui passent derrière le dessin.
+   Chaque créature a une profondeur (--prof, de 0,3 à 1) : les lointaines sont plus petites,
+   plus pâles, plus lentes, et bougent moins avec la souris (parallaxe). */
+.hero__fond {
+  position: absolute;
+  inset: -2%;                                        /* déborde un peu pour la parallaxe */
+  overflow: hidden;
+  isolation: isolate;   /* contexte d'empilement : les z-index des créatures restent DANS le fond, donc derrière le dessin */
+}
+/* Rayons de lumière depuis la surface : bandes d'un dégradé conique, floutées,
+   effacées vers le bas (mask-image) ; ils oscillent lentement. z-index 6 : devant les créatures lointaines. */
+.hero__fond::after {
+  content: "";
+  position: absolute;
+  inset: -10% -30% 0;
+  z-index: 6;
+  pointer-events: none;
+  background: conic-gradient(from 160deg at 58% -5%,
+    transparent 0deg, rgb(205 210 255 / .2) 4deg, transparent 9deg,
+    transparent 13deg, rgb(205 210 255 / .12) 15deg, transparent 22deg,
+    transparent 27deg, rgb(205 210 255 / .24) 31deg, transparent 35deg,
+    transparent 40deg, rgb(205 210 255 / .1) 46deg, transparent 52deg);
+  filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 75%);
+          mask-image: linear-gradient(to bottom, #000 10%, transparent 75%);
+  mix-blend-mode: screen;                            /* éclaircit sans griser */
+  transform-origin: 58% 0;
+  translate: calc(var(--mx, 0) * -4px) 0;
+  animation: rayons 14s ease-in-out infinite alternate;
+}
+@keyframes rayons {
+  from { rotate: -3deg; opacity: .75; }
+  to   { rotate: 3deg;  opacity: 1; }
+}
+.creature {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* translate (et non transform, pris par le trajet) : la parallaxe s'ajoute au déplacement */
+  translate: calc(var(--mx, 0) * var(--prof) * -14px) calc(var(--my, 0) * var(--prof) * -9px);
+}
+.creature__membre { position: absolute; }           /* membres d'un groupe (banc, trio…) placés par le JS */
+.creature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: flotter var(--duree-flot, 3.5s) ease-in-out infinite alternate;
+}
+.creature--monte img {
+  transform-origin: 50% 25%;
+  animation: pulser 2.8s ease-in-out infinite;       /* la méduse se contracte pour avancer */
+}
+.creature--essaim img { animation: flotter 5s ease-in-out infinite alternate; }   /* l'essaim flotte, sans se contracter d'un bloc */
+@keyframes flotter { from { translate: 0 -6px; rotate: -2deg; } to { translate: 0 6px; rotate: 2deg; } }
+@keyframes pulser  { 0%, 100% { scale: 1 1; } 35% { scale: 1.1 .86; } }
+/* Taches blanches irrégulières (forme au hasard via border-radius, donnée par le JS) :
+   comme des touches de peinture, pas des bulles réalistes. Léger flou = bord de pinceau. */
+.tache {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgb(240 242 255 / .9);
+  filter: blur(.4px);
+}
+
+.particule {                                         /* « neige marine » : poussière en suspension */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--taille);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(225 228 255 / .5);
+}
+.hero[data-pause] .hero__fond::after,
+.hero[data-pause] .creature img { animation-play-state: paused; }
+
+/* Gouttes au clic sur le dessin (js/hero-interactions.js) */
+.hero__media > .hero__fx {                           /* calque des gouttes, par-dessus le dessin */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__fx--gouttes { filter: url(#gluant); }          /* les gouttes proches fusionnent */
+.hero[data-cliquable] { cursor: pointer; }
+
+/* Boutons clavier : cachés visuellement (mais lus et atteignables) tant qu'aucun n'a le focus */
+.hero__actions {
+  position: absolute;
+  right: var(--gouttiere);
+  bottom: calc(var(--s3) + 2em);                     /* juste au-dessus du bouton pause */
+  z-index: 1;
+  display: flex;
+  gap: var(--s4);
+  font-size: var(--fs-xs);
+}
+.hero__actions[hidden] { display: none; }            /* sinon display: flex l'emporte sur hidden */
+.hero__actions:not(:focus-within) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hero__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+
+/* Bouton pause (WCAG 2.2.2) : fige les animations CSS (le JS fige le filtre et la parallaxe) */
+.hero[data-pause] .hero__dessin,
+.hero[data-pause] .couche { animation-play-state: paused; }
+
+@media (min-width: 48em) {
+  .hero__dessin { left: auto; right: -3%; translate: none; }
+}
 
 .nav {
   position: relative;
@@ -324,9 +521,13 @@ a { color: inherit; }
   position: relative;
   padding: var(--s6) var(--gouttiere) var(--s7);   /* bas : place pour le bouton pause */
 }
+/* Le nom fait exactement la largeur de « Designer » en dessous : sa taille est une fraction
+   de celle du titre (mesurée : 0,362), donc l'alignement tient à toutes les largeurs d'écran */
 .hero__name {
-  font-size: var(--fs-m);
+  font-size: calc(var(--fs-hero) * .362);
   font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: .15em;
 }
 .hero__title {
   font-size: var(--fs-hero);
@@ -343,99 +544,118 @@ a { color: inherit; }
   max-width: var(--contenu);
   margin-inline: auto;
 }
-.about__portrait {
-  width: min(16rem, 70%);
+/* PORTRAIT : dessin en calques par-dessus la photo (js/about.js)
+   La loupe : deux masques ronds complémentaires centrés sur la souris (--mx, --my).
+   Photo visible DANS le cercle, dessin visible HORS du cercle : ils ne se superposent jamais
+   (les deux images ont un fond transparent). --r = rayon de la loupe, en fraction de --taille (largeur du portrait). */
+@property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }   /* déclarée : le rayon peut s'animer */
+.portrait {
+  --r: 0px;
+  --mx: 50%;
+  --my: 45%;
+  --taille: min(16rem, 70vw);
+  position: relative;
+  width: var(--taille);
   aspect-ratio: 1;
   justify-self: center;
+  transition: --r .55s cubic-bezier(.3, 1.4, .5, 1);
 }
-
-/* Slider dessin / photo
-   --v : position de 0 à 1 (écrite par js/main.js)
-   --pouce : demi-largeur de la poignée. Le curseur natif ne va pas jusqu'aux bords
-   (son centre s'arrête à une demi-largeur du bord) : on applique la même règle
-   à la ligne et à la découpe pour qu'elles restent exactement sous le doigt. */
-.reveal {
-  --v: .5;
-  --pouce: 1.375rem;
-  --x: calc(var(--pouce) + (100% - 2 * var(--pouce)) * var(--v));
-  position: relative;
+.portrait__tete,
+.portrait__photo,
+.portrait__dessin,
+.portrait__calque,
+.portrait__bouton { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait__photo {
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 var(--r), transparent calc(var(--r) + 1px));
+          mask-image: radial-gradient(circle at var(--mx) var(--my), #000 var(--r), transparent calc(var(--r) + 1px));
+  scale: 1.06;                                   /* effet loupe : la photo est un peu grossie */
+  transform-origin: var(--mx) var(--my);
 }
-.reveal__layer {
-  position: absolute;
-  inset: 0;
+.portrait__dessin {
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), transparent var(--r), #000 calc(var(--r) + 1px));
+          mask-image: radial-gradient(circle at var(--mx) var(--my), transparent var(--r), #000 calc(var(--r) + 1px));
 }
-/* Étiquettes d'emplacement : dessin à gauche, photo à droite (côté où chacun est visible) */
-.reveal__layer::after { max-width: calc(50% - var(--s5)) !important; }
-.reveal__layer:not(.reveal__drawing)::after { left: auto !important; right: var(--s2); text-align: right; }
-/* Images à fond transparent : chaque calque est découpé de SON côté de la ligne
-   (dessin à gauche, photo à droite). Ils ne se superposent jamais, donc la transparence ne gêne pas. */
-.reveal__layer { background: transparent; }
-.reveal__layer > img { object-fit: contain; }
-.reveal__photo   { clip-path: inset(0 0 0 var(--x)); }
-.reveal__drawing { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
-
-/* Poignée minimaliste : un filet + deux petits chevrons ‹ › au centre */
-.reveal__handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--x);
-  width: 1px;
-  translate: -50% 0;
-  background: var(--encre);
-  pointer-events: none;
+@media (hover: hover) {
+  .portrait:hover { --r: calc(var(--taille) * .27); cursor: none; }
 }
-.reveal__handle::before,
-.reveal__handle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border: solid var(--encre);
-  border-width: 0 0 1px 1px;      /* deux côtés d'un carré = un chevron */
-  transition: translate .2s;
-}
-.reveal__handle::before { right: 6px; rotate: 45deg;  translate: 0 -50%; }   /* ‹ */
-.reveal__handle::after  { left: 6px;  rotate: -135deg; translate: 0 -50%; }  /* › */
-/* Au survol, les chevrons s'écartent légèrement : invite à tirer */
-.reveal:hover .reveal__handle::before { translate: -3px -50%; }
-.reveal:hover .reveal__handle::after  { translate: 3px -50%; }
-/* L'input recouvre toute l'image et reste invisible ; son « pouce » a la taille de la poignée */
-.reveal__range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.reveal__range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: calc(var(--pouce) * 2);
-  height: 100vh;
-}
-.reveal__range::-moz-range-thumb {
-  width: calc(var(--pouce) * 2);
-  height: 100vh;
+/* Bouton (clavier, doigt) : la photo se dévoile en entier, depuis le centre, sans cerclage */
+.portrait.est-revele { --r: calc(var(--taille) * .8); --mx: 50%; --my: 50%; }
+.portrait__bouton {
+  z-index: 3;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: inherit;
 }
-/* Focus clavier : l'input est invisible, on montre donc le focus sur tout le portrait */
-.reveal:has(.reveal__range:focus-visible) {
-  outline: 1px solid var(--encre);
-  outline-offset: 6px;
+.portrait__bouton:focus-visible { outline: 2px solid var(--encre); outline-offset: 4px; }
+
+/* Calques : une seule bouche visible (data-bouche) et un état des yeux (data-yeux), écrits par js/about.js */
+.portrait__bouche,
+.portrait__oeil--ferme { visibility: hidden; }
+.portrait[data-bouche="1"] [data-bouche="1"],
+.portrait[data-bouche="2"] [data-bouche="2"],
+.portrait[data-bouche="3"] [data-bouche="3"],
+.portrait[data-bouche="4"] [data-bouche="4"],
+.portrait[data-bouche="5"] [data-bouche="5"] { visibility: visible; }
+/* Yeux séparés : le même calque, coupé au milieu du visage (clip-path), donc chaque œil se ferme seul */
+.portrait__oeil--g { clip-path: inset(0 50% 0 0); }
+.portrait__oeil--d { clip-path: inset(0 0 0 50%); }
+.portrait[data-yeux="fermes"] .portrait__oeil--ouvert,
+.portrait[data-yeux="clin"] .portrait__oeil--d.portrait__oeil--ouvert { visibility: hidden; }
+.portrait[data-yeux="fermes"] .portrait__oeil--ferme,
+.portrait[data-yeux="clin"] .portrait__oeil--d.portrait__oeil--ferme { visibility: visible; }
+
+/* Tête : respiration lente (scale) + inclinaison vers la souris (--tx, --ty, --rot écrits par le JS).
+   Deux propriétés distinctes (scale / transform) : les deux mouvements s'additionnent sans se gêner. */
+@keyframes respire { from { scale: 1; } to { scale: 1.012 1.018; } }
+.portrait__tete {
+  transform-origin: 50% 90%;                     /* le cou */
+  transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--rot, 0deg));
+  transition: transform .6s cubic-bezier(.2, .7, .3, 1);
+  animation: respire 3.2s ease-in-out infinite alternate;
 }
+/* Sourcils : ils se lèvent quand je commence à parler (« Hey! ») */
+.portrait__sourcils { transition: translate .25s ease; }
+.portrait.leve-sourcils .portrait__sourcils { translate: 0 -2.5%; }
+.portrait.surpris .portrait__sourcils { translate: 0 -4%; }
+
+/* Boucles d'oreilles (étoiles du logo), suspendues par leur pointe haute */
+.portrait__boucle {
+  position: absolute;
+  width: 15%;
+  fill: var(--logo-etoile, #e90000);
+  transform-origin: 50% 8%;
+  overflow: visible;
+  /* Pendule : la tête penche, la boucle part dans l'autre sens puis revient, plus lentement que la tête */
+  transform: rotate(calc(var(--rot, 0deg) * -2.5));
+  transition: transform 1.1s cubic-bezier(.3, 1.6, .5, 1);
+}
+.portrait__boucle--g { left: 17.6%; top: 44.6%; }
+.portrait__boucle--d { left: 69.9%; top: 41.9%; width: 15.2%; }
+@keyframes balance { from { rotate: -14deg; } to { rotate: 12deg; } }
+.portrait.parle .portrait__boucle { animation: balance .5s ease-in-out infinite alternate; }
+.portrait.parle .portrait__boucle--d { animation-delay: -.25s; }
+
+/* ÉCRITURE MANUSCRITE : chaque lettre (path) est dévoilée de gauche à droite par js/about.js */
+.about__hey { margin-bottom: var(--s5); }
+/* fill-rule: evenodd : les contours intérieurs (a, o, e) sont des trous, comme dans le SVG d'Affinity */
+.ecriture { display: block; width: min(100%, 28rem); height: auto; fill: currentColor; fill-rule: evenodd; overflow: visible; }
+.js-ecrit .ecriture path { clip-path: inset(-10% 100% -10% 0); }
+/* Texte : chaque caractère est un <span> (créé par le JS), qui apparaît à son tour */
+.js-ecrit [data-ecrit] .car { opacity: 0; }
+.js-ecrit [data-ecrit] .car.vu { opacity: 1; }
+
 .about__title { margin-bottom: var(--s4); }
 .about__text { font-size: var(--fs-s); }
-.about__text p + p { margin-top: var(--s4); }
+.about__corps p + p { margin-top: var(--s4); }
 
 /* PROJECTS */
 .projects {
   padding: var(--s5) var(--gouttiere);
-  background: var(--lavande);
+  /* Rose plein derrière les cartes, puis fondu vers le blanc : raccord avec la Gallery en dessous */
+  background: linear-gradient(to bottom, var(--rose) 0 55%, var(--papier));
   color: var(--indigo);
 }
 .projects__grid {
@@ -447,12 +667,20 @@ a { color: inherit; }
   display: block;
   text-decoration: none;
 }
+/* Même format que les tuiles de projects.html (.tile__media) : mêmes visuels, même cadrage */
 .project__media {
-  aspect-ratio: 4 / 3;
+  display: block;
+  aspect-ratio: 16 / 10;
   border-radius: var(--rayon);
+  container-type: inline-size;   /* les pots OuPS! se dimensionnent en cqi, comme sur projects.html */
 }
 .project__media > img { transition: transform .5s ease; }
 .project:hover .project__media > img { transform: scale(1.03); }
+/* Alé (accueil ET projects.html) : la gamme (fond transparent) posée sur le crème de l'identité,
+   sans être recadrée. Remplace l'ancienne cover SVG : le logo doublait le titre, rendu rose par « difference ». */
+.media.media--ale { background: #f3f7d4; }
+/* ale-gamme-apercu.webp : la gamme recadrée au plus près (sans le filet à droite), presque bord à bord */
+.media--ale > img { object-fit: contain; padding: 3% 4%; }
 /* Titre en mode de fusion « difference » : le blanc s'inverse selon l'image dessous
    (noir sur zone claire, blanc sur zone sombre), donc il reste lisible sans étiquette.
    isolation: isolate limite le mélange à la carte (sinon il se mélangerait aussi au fond lavande). */
@@ -486,9 +714,9 @@ a { color: inherit; }
   align-items: start;
   gap: var(--s2);
 }
-.gallery__item--tall   { aspect-ratio: 3 / 4; }
-.gallery__item--medium { aspect-ratio: 4 / 5; }
-.gallery__item--square { aspect-ratio: 1; }
+/* Aperçu : chaque image entière, à sa proportion d'origine (plus de cadre imposé qui la coupait) */
+.gallery__grid .work,
+.gallery__grid .work img { height: auto; }
 
 /* SKILLS */
 .skills {
@@ -552,16 +780,26 @@ a { color: inherit; }
 .skill:has(.skill__btn[aria-expanded="true"]) .skill__panel { grid-template-rows: 1fr; }
 .skill:has(.skill__btn[aria-expanded="true"]) .skill__panel p { opacity: 1; transition-delay: .15s; }
 
-/* Images empilées : seule l'image active est visible, changement en fondu */
-.skills__media { aspect-ratio: 4 / 3; }
-.skills__media > img {
+/* Visuels empilés : seul l'actif est visible, changement en fondu.
+   Le cadre prend la proportion du visuel actif (--ratio, écrit par js/main.js §3) et s'y ajuste en douceur :
+   chaque visuel est vu entier, sans recadrage. */
+.skills__media {
+  aspect-ratio: var(--ratio, 16 / 10);
+  transition: aspect-ratio .6s cubic-bezier(.2, .7, .2, 1);
+}
+.skills__media > [data-skill] {
   position: absolute;
   inset: 0;
   opacity: 0;
   scale: 1.04;
   transition: opacity .6s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1);
 }
-.skills__media > img.is-active { opacity: 1; scale: 1; }
+.skills__media > .is-active { opacity: 1; scale: 1; }
+.skills__media > :not(.is-active) { pointer-events: none; }
+.skills__media > .skills__ale { padding: 4%; background: #f3f7d4; object-fit: contain; }   /* gamme Alé sur le crème de la marque */
+.skills__double { display: flex; }
+.skills__double img { width: 50%; height: 100%; object-fit: cover; }
+.skills__video { cursor: pointer; }
 
 /* FOOTER (zone du curseur encre, voir js/encre.js) */
 .footer {
@@ -626,7 +864,7 @@ a { color: inherit; }
   margin-top: auto;
   color: var(--papier);
 }
-.footer__logo .logo__placeholder { width: 4.5rem; height: 4.5rem; }
+.footer__logo .logo__svg { height: 5.5rem; }
 .footer__copy {
   font-size: var(--fs-xs);
   color: var(--papier);
@@ -792,7 +1030,8 @@ a { color: inherit; }
   .tile__link:hover .tile__lettres b { transform: translateY(var(--dy, 0)) rotate(var(--rot, 0deg)); }
 
   /* OuPS! : chaque pot vacille, l'un après l'autre */
-  .tile__link:hover .tile__pot img {
+  .tile__link:hover .tile__pot img,
+  .project:hover .tile__pot img {
     animation: pot-vacille 1s ease-out;
     animation-delay: calc(var(--i) * .08s);
   }
@@ -815,7 +1054,7 @@ a { color: inherit; }
   100% { rotate: 0deg; }
 }
 
-/* Easter egg : un clic dans le vide pose un tampon (logo étoile) */
+/* Easter egg : un clic dans le vide pose un tampon (l'étoile du logo) */
 .stamps {
   position: absolute;
   inset: 0;
@@ -1049,6 +1288,43 @@ a { color: inherit; }
 }
 .lightbox__caption .work__title { font-size: var(--fs-m); }
 .lightbox__caption .work__desc { font-size: var(--fs-s); }
+
+/* Flèche retour, en haut à gauche, à la hauteur du logo de la nav (js/main.js §6).
+   Couleur héritée (currentColor) : blanche sur la vidéo, foncée sur fond clair, comme la nav.
+   Mobile : la flèche seule, la place manque à côté de la nav. */
+.retour {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--s5) + 1.75rem);
+  left: var(--gouttiere);
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s2) var(--s2) 0;       /* zone cliquable confortable (≥ 24 px, WCAG 2.5.8) */
+  color: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-underline-offset: .3em;
+}
+.retour__fleche {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.retour:hover .retour__fleche,
+.retour:focus-visible .retour__fleche { translate: -4px 0; }
+.retour:hover .retour__label { text-decoration: underline; }
+.retour:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.retour__label { display: none; }
+@media (min-width: 48em) { .retour__label { display: inline; } }
 
 /* ---------- PAGE PROJET (étude de cas) ----------
    Vidéo en tête (nav + titre posés dessus sur grand écran), courte intro,
@@ -1531,6 +1807,7 @@ ul.case-tregor__grille {
   align-items: start;
 }
 .case-tregor__large { grid-column: 1 / -1; }
+.case-tregor__double { grid-column: span 2; }   /* croquis paysage + croquis portrait : même hauteur sur une ligne */
 .case-tregor__grille .work img { height: auto; }
 /* Monstres détourés (PNG transparents) : posés sur un blanc cassé, filet comme chez Caurel */
 .case-tregor__monstre .work { background: #f4f1ec; outline: 1px solid var(--ph-trait); outline-offset: -1px; }
@@ -1538,7 +1815,7 @@ ul.case-tregor__grille {
 @media (min-width: 48em) {
   .case-tregor { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s7); align-items: start; }
   .case-tregor__texte { position: sticky; top: var(--s6); }
-  .case-tregor__jeu { aspect-ratio: 16 / 9; }
+  .case-tregor__jeu { aspect-ratio: 4 / 3; }   /* l'accueil de la carte (logo, titre, 3 cases) tient sans défiler */
   ul.case-tregor__grille { gap: var(--s4); }
 }
 
@@ -1604,7 +1881,7 @@ ul.case-tregor__grille {
     grid-template-columns: 1fr 1.6fr;
     align-items: center;
   }
-  .about__portrait { width: min(20rem, 100%); }
+  .portrait { --taille: 20rem; }
   .about__title { text-align: right; }
 
   .projects__grid { grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
@@ -1631,9 +1908,11 @@ ul.case-tregor__grille {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .apparait { opacity: 1; translate: none; }
-  /* Hero : dessin affiché fini et immobile */
-  .hero__dessin * { animation: none !important; }
-  .hero__dessin .trait { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: .55; }
-  .hero__dessin .etoile { opacity: .7; }
+  /* Hero : dessin immobile, sans ondulation */
+  .hero__dessin, .hero__dessin .couche, .hero__fond::after { animation: none; }
+  .couche--cheveux-derriere, .couche--cheveux-devant { filter: none; }
+  .couche--veines { -webkit-mask-image: none; mask-image: none; }
+  /* Portrait : yeux ouverts, pas de balancement */
+  .portrait__tete, .portrait__boucle { animation: none !important; }
   @view-transition { navigation: none; }
 }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attrape ton amour ! – Lannion Trégor Cinéma</title>
+  <!-- Polices Google Fonts : Lobster (titres rétro) + Nunito (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="jeu">
+    <!-- La pellicule de film qui encadre la scène (bandes perforées en CSS) -->
+    <div class="pellicule">
+    <!-- La scène 16:9 : les images sont choisies en JavaScript selon le couple -->
+    <div id="scene" class="scene">
+      <img id="fond" class="fond decor" alt="">
+
+      <!-- Éléments de décor en plus : le CSS n'affiche que ceux du couple en cours -->
+      <img class="deco decor mouette" data-pour="couple1" src="assets/couple1/elements/mouette.webp" alt="">
+      <img class="deco decor projecteur" data-pour="couple2" src="assets/couple2/elements/projecteur.webp" alt="">
+      <img class="deco decor public" data-pour="couple2" src="assets/couple2/elements/public-lunettes-3d.webp" alt="">
+      <img class="deco decor ballons" data-pour="couple2" src="assets/couple2/elements/ballons-coeurs.webp" alt="">
+      <img class="deco decor lampadaire" data-pour="couple3" src="assets/couple3/elements/lampadaire.webp" alt="">
+      <img class="deco decor banc" data-pour="couple3" src="assets/couple3/elements/banc.webp" alt="">
+
+      <!-- L'avion qui traverse le ciel avec sa banderole (animation 100 % CSS) -->
+      <div class="avion" aria-hidden="true">
+        <img src="assets/couple1/elements/avion-banderole.webp" alt="">
+        <span>Je t'aime !</span>
+      </div>
+
+      <p id="compteur" class="compteur">❤ 0/3</p>
+      <p id="vies" class="compteur vies">♥♥♥</p>
+      <!-- Bouton pour couper / remettre la musique (géré dans musique.js) -->
+      <button id="bouton-musique" class="bouton-musique" type="button">♫</button>
+      <img id="femme" class="perso femme" alt="">
+      <img id="homme" class="perso homme" alt="">
+
+      <!-- Écran de départ -->
+      <section id="accueil" class="ecran visible">
+        <h1>Attrape ton amour !</h1>
+        <p>Utilise ← → pour rattraper ta moitié<br>
+          et ↑ pour sauter par-dessus les obstacles</p>
+        <button id="jouer" class="bouton">Jouer</button>
+      </section>
+
+      <!-- Carton de film muet entre deux couples (texte rempli en JavaScript) -->
+      <section id="intertitre" class="intertitre">
+        <p id="acte" class="acte"></p>
+        <h2 id="titre-acte"></h2>
+      </section>
+
+      <!-- Écran perdu : l'homme déçu en grand -->
+      <section id="perdu" class="ecran">
+        <img id="homme-perdu" class="grand-homme" alt="L'homme déçu">
+        <h2>Rendez-vous manqué…</h2>
+        <p>Même au cinéma, l'amour demande parfois une deuxième prise !</p>
+        <button id="rejouer-perdu" class="bouton">Rejouer</button>
+      </section>
+
+      <!-- Écran de fin -->
+      <section id="fin" class="ecran">
+        <!-- Les 3 couples réunis sont ajoutés ici en JavaScript -->
+        <div id="couples" class="couples"></div>
+        <h2>Bonne année 2027 !</h2>
+        <p>Lannion Trégor Cinéma vous souhaite une année pleine d'amour et de cinéma</p>
+        <div class="boutons">
+          <button id="rejouer" class="bouton">Rejouer</button>
+          <a href="../index.html" class="bouton secondaire">Retour à l'accueil</a>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <!-- Flèches tactiles (visibles seulement sur écran tactile) -->
+    <div class="tactile">
+      <button id="gauche" class="fleche" aria-label="Aller à gauche">←</button>
+      <button id="haut" class="fleche" aria-label="Sauter">↑</button>
+      <button id="droite" class="fleche" aria-label="Aller à droite">→</button>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+  <script src="musique.js"></script>
+<!-- Flèche de retour vers la page d'accueil -->
+<script src="../accueil/retour.js"></script>
+</body>
+</html>

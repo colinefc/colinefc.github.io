@@ -13,12 +13,15 @@ import { shapes, links, layouts } from "../scene/shapes.js";
 import { nettoyer, construireMot, MOT_PAR_DEFAUT } from "./mot.js";
 import { POLICES } from "./trace.js";
 import { lireCouleurs, ecrireCouleurs, appliquerCouleurs } from "./couleurs.js";
+import { PALETTES, paletteAuHasard } from "./palettes.js";
+import { createSon } from "./son.js";
+import { createJouets } from "./jouets.js";
 
 installErrors();
 
 // ---------- Le mot ----------
 const params = new URLSearchParams(location.search);
-const police = params.get("font") in POLICES ? params.get("font") : "grotesk";
+const police = params.get("font") in POLICES ? params.get("font") : "geometric";
 let texte = nettoyer(params.get("word")) || MOT_PAR_DEFAUT;
 
 const lettresAccueil = shapes.filter((s) => s.type === "glyph");
@@ -48,10 +51,52 @@ const champCouleurs = form.elements.colors;
 const majCouleurs = () => { champCouleurs.value = ecrireCouleurs(pastilles.map((p) => p.value)); };
 pastilles.forEach((p, i) => { p.value = couleurs[i]; p.addEventListener("input", majCouleurs); });
 majCouleurs();
-document.getElementById("couleurs-defaut").addEventListener("click", () => {
-  pastilles.forEach((p, i) => { p.value = couleursDefaut[i]; });
+
+// ---------- Appliquer tout de suite ----------
+// Chaque réglage relance la scène avec la nouvelle adresse (?word=…&font=…&colors=…).
+// location.replace et non un envoi classique : l'historique ne se remplit pas, donc la flèche
+// « retour » de la page projet (qui contient l'outil en iframe) ramène bien à la page précédente.
+// On retient le contrôle qui avait le focus pour le lui rendre après le rechargement (clavier).
+function appliquer(focus) {
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({ word: form.elements.word.value, font: form.elements.font.value, colors: champCouleurs.value });
+  if (focus) sessionStorage.setItem("ll-focus", focus);
+  location.replace(url);
+}
+form.addEventListener("submit", (e) => { e.preventDefault(); appliquer(); });
+form.querySelectorAll('input[name="font"]').forEach((r) => r.addEventListener("change", () => appliquer(`#outils input[name="font"][value="${r.value}"]`)));
+pastilles.forEach((p, i) => p.addEventListener("change", () => appliquer(`.l-couleur:nth-of-type(${i + 1}) input`)));   // « change » : à la fermeture du sélecteur
+
+const choisirPalette = (liste, focus) => {
+  pastilles.forEach((p, i) => { p.value = liste[i]; });
   majCouleurs();
+  appliquer(focus);
+};
+document.getElementById("couleurs-defaut").addEventListener("click", () => choisirPalette(couleursDefaut, "#couleurs-defaut"));
+
+// Palettes prêtes : un bouton par palette (6 bandes de couleur), « enfoncé » si c'est la palette en cours
+const zonePalettes = document.getElementById("palettes");
+const meme = (a, b) => a.every((c, i) => c.toLowerCase() === b[i].toLowerCase());
+[{ nom: "Original", couleurs: couleursDefaut }, ...PALETTES].forEach(({ nom, couleurs: liste }) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "l-palette";
+  b.dataset.nom = nom;
+  b.title = nom;
+  b.setAttribute("aria-label", `${nom} palette`);
+  b.setAttribute("aria-pressed", String(meme(liste, couleurs)));
+  for (const c of liste) b.append(Object.assign(document.createElement("span"), { style: `background:${c}` }));
+  b.addEventListener("click", () => choisirPalette(liste, `.l-palette[data-nom="${nom}"]`));
+  zonePalettes.append(b);
 });
+document.getElementById("palette-hasard").addEventListener("click", () => choisirPalette(paletteAuHasard(), "#palette-hasard"));
+
+// Après un rechargement dû à un réglage : on rend le focus au contrôle utilisé
+const dejaFocus = sessionStorage.getItem("ll-focus");
+if (dejaFocus) {
+  sessionStorage.removeItem("ll-focus");
+  document.querySelector(dejaFocus)?.focus({ preventScroll: true });
+}
 
 const statut = document.getElementById("statut");
 document.getElementById("partager").addEventListener("click", async () => {
@@ -83,9 +128,14 @@ const physics = createPhysics(scene, life);
 const linkView = createLinks(scene, physics, life);
 const hover = createHover(scene, physics, linkView, life);
 createMorph(scene, physics, life);
-const decor = createDecor(document.getElementById("decor"), scene, physics, life);
+const decor = createDecor(document.getElementById("decor"), scene, physics, life, { palette: couleurs });
 createBeams({ scene, decor, physics, life });
 const effects = createEffects({ physics, life, decor });
+const jouets = createJouets({
+  physics, life, decor, svg: scene.svg, sceneEl, decorCanvas: document.getElementById("decor"),
+  son: createSon(), texte, form, statut,
+  couleursLettres: shapes.filter((s) => s.type === "glyph").map((s) => [s.id, s.hover]),
+});
 
 createDrag(scene.svg, physics, {
   onGrab: (id) => hover.grab(id),
@@ -97,11 +147,13 @@ createDrag(scene.svg, physics, {
     hover.release(e);
     life.hold(id, false);
     effects.release(id, info);
+    if (info.held) jouets.explosion();
   },
   // Clic bref (ou Entrée) : la lettre sursaute et bouscule ses voisines
   onActivate: (id) => {
     life.excite(id, 0.7);
     physics.burst(id, 6);
+    jouets.sursaut(id);
   },
 });
 

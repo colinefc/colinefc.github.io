@@ -37,7 +37,7 @@ const LETTRES = "abcdefghijklmnopqrstuvwxyz".split("");
 
 /** Charge la police du site et les pages, puis renvoie les feuilles et la fonction de dessin */
 export async function preparer(ctx) {
-  const police = (fichier, graisse) => new FontFace("Alte Haas Grotesk", `url(/alte_haas_grotesk/${fichier})`, { weight: graisse });
+  const police = (fichier, graisse) => new FontFace("Alte Haas Grotesk", `url(/fonts/alte-haas-grotesk/${fichier})`, { weight: graisse });
   for (const f of [police("AlteHaasGroteskRegular.ttf", "400"), police("AlteHaasGroteskBold.ttf", "700")]) {
     document.fonts.add(await f.load());
   }

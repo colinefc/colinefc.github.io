@@ -19,10 +19,10 @@ done
 $FF -hide_banner -loglevel warning -y -framerate 30 -i frames/16x9/%04d.png \
   -c:v libvpx-vp9 -b:v 0 -crf 32 -row-mt 1 -pix_fmt yuv420p "$OUT/ale-reel-16x9.webm"
 
-# Poster : image à 6,7 s (dernier plan : logo + phrase)
+# Poster : première image (logo sur vert) : pas de saut quand la lecture démarre
 for F in 16x9 9x16; do
-  $FF -hide_banner -loglevel warning -y -i frames/$F/0200.png -frames:v 1 -update 1 -q:v 3 "$OUT/ale-reel-$F-poster.jpg"
+  $FF -hide_banner -loglevel warning -y -i frames/$F/0000.png -frames:v 1 -update 1 -q:v 3 "$OUT/ale-reel-$F-poster.jpg"
 done
-$FF -hide_banner -loglevel warning -y -i frames/16x9/0200.png -frames:v 1 -update 1 -c:v libwebp -quality 82 "$OUT/ale-reel-16x9-poster.webp"
+$FF -hide_banner -loglevel warning -y -i frames/16x9/0000.png -frames:v 1 -update 1 -c:v libwebp -quality 82 "$OUT/ale-reel-16x9-poster.webp"
 
 ls -lh "$OUT"

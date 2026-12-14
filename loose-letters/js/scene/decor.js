@@ -19,19 +19,33 @@ const STOPS = [
   [0.9, [255, 216, 74]],
   [1.0, [255, 255, 255]],
 ];
-const LUT = Array.from({ length: 64 }, (_, i) => {
+/** Table de 64 couleurs, interpolées entre les étapes (calculée une fois : rapide à chaque image). */
+const tableDe = (stops) => Array.from({ length: 64 }, (_, i) => {
   const t = i / 63;
-  let a = STOPS[0], b = STOPS[STOPS.length - 1];
-  for (let k = 0; k < STOPS.length - 1; k++) if (t >= STOPS[k][0] && t <= STOPS[k + 1][0]) { a = STOPS[k]; b = STOPS[k + 1]; break; }
+  let a = stops[0], b = stops[stops.length - 1];
+  for (let k = 0; k < stops.length - 1; k++) if (t >= stops[k][0] && t <= stops[k + 1][0]) { a = stops[k]; b = stops[k + 1]; break; }
   const u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]);
   const c = a[1].map((v, j) => Math.round(v + (b[1][j] - v) * u));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 });
 
+/**
+ * Dégradé tiré d'une palette (#rrggbb) : couleurs rangées de la plus sombre à la plus claire,
+ * réparties de 0 à 0,9, puis du blanc au sommet des vagues (comme le dégradé d'origine).
+ */
+function stopsDePalette(couleurs) {
+  const rgb = couleurs.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+  const lum = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  rgb.sort((a, b) => lum(a) - lum(b));
+  return [...rgb.map((c, i) => [(i / (rgb.length - 1)) * 0.9, c]), [1, [255, 255, 255]]];
+}
+
 const MAX_PARTICLES = 360;
 
-export function createDecor(canvas, scene, physics, life) {
+/** palette (facultative) : les points du fond prennent ces couleurs au lieu du dégradé d'origine. */
+export function createDecor(canvas, scene, physics, life, { palette } = {}) {
   const ctx = canvas.getContext("2d");
+  const LUT = tableDe(palette ? stopsDePalette(palette) : STOPS);
   let W = 0, H = 0, dpr = 1;
   let bx = new Float32Array(0), by = new Float32Array(0);
   let spacing = 30;

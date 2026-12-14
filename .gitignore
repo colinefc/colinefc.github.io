@@ -8,20 +8,13 @@ presentation/taolenn/frames/
 # Réglages locaux de Claude Code
 .claude/settings.local.json
 
-# Fichiers de travail hors site (captures, maquettes, sources d'autres projets)
-/abc/
-/ale/
-/MacBook Air - 3.png
-/maquette taolenn.png
-/pagegallerie.png
-/projects.png
+# Fichiers de travail hors site (originaux, captures, maquettes, PDF de SAE) : sur le disque, pas en ligne
+/sources/
 
-# Fichiers lourds non affichés par le site (limite GitHub : 100 Mo/fichier, ~1 Go/site)
-/pezh/Mon film 3.MOV
-/oxxo/1A2_OXXO_Feunteun_v2_FR.mp4
-/interasso/interasso copie/
+# Fichiers de création lourds
 *.ai
 *.af
+*~lock~
 
 # Galerie : originaux lourds ignorés, seules les versions web (img/gallery/web/) sont versionnées
 /img/gallery/*

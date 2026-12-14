@@ -85,7 +85,8 @@
   animation: oups-arrive .6s cubic-bezier(.3, 1.5, .5, 1) var(--d) both;
 }
 /* La coupe, posée en dernier, vacille : c'est le « oups » */
-.oups-scene.est-visible .oups-pot:nth-child(3) img {
+/* Spécificité volontairement basse (.est-visible seul) : le survol / toucher, déclarés après, peuvent la remplacer */
+.est-visible .oups-pot:nth-child(3) img {
   animation: oups-vacille 1.1s ease-out 1s both;
 }
 /* Survol (souris) ou toucher (classe ajoutée par js/oups.js) : le pot vacille */

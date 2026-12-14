@@ -106,7 +106,8 @@ if (page) {
   page.prepend(calque);
 
   const encres = ["var(--indigo)", "var(--nuit)", "var(--lavande)"];
-  const etoile = document.querySelector(".logo__placeholder").innerHTML;
+  // Le tampon = l'étoile du haut du logo (img/logo.svg) ; viewBox = son cadre dans le sprite
+  const etoile = '<use href="img/logo.svg#etoile-haut"/>';
 
   page.addEventListener("click", (e) => {
     // Pas de tampon sur un lien, un bouton ou un projet actif
@@ -114,7 +115,7 @@ if (page) {
 
     const zone = page.getBoundingClientRect();
     const tampon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    tampon.setAttribute("viewBox", "0 0 48 48");
+    tampon.setAttribute("viewBox", "445 101 256 274");
     tampon.classList.add("stamp");
     tampon.innerHTML = etoile;
     tampon.style.left = `${e.clientX - zone.left}px`;

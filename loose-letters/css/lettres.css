@@ -15,7 +15,7 @@
   z-index: 2;
   top: 20px;
   left: 20px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -25,13 +25,43 @@
 .l-entete a { color: var(--blanc-casse); pointer-events: auto; }   /* …mais le lien reste cliquable */
 .l-titre { font: inherit; color: var(--blanc-casse); }
 
+/* ---- Son : interrupteur à part, en haut à droite de la scène ---- */
+.l-son {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.6);
+  color: var(--blanc-casse);
+  font: 500 0.75rem var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.l-son:hover { border-color: var(--blanc-casse); }
+.l-son[aria-pressed="true"] { background: var(--blanc-casse); color: var(--noir); }
+.l-son__ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.l-son__hp { fill: currentColor; }
+.l-son[aria-pressed="false"] .l-son__ondes,
+.l-son[aria-pressed="true"] .l-son__barre { display: none; }
+.l-son kbd { padding: 0 4px; border: 1px solid currentColor; font: inherit; font-size: 0.6875rem; opacity: 0.7; }
+@media (hover: none) { .l-son kbd { display: none; } }
+
 /* ---- Outils ---- */
 .l-outils {
   display: grid;
   gap: 14px;
   padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--trait);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 0.8125rem;
 }
 
@@ -43,10 +73,9 @@
   border-radius: 0;
   background: none;
   color: var(--blanc-casse);
-  font: 900 clamp(1.75rem, 6vw, 2.75rem) / 1.1 var(--font-titre);
-  text-transform: uppercase;
+  font: 800 clamp(1.75rem, 6vw, 2.75rem) / 1.1 var(--font-ui);
 }
-.l-champ input::placeholder { color: var(--discret); text-transform: none; font-weight: 400; }
+.l-champ input::placeholder { color: var(--discret); font-weight: 400; }
 .l-champ input:focus-visible { outline: none; border-bottom-width: 3px; padding-bottom: 4px; }
 
 /* Choix de police : boutons radio natifs (clavier : flèches), chaque nom écrit dans sa police */
@@ -70,9 +99,10 @@
 .l-police:hover span { border-bottom-color: var(--trait); }
 .l-police input:checked + span { border-bottom-color: var(--blanc-casse); }
 .l-police input:focus-visible + span { outline: 2px solid var(--blanc-casse); outline-offset: 4px; }
-.l-police--grotesk { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
 .l-police--didone { font-family: Didot, "Bodoni 72", "Bodoni MT", Georgia, serif; font-weight: 700; }
 .l-police--mono { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-weight: 700; }
+.l-police--geometric { font-family: Futura, "Century Gothic", "Avenir Next", sans-serif; font-weight: 700; }
+.l-police--typewriter { font-family: "American Typewriter", "Courier New", serif; font-weight: 700; }
 
 /* Police et couleurs, l'une sous l'autre */
 .l-reglages { display: grid; gap: 12px; }
@@ -102,6 +132,31 @@
 .l-couleur input::-moz-color-swatch { border: 0; }
 .l-couleur input:hover { border-color: var(--blanc-casse); }
 .l-couleur input:focus-visible { outline: 2px solid var(--blanc-casse); outline-offset: 2px; }
+
+/* Palettes prêtes : 6 bandes verticales par bouton ; la palette en cours est soulignée d'un cadre clair */
+.l-palettes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; }
+.l-palettes legend {
+  float: left;
+  margin-right: 10px;
+  color: var(--discret);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.l-palettes__liste { display: flex; flex-wrap: wrap; gap: 6px; }
+.l-palette {
+  display: flex;
+  width: 54px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--trait);
+  background: none;
+  cursor: pointer;
+  transition: translate 0.15s;
+}
+.l-palette span { flex: 1; }
+.l-palette:hover { translate: 0 -2px; border-color: var(--blanc-casse); }
+.l-palette[aria-pressed="true"] { outline: 2px solid var(--blanc-casse); outline-offset: 2px; }
+.l-palette:focus-visible { outline: 2px dashed var(--blanc-casse); outline-offset: 3px; }
 
 /* Bouton discret, en texte souligné */
 .l-lien {
@@ -133,17 +188,50 @@
 .l-bouton:hover, .l-bouton--plein { background: var(--blanc-casse); color: var(--noir); }
 .l-bouton--plein:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--blanc-casse); }
 
+/* Jouets : petits boutons texte ; « enfoncé » (aria-pressed) = inversé */
+/* Téléphone : une seule ligne qui défile à l'horizontale, pour laisser la place aux lettres */
+.l-jouets { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+.l-jouet { flex-shrink: 0; }
+@media (min-width: 900px) { .l-jouets { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+.l-jouet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--trait);
+  background: none;
+  color: var(--blanc-casse);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.l-jouet:hover { border-color: var(--blanc-casse); }
+.l-jouet[aria-pressed="true"] { background: var(--blanc-casse); border-color: var(--blanc-casse); color: var(--noir); }
+.l-jouet kbd {
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  font: inherit;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+@media (hover: none) { .l-jouet kbd { display: none; } }   /* pas de clavier sur téléphone */
+
 .l-aide { color: var(--discret); }
 .l-statut { margin-left: 12px; color: var(--blanc-casse); word-break: break-all; }
 
 /* ---- Écran large : une seule ligne d'outils ---- */
 @media (min-width: 900px) {
   .l-outils {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, max-content) auto;   /* le mot garde au moins 12rem ; les réglages passent à la ligne */
     align-items: end;
     column-gap: 32px;
     padding-inline: 32px;
   }
   .l-entete { top: 28px; left: 32px; }
-  .l-aide { grid-column: 1 / -1; }
+  .l-son { top: 22px; right: 32px; }
+  .l-aide, .l-jouets { grid-column: 1 / -1; }
 }

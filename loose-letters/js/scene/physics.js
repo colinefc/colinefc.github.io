@@ -50,6 +50,10 @@ export function createPhysics(scene, life) {
   let driftAmp = 0;
   let size = { W: 0, H: 0 };
   const collisionListeners = [];
+  // Jouets (js/lettres/jouets.js) : gravité, chocs entre formes, force des ancrages (1 = normal, 0 = libres)
+  let gravite = { x: 0, y: 0 };
+  let collisions = false;
+  let ancre = 1;
   const frameListeners = [];
 
   function localCentre(outline) {
@@ -78,7 +82,7 @@ export function createPhysics(scene, life) {
       restitution: TUNING.restitution,
       friction: 0,
       frictionAir: TUNING.frictionAir,
-      collisionFilter: { group: -1 }, // groupe négatif : les formes ne se heurtent pas entre elles
+      collisionFilter: { group: collisions ? 0 : -1 }, // groupe négatif : les formes ne se heurtent pas entre elles
     };
 
     let body;
@@ -118,7 +122,7 @@ export function createPhysics(scene, life) {
 
   function build({ W, H, items }) {
     if (engine) Engine.clear(engine);
-    engine = Engine.create({ gravity: { x: 0, y: 0, scale: 0 }, positionIterations: 8, velocityIterations: 6 });
+    engine = Engine.create({ gravity: { ...gravite, scale: 0.001 }, positionIterations: 8, velocityIterations: 6 });
     world = engine.world;
     size = { W, H };
     driftAmp = TUNING.drift * Math.min(W, H);
@@ -204,13 +208,15 @@ export function createPhysics(scene, life) {
           const bow = Math.sin(Math.PI * p) * 0.16 * dist * e.bow;
           e.base.x = e.name.x + dx * p + (-dy / dist) * bow;
           e.base.y = e.name.y + dy * p + (dx / dist) * bow;
-          e.homeC.stiffness = lerp(TUNING.homeStiffnessName, TUNING.homeStiffness, p);
+          e.homeC.stiffness = lerp(TUNING.homeStiffnessName, TUNING.homeStiffness, p) * ancre;
 
           // Rotation : droite dans le nom, libre ensuite
           let err = body.angle - e.scene.rot * p;
           err = Math.atan2(Math.sin(err), Math.cos(err));
           body.torque -= (err * TUNING.rotK + body.angularVelocity * TUNING.rotC) * body.inertia * (1 - p);
         }
+
+        else e.homeC.stiffness = TUNING.homeStiffness * ancre;
 
         // Dérive lente : discrète dans le nom, ample dans la scène
         const amp = driftAmp * (0.15 + 0.85 * p) * (1 + 1.6 * en);
@@ -257,15 +263,47 @@ export function createPhysics(scene, life) {
     /** Onde de choc : repousse les autres formes à partir de la forme `id`. */
     burst(id, strength) {
       const src = entries.get(id)?.body.position;
-      if (!src) return;
+      if (src) this.blast(src, strength, id);
+    },
+
+    /** Onde de choc à partir d'un point (double-clic dans le vide, par exemple). */
+    blast(src, strength, sauf = null) {
       const reach = 0.8 * Math.min(size.W, size.H);
       for (const [oid, e] of entries) {
-        if (oid === id) continue;
+        if (oid === sauf) continue;
         const dx = e.body.position.x - src.x, dy = e.body.position.y - src.y;
         const d = Math.hypot(dx, dy) || 1;
         const k = (strength * Math.exp(-d / reach)) / d;
         Body.setVelocity(e.body, { x: e.body.velocity.x + dx * k, y: e.body.velocity.y + dy * k });
         Body.setAngularVelocity(e.body, e.body.angularVelocity + (Math.random() - 0.5) * 0.006 * strength);
+      }
+    },
+
+    /** Pousse une forme (vitesse ajoutée, en px par pas) : le vent du pinceau. */
+    push(id, vx, vy) {
+      const b = entries.get(id)?.body;
+      if (b) Body.setVelocity(b, { x: b.velocity.x + vx, y: b.velocity.y + vy });
+    },
+
+    /** Secousse : chaque forme part dans une direction au hasard. */
+    shake(strength) {
+      for (const { body } of entries.values()) {
+        const a = Math.random() * Math.PI * 2, v = strength * (0.5 + Math.random());
+        Body.setVelocity(body, { x: body.velocity.x + Math.cos(a) * v, y: body.velocity.y + Math.sin(a) * v });
+        Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - 0.5) * 0.02 * strength);
+      }
+    },
+
+    /** Gravité (x, y entre -1 et 1). Avec une gravité, les ancrages lâchent et les formes se heurtent. */
+    setGravity(x, y) {
+      gravite = { x, y };
+      if (engine) { engine.gravity.x = x; engine.gravity.y = y; }
+    },
+    setLoose(libre) {
+      ancre = libre ? 0 : 1;
+      collisions = libre;
+      for (const { body } of entries.values()) {
+        for (const part of body.parts) part.collisionFilter.group = libre ? 0 : -1;
       }
     },
 

@@ -10,9 +10,10 @@
 
 /** Polices système proposées (présentes sur Mac et Windows ; sinon le navigateur prend la suivante). */
 export const POLICES = {
-  grotesk: { nom: "Grotesk", css: (px) => `900 ${px}px "Arial Black", "Helvetica Neue", Arial, sans-serif` },
   didone: { nom: "Didone", css: (px) => `700 ${px}px Didot, "Bodoni 72", "Bodoni MT", Georgia, serif` },
   mono: { nom: "Mono", css: (px) => `700 ${px}px Menlo, Consolas, "DejaVu Sans Mono", monospace` },
+  geometric: { nom: "Geometric", css: (px) => `700 ${px}px Futura, "Century Gothic", "Avenir Next", sans-serif` },
+  typewriter: { nom: "Typewriter", css: (px) => `700 ${px}px "American Typewriter", "Courier New", serif` },
 };
 
 const PX = 180;        // taille du tracé dans le canvas (plus grand = plus précis, plus lent)
@@ -111,7 +112,7 @@ function simplifierBoucle(pts) {
 const aire = (p) => Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2;
 
 /** Trace un caractère dans la police donnée. Renvoie null si le caractère n'a pas d'encre (espace…). */
-export function tracerLettre(car, police = POLICES.grotesk) {
+export function tracerLettre(car, police = POLICES.geometric) {
   const font = police.css(PX);
   ctx.font = font;
   const capH = ctx.measureText("H").actualBoundingBoxAscent || PX * 0.7;

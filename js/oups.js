@@ -10,8 +10,14 @@
   if (!scene || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   scene.classList.add("js-anim");
-  // Deux frames d'attente : le navigateur affiche d'abord les pots cachés, puis lance l'animation
-  requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add("est-visible")));
+  // Les pots sont des SVG lourds (texture intégrée) : sans attendre, l'animation partait avant leur
+  // décodage → un pot apparaissait grisé, seul, puis les autres surgissaient d'un coup.
+  // img.decode() promet que l'image est prête à s'afficher ; délai max 2,5 s pour ne jamais rester vide.
+  const prets = [...scene.querySelectorAll("img")].map((img) => img.decode().catch(() => {}));
+  const delaiMax = new Promise((ok) => setTimeout(ok, 2500));
+  Promise.race([Promise.all(prets), delaiMax]).then(() =>
+    requestAnimationFrame(() => scene.classList.add("est-visible"))
+  );
 
   // Écrans tactiles (pas de survol) : un toucher fait vaciller le pot
   scene.querySelectorAll(".oups-pot").forEach((pot) => {

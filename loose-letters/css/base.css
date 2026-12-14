@@ -1,5 +1,14 @@
 /* ===== BASE : variables, reset, typo ===== */
 
+/* Outfit (police de l'interface), hébergée dans le projet : pas d'appel à Google Fonts.
+   Fichier variable : une seule police pour toutes les graisses (100 à 900). Licence SIL OFL. */
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Polices : dépose tes fichiers dans assets/fonts/ puis décommente.
 @font-face {
   font-family: "FFF Acid Grotesk";
@@ -22,6 +31,7 @@
 
   --font-titre: "FFF Acid Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-ui: "Outfit", "Helvetica Neue", Arial, sans-serif;
 
   /* DA « Lumière et encre » : la nuit, les couleurs s'additionnent comme de la lumière (screen) ;
      le jour, elles se superposent comme de l'encre (multiply). Les sections [data-tone] redéfinissent --fusion. */

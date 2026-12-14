@@ -6,9 +6,9 @@
   <title>Loose Letters</title>
   <meta name="description" content="Type a word and play with it: drag the letters, hold one to charge it, let go to make it burst.">
   <meta name="theme-color" content="#050505">
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/base.css?v=5">
   <link rel="stylesheet" href="css/scene.css">
-  <link rel="stylesheet" href="css/lettres.css">
+  <link rel="stylesheet" href="css/lettres.css?v=5">
 </head>
 <body class="l-body">
   <main class="l-stage">
@@ -16,6 +16,16 @@
       <h1 class="l-titre">Loose Letters</h1>
       <p>A type toy by <a href="../project-loose-letters.html" target="_top">Coline</a></p>
     </header>
+
+    <!-- Son, à part des autres jouets : en haut à droite de la scène. Barré = coupé (aria-pressed="false"). -->
+    <button class="l-son" type="button" id="j-son" aria-pressed="false">
+      <svg class="l-son__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="l-son__hp" d="M4 9h4l5-4v14l-5-4H4z"/>
+        <path class="l-son__ondes" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>
+        <path class="l-son__barre" d="M16 9l5 6M21 9l-5 6"/>
+      </svg>
+      <span>Sound</span> <kbd>M</kbd>
+    </button>
     <div id="scene" class="scene">
       <canvas id="decor" class="decor" aria-hidden="true"></canvas>
       <!-- Le SVG des lettres est injecté par js/scene/render.js -->
@@ -26,20 +36,28 @@
   <form class="l-outils" id="outils" action="index.html" method="get">
     <label class="l-champ">
       <span class="sr-only">Your word (up to 14 letters; spaces make new lines, 3 lines at most)</span>
-      <input name="word" type="text" maxlength="40" placeholder="Type a word" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="go">
+      <input name="word" type="text" maxlength="40" placeholder="Type a word" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="go">
     </label>
 
     <div class="l-reglages">
       <fieldset class="l-polices">
         <legend>Typeface</legend>
-        <label class="l-police l-police--grotesk"><input type="radio" name="font" value="grotesk" checked><span>Grotesk</span></label>
+        <label class="l-police l-police--geometric"><input type="radio" name="font" value="geometric" checked><span>Geometric</span></label>
         <label class="l-police l-police--didone"><input type="radio" name="font" value="didone"><span>Didone</span></label>
         <label class="l-police l-police--mono"><input type="radio" name="font" value="mono"><span>Mono</span></label>
+        <label class="l-police l-police--typewriter"><input type="radio" name="font" value="typewriter"><span>Typewriter</span></label>
       </fieldset>
 
-      <!-- Couleurs : les lettres les prennent dans l'ordre, en boucle. Valeurs remplies par js/lettres/app.js -->
+      <!-- Palettes prêtes (js/lettres/palettes.js) : les boutons sont créés par js/lettres/app.js -->
+      <fieldset class="l-palettes">
+        <legend>Palettes</legend>
+        <div id="palettes" class="l-palettes__liste"></div>
+        <button class="l-lien" type="button" id="palette-hasard">Random</button>
+      </fieldset>
+
+      <!-- Couleurs une à une : les lettres les prennent dans l'ordre, en boucle. Valeurs remplies par js/lettres/app.js -->
       <fieldset class="l-couleurs">
-        <legend>Colours</legend>
+        <legend>Custom</legend>
         <label class="l-couleur"><span class="sr-only">Colour 1</span><input type="color" value="#1f3cff"></label>
         <label class="l-couleur"><span class="sr-only">Colour 2</span><input type="color" value="#ff3e8a"></label>
         <label class="l-couleur"><span class="sr-only">Colour 3</span><input type="color" value="#ff6a1a"></label>
@@ -56,12 +74,21 @@
       <button class="l-bouton" type="button" id="partager">Copy link</button>
     </div>
 
-    <p class="l-aide">Drag a letter · hold it to charge · let go to burst <span id="statut" class="l-statut" role="status"></span></p>
+    <!-- Jouets (js/lettres/jouets.js) : boutons simples, aria-pressed pour ceux qui restent enfoncés -->
+    <div class="l-jouets" role="group" aria-label="Toys">
+      <button class="l-jouet" type="button" id="j-gravite" aria-pressed="false">Gravity <kbd>G</kbd></button>
+      <button class="l-jouet" type="button" id="j-secouer">Shake <kbd>S</kbd></button>
+      <button class="l-jouet" type="button" id="j-pause" aria-pressed="false">Freeze <kbd>F</kbd></button>
+      <button class="l-jouet" type="button" id="j-image">Save image <kbd>P</kbd></button>
+      <button class="l-jouet" type="button" id="j-surprise">Surprise me <kbd>X</kbd></button>
+    </div>
+
+    <p class="l-aide">Drag a letter · hold it to charge · let go to burst · paint in the empty space · double-click it to blast <span id="statut" class="l-statut" role="status"></span></p>
   </form>
 
   <!-- Matter.js (MIT), copie locale : définit window.Matter pour js/scene/physics.js -->
   <script src="js/vendor/matter.min.js"></script>
-  <script type="module" src="js/lettres/app.js"></script>
+  <script type="module" src="js/lettres/app.js?v=5"></script>
   <!-- Copie de lettres.html du portfolio v1 (~/Projets/portfolio) : y faire les corrections, puis recopier.
        Le menu du v1 est retiré ; le lien « Coline » ramène à la page projet du v2. -->
 </body>
