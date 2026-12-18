@@ -160,23 +160,23 @@
       if (fini) return;
       const b = lettre.getBBox();
       const nouveauMot = b.x - finPrec > 25;
-      if (nouveauMot) await attendre(hasard(150, 280));
+      if (nouveauMot) await attendre(hasard(70, 130));
       if (b.x > 300) portrait.classList.remove("leve-sourcils");   // après « Hey there »
       const petit = b.width < 30 && b.height < 30;
       const vertical = !petit && b.height > b.width * 2.2;
       let images, duree;
       if (petit) {
         images = [{ opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1 }];
-        duree = 110;
+        duree = 80;
         lettre.style.clipPath = "none";
         lettre.style.transformBox = "fill-box";
         lettre.style.transformOrigin = "center";
       } else if (vertical) {
         images = [{ clipPath: "inset(-10% -10% 100% -10%)" }, { clipPath: "inset(-10% -10% -2% -10%)" }];
-        duree = (60 + b.height * 2.4) * hasard(0.85, 1.15);
+        duree = (35 + b.height * 1.3) * hasard(0.85, 1.15);
       } else {
         images = [{ clipPath: "inset(-10% 100% -10% 0)" }, { clipPath: "inset(-10% -2% -10% 0)" }];
-        duree = (60 + (b.width + b.height * 0.4) * 2.8) * hasard(0.85, 1.15);
+        duree = (35 + (b.width + b.height * 0.4) * 1.5) * hasard(0.85, 1.15);
       }
       const anim = lettre.animate(images,
         { duration: duree, easing: "cubic-bezier(.45, .05, .55, .95)", fill: "forwards" });
@@ -184,9 +184,9 @@
       await (petit ? anim.finished : attendre(duree * 0.85));
       finPrec = b.x + b.width;
     }
-    await attendre(120);
+    await attendre(60);
     seTaire("4");
-    await attendre(450);
+    await attendre(250);
 
     // b) Le texte, vite : VITESSE caractères par seconde, pause et bouche fermée sur la ponctuation
     parler();

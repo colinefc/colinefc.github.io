@@ -28,8 +28,9 @@
   const petitEcran = matchMedia("(max-width: 47.99em)").matches;
   const MAX_GROUPES = petitEcran ? 3 : 5;
   const MAX_GAUCHE = petitEcran ? 2 : 3;      // méduses en plus, réservées à la zone vide à gauche de la fille
-  const MAX_TACHES = petitEcran ? 12 : 26;
-  const MAX_PARTICULES = petitEcran ? 14 : 30;
+  const MAX_TACHES = petitEcran ? 8 : 20;            // moins d'éléments animés : plus fluide, surtout sur téléphone
+  const MAX_PARTICULES = petitEcran ? 8 : 22;
+  const MAX_TOURBILLON = petitEcran ? 14 : 34;       // petites taches des tourbillons
 
   const hasard = (min, max) => min + Math.random() * (max - min);
   const unDe = (liste) => liste[Math.floor(Math.random() * liste.length)];
@@ -220,9 +221,9 @@
      x = centre + rayon × sin(angle) : l'angle tourne pendant la montée et le rayon s'élargit (un cône).
      Petites et pâles : elles sont dans le fond. */
   function tourbillon(cx = hasard(0, zoneGauche()), avance = 0) {
-    if (fond.querySelectorAll(".tache--tourbillon").length > 45) return;
+    if (fond.querySelectorAll(".tache--tourbillon").length > MAX_TOURBILLON) return;
     const H = fond.clientHeight, k = echelle();
-    const n = 10 + Math.floor(Math.random() * 8), tours = hasard(1.5, 3), sens = Math.random() < 0.5 ? -1 : 1;
+    const n = (petitEcran ? 6 : 9) + Math.floor(Math.random() * 6), tours = hasard(1.5, 3), sens = Math.random() < 0.5 ? -1 : 1;
     const duree = hasard(14, 20) * 1000, etapes = 24;
     for (let j = 0; j < n; j++) {
       const el = document.createElement("span");

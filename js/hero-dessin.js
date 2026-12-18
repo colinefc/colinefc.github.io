@@ -4,7 +4,7 @@
  *  1. le bouton pause (WCAG 2.2.2 : ce qui bouge plus de 5 s doit pouvoir s'arrêter) ;
  *  2. la parallaxe : le dessin suit la souris, selon sa profondeur (--prof) ;
  *     sans souris (téléphone, tablette) : léger mouvement automatique, seulement quand le hero est visible ;
- *  3. le lancement et la pause de l'ondulation (filtre #liquide).
+ *  3. l'ondulation des cheveux (filtre #liquide), à cadence réduite.
  * « Réduire les animations » activé : rien ne démarre (le CSS affiche le dessin immobile).
  */
 (() => {
@@ -13,12 +13,26 @@
   const bouton = document.querySelector(".hero__pause");
   if (!hero || !dessin || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Ondulation du filtre SVG #liquide (animation SMIL <animate>, lancée ici et pas avant :
-  // ainsi elle ne démarre jamais si « Réduire les animations » est activé)
-  const filtre = document.querySelector(".filtre-svg");
-  filtre?.querySelectorAll("animate").forEach((a) => a.beginElement());   // les 2 filtres démarrent ensemble : même ondulation
+  // Ondulation du filtre SVG #liquide : le bruit (feTurbulence) change de fréquence sur un cycle de 16 s.
+  // Recalculer ce bruit sur tout le dessin est très coûteux : au lieu de 60 fois par seconde (ancienne
+  // animation SMIL), on le met à jour 20 fois par seconde sur ordinateur et 10 sur téléphone.
+  // Le mouvement est lent, la différence ne se voit pas ; le processeur, lui, est soulagé.
+  const bruit = document.querySelector("#liquide feTurbulence");
+  const CADENCE = matchMedia("(max-width: 47.99em)").matches ? 100 : 50;   // ms entre deux mises à jour
+  let minuteur = 0;
+  function onduler() {
+    const c = Math.cos((performance.now() / 16000) * Math.PI * 2);
+    bruit.setAttribute("baseFrequency", `${(0.0075 - 0.0015 * c).toFixed(5)} ${(0.0075 + 0.0015 * c).toFixed(5)}`);
+  }
+  function majOndulation() {
+    const actif = bruit && visible && !enPause() && !document.hidden;
+    if (actif && !minuteur) minuteur = setInterval(onduler, CADENCE);
+    if (!actif && minuteur) { clearInterval(minuteur); minuteur = 0; }
+  }
+  document.addEventListener("visibilitychange", () => majOndulation());
 
   const aLaSouris = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const cibleVar = aLaSouris ? dessin.parentElement : dessin;
   const cible = { x: 0, y: 0 };   // où les calques doivent aller (-1 à 1)
   const pos = { x: 0, y: 0 };     // où ils sont : ils rattrapent la cible en douceur
   let raf = 0;
@@ -36,9 +50,12 @@
     // Interpolation linéaire (lerp) : on parcourt 6 % de la distance à chaque image
     pos.x += (cible.x - pos.x) * 0.06;
     pos.y += (cible.y - pos.y) * 0.06;
-    // écrites sur le parent (.hero__media) : le dessin ET le fond marin s'en servent
-    dessin.parentElement.style.setProperty("--mx", pos.x.toFixed(3));
-    dessin.parentElement.style.setProperty("--my", pos.y.toFixed(3));
+    // À la souris : écrites sur le parent (.hero__media), le dessin ET le fond marin s'en servent.
+    // Sans souris (mouvement automatique à chaque image) : sur le dessin seulement. Une variable
+    // changée sur le parent oblige le navigateur à recalculer le style de toutes les créatures
+    // du fond, 60 fois par seconde : c'était la principale cause de lenteur sur téléphone.
+    cibleVar.style.setProperty("--mx", pos.x.toFixed(3));
+    cibleVar.style.setProperty("--my", pos.y.toFixed(3));
 
     const arrive = Math.abs(cible.x - pos.x) < 0.001 && Math.abs(cible.y - pos.y) < 0.001;
     if (!aLaSouris || !arrive) demarrer();
@@ -59,6 +76,7 @@
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     demarrer();
+    majOndulation();
   }).observe(hero);
 
   // 3. Bouton pause : l'attribut data-pause fige les animations CSS (animation-play-state)
@@ -69,10 +87,11 @@
       const pause = hero.toggleAttribute("data-pause");
       bouton.setAttribute("aria-pressed", String(pause));
       label.textContent = pause ? "Play animation" : "Pause animation";
-      if (filtre) pause ? filtre.pauseAnimations() : filtre.unpauseAnimations();
       demarrer();
+      majOndulation();
     });
   }
 
   demarrer();
+  majOndulation();
 })();

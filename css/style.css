@@ -292,7 +292,7 @@ a { color: inherit; }
 /* Cheveux : ondulation liquide (filtre SVG) ; décalage en plus (ou en moins) de celui du dessin.
    Derrière : -4 px au maximum, la « mini bordure » sous la tête suffit à cacher l'écart. */
 .couche--cheveux-derriere,
-.couche--cheveux-devant { filter: url(#liquide); }
+.couche--cheveux-devant { filter: url(#liquide); will-change: transform; }   /* will-change : calque à part, la parallaxe ne refait pas le filtre */
 .couche--cheveux-derriere { transform: translate(calc(var(--mx, 0) * -2px), calc(var(--my, 0) * -1.5px)); }
 .couche--cheveux-devant   { transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px)); }
 /* Stabilité autour du visage : l'exemplaire qui ondule est effacé près du visage (masque en anneau),
@@ -376,6 +376,7 @@ a { color: inherit; }
   mix-blend-mode: screen;                            /* éclaircit sans griser */
   transform-origin: 58% 0;
   translate: calc(var(--mx, 0) * -4px) 0;
+  will-change: transform, opacity;                   /* flou calculé une fois : la rotation est faite par la carte graphique */
   animation: rayons 14s ease-in-out infinite alternate;
 }
 @keyframes rayons {
@@ -410,7 +411,9 @@ a { color: inherit; }
   top: 0;
   left: 0;
   background: rgb(240 242 255 / .9);
-  filter: blur(.4px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tache { filter: blur(.4px); }                     /* bord de pinceau : sur ordinateur seulement (un filtre par tache coûte cher sur téléphone) */
 }
 
 .particule {                                         /* « neige marine » : poussière en suspension */
@@ -431,7 +434,9 @@ a { color: inherit; }
   inset: 0;
   pointer-events: none;
 }
-.hero__fx--gouttes { filter: url(#gluant); }          /* les gouttes proches fusionnent */
+/* Les gouttes proches fusionnent (filtre #gluant). Ce filtre coûte cher sur tout l'écran :
+   il n'est actif que pendant que des gouttes tombent (classe ajoutée par le JS). */
+.hero__fx--gouttes.est-actif { filter: url(#gluant); }
 .hero[data-cliquable] { cursor: pointer; }
 
 /* Boutons clavier : cachés visuellement (mais lus et atteignables) tant qu'aucun n'a le focus */
@@ -654,8 +659,7 @@ a { color: inherit; }
 /* PROJECTS */
 .projects {
   padding: var(--s5) var(--gouttiere);
-  /* Rose plein derrière les cartes, puis fondu vers le blanc : raccord avec la Gallery en dessous */
-  background: linear-gradient(to bottom, var(--rose) 0 55%, var(--papier));
+
   color: var(--indigo);
 }
 .projects__grid {

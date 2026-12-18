@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coline Fernandez-Curiel — Designer and Illustrator</title>
   <meta name="description" content="Portfolio of Coline Fernandez-Curiel, French illustrator and graphic designer: branding, publication design, illustration and UI/UX.">
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=45">
   <script src="js/main.js?v=16" defer></script>
-  <script src="js/about.js?v=5" defer></script>
-  <script src="js/hero-dessin.js?v=15" defer></script>
-  <script src="js/hero-interactions.js?v=4" defer></script>
-  <script src="js/hero-fond.js?v=7" defer></script>
+  <script src="js/about.js?v=6" defer></script>
+  <script src="js/hero-dessin.js?v=17" defer></script>
+  <script src="js/hero-interactions.js?v=5" defer></script>
+  <script src="js/hero-fond.js?v=8" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=12" defer></script>
 </head>
@@ -66,13 +66,10 @@
       </div>
     </div>
     <!-- Filtre « liquide » (cheveux) : un bruit (turbulence) sert de carte pour décaler les pixels.
-         L'<animate> fait évoluer ce bruit ; il est lancé par le JS (begin="indefinite"). -->
+         Le bruit évolue grâce à js/hero-dessin.js, à cadence réduite (le recalcul est coûteux). -->
     <svg class="filtre-svg" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="liquide" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="1" seed="4">
-          <animate attributeName="baseFrequency" dur="16s" begin="indefinite" repeatCount="indefinite"
-                   values="0.006 0.009; 0.009 0.006; 0.006 0.009"/>
-        </feTurbulence>
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="1" seed="4"/>
         <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
       <!-- Filtre « gluant » des gouttes (clic sur le dessin, js/hero-interactions.js) :

@@ -55,7 +55,7 @@
   const ctx = canvas.getContext("2d");
   let dpr = 1, W = 0, H = 0;
   new ResizeObserver(() => {
-    dpr = Math.min(2, devicePixelRatio || 1);
+    dpr = 1;   // gouttes floues puis fusionnées : une résolution simple suffit (4 fois moins de pixels sur écran Retina)
     W = media.clientWidth; H = media.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
   }).observe(media);
@@ -83,6 +83,7 @@
         c: couleurs[i % couleurs.length],
       });
     }
+    canvas.classList.add("est-actif");
     if (!raf) raf = requestAnimationFrame(frame);
   }
 
@@ -110,7 +111,8 @@
       ctx.restore();
     }
     gouttes = gouttes.filter((g) => g.vie > 0 && g.y < H + 60);
-    if (gouttes.length) raf = requestAnimationFrame(frame); else avant = 0;
+    if (gouttes.length) raf = requestAnimationFrame(frame);
+    else { avant = 0; canvas.classList.remove("est-actif"); }   // plus de gouttes : on coupe le filtre
   }
 
   /* ---------- Déclenchement : clic / doigt, et clavier ---------- */
@@ -121,10 +123,20 @@
   });
 
   // Survol : curseur « main » sur le dessin, sinon personne ne devine l'interaction
+  // Testé au plus une fois par image (requestAnimationFrame) : getBoundingClientRect à chaque
+  // mouvement de souris forçait le navigateur à recalculer la page en plein milieu de l'animation.
+  let survol = null;
   hero.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    const surDessin = !e.target.closest("a, button") && !!couleur(versToile(e.clientX, e.clientY));
-    hero.toggleAttribute("data-cliquable", surDessin);
+    const deja = survol;
+    survol = e;
+    if (deja) return;
+    requestAnimationFrame(() => {
+      const ev = survol;
+      survol = null;
+      const surDessin = !ev.target.closest("a, button") && !!couleur(versToile(ev.clientX, ev.clientY));
+      hero.toggleAttribute("data-cliquable", surDessin);
+    });
   });
 
   const actions = hero.querySelector(".hero__actions");
