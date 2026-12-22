@@ -103,6 +103,16 @@
   });
 })();
 
+/* ---------- 4 bis. GUIRLANDE DE DANSEURS ----------
+   Les danseurs ne bougent que quand la guirlande est à l'écran (.est-visible ajoutée ET retirée) :
+   aucune animation ne tourne pour rien hors de la vue. */
+(() => {
+  const guirlande = document.querySelector(".guirlande");
+  if (!guirlande) return;
+  new IntersectionObserver(([e]) => guirlande.classList.toggle("est-visible", e.isIntersecting))
+    .observe(guirlande);
+})();
+
 /* ---------- 5. PAGE PROJET : vidéo ----------
    Une vidéo qui bouge plus de 5 s doit pouvoir être arrêtée (WCAG 2.2.2).
    Le bouton n'apparaît qu'avec JS ; son libellé dit l'action qu'il fera (Pause / Play).

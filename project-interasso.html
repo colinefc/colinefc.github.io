@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inter-Asso, student network communications — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Inter-Asso: communications lead for the network of student unions in Lannion. Posts, stories, event posters, photography and partnerships.">
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <script src="js/main.js?v=17" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=13" defer></script>
+</head>
+<!-- theme-interasso : bleu des posts de recrutement, voir css/style.css -->
+<body class="theme-interasso">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : même structure que project-alwf.html ==========
+       Sources : sources/interasso/ (fichiers d'origine), images optimisées dans img/projects/interasso/. -->
+  <header class="case-hero">
+    <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
+    <a class="retour" href="projects.html" data-retour>
+      <svg class="retour__fleche" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>
+      <span class="retour__label">Back</span>
+    </a>
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__svg" viewBox="0 0 767 1025" aria-hidden="true" focusable="false">
+          <use class="logo__corps" href="img/logo.svg#corps"/>
+          <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+          <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <img class="case-hero__media" src="img/projects/interasso/interasso-logo.webp" alt="Inter-Asso IUT Lannion logo: a black and white puffin in a round black badge with coloured dots" width="1000" height="1000">
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Inter-Asso</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Role and year">
+        <li>Communications lead</li>
+        <li>2026 – present</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Grand écran : texte collant à gauche, images à droite (layout de référence des pages projet).
+       Légende au survol et agrandissement au clic (js/lightbox.js). -->
+  <main id="main" class="case case-alwf">
+    <div class="case-alwf__texte">
+      <p>Inter-Asso brings together the student unions of Lannion, more than 1,000 students. I lead its communications.</p>
+
+      <!-- Mes trois missions -->
+      <h2 class="case-row__title">Communications</h2>
+      <p>I plan what we publish and when, then design the posts, stories and event posters.</p>
+      <h2 class="case-row__title">Photography</h2>
+      <p>I take the photos at our events.</p>
+      <h2 class="case-row__title">Partnerships</h2>
+      <p>I contact partners and coordinate with the student unions.</p>
+
+      <!-- Logos des associations : créés par elles, pas par moi -->
+      <div class="case-interasso__assos">
+        <p>The student unions</p>
+        <ul role="list">
+          <li><img src="img/projects/interasso/logo-bpm.webp" alt="BPM Team'" width="240" height="240" loading="lazy"></li>
+          <li><img src="img/projects/interasso/logo-mpintes.webp" alt="BDE Mpintes" width="240" height="240" loading="lazy"></li>
+          <li><img src="img/projects/interasso/logo-rt.webp" alt="R&amp;Teuf" width="150" height="150" loading="lazy"></li>
+          <li><img src="img/projects/interasso/logo-spark.webp" alt="Spark" width="206" height="206" loading="lazy"></li>
+          <li><img src="img/projects/interasso/logo-alive.webp" alt="Alive" width="309" height="253" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="case-alwf__visuels" role="list" data-lightbox-group>
+      <li>
+        <figure class="work">
+          <img src="img/projects/interasso/interasso-up-ton-noel.webp" alt="Red Christmas party poster: two disco balls and a fir branch around the big white title Up ton Noël, with the date 10/12, the prices and the partner logos" width="1177" height="1666" loading="lazy">
+          <figcaption><span class="work__title" lang="fr">Up ton Noël</span><span class="work__desc">Poster, party co-organised with the city</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/interasso/interasso-story.webp" alt="Instagram story fading from black to teal: On fait peau neuve, asking students for ideas for the new Inter-Asso identity" width="1080" height="1920" loading="lazy">
+          <figcaption><span class="work__title" lang="fr">On fait peau neuve</span><span class="work__desc">Instagram story, call for ideas</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/interasso/interasso-recrute.webp" alt="Instagram post on black: a hand holds a red telephone next to the title Inter Asso recrute and paper labels reading organisation, événements, communication, projets" width="1080" height="1350" loading="lazy">
+          <figcaption><span class="work__title" lang="fr">Inter Asso recrute</span><span class="work__desc">Instagram post, recruitment</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="work">
+          <img src="img/projects/interasso/interasso-rejoins.webp" alt="Instagram post on black: a person in a horse mask and a hand-drawn yellow crown, under a blue band reading Rejoins Inter’Asso !" width="1080" height="1350" loading="lazy">
+          <figcaption><span class="work__title" lang="fr">Rejoins Inter’Asso !</span><span class="work__desc">Instagram post, recruitment</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) : identique à project-cfc.html ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="img/footer-route.webp" alt="" width="1920" height="1280" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <p class="footer__mot" aria-hidden="true">Contact</p>
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+     <li><a href="https://www.linkedin.com/in/colinefc"><span aria-hidden="true">→</span> LinkedIn</a></li>
+     <li><a href="cv/coline-fernandez-curiel-cv.png"><span aria-hidden="true">→</span> My CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__svg" viewBox="0 0 767 1025" focusable="false">
+        <use class="logo__corps" href="img/logo.svg#corps"/>
+        <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+        <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

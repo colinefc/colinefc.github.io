@@ -73,8 +73,10 @@
   }
 
   // 2. Hors de l'écran : on arrête la boucle (économie de batterie)
+  // .est-hors-vue fige aussi les animations CSS (rayons, créatures) : elles tournaient même hors de l'écran
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    hero.classList.toggle("est-hors-vue", !visible);
     demarrer();
     majOndulation();
   }).observe(hero);

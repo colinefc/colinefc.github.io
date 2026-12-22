@@ -72,9 +72,14 @@
 
   // La tête suit la souris (où qu'elle soit dans la page) : légère rotation et décalage.
   // requestAnimationFrame : un seul calcul par image, même si la souris envoie plus d'évènements.
-  let attente = false;
+  // Seulement quand le portrait est à l'écran : ailleurs dans la page, aucun calcul.
+  let attente = false, portraitVisible = false;
+  new IntersectionObserver(([e]) => {
+    portraitVisible = e.isIntersecting;
+    portrait.classList.toggle("est-hors-vue", !portraitVisible);
+  }).observe(portrait);
   document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || attente) return;
+    if (e.pointerType !== "mouse" || attente || !portraitVisible) return;
     attente = true;
     requestAnimationFrame(() => {
       attente = false;

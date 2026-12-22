@@ -44,13 +44,18 @@ function initEncre({ pauseMs = 280, largeur = 16, longueurMax = 4200, zone = nul
     const r = zone.getBoundingClientRect();
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   };
+  // Zone hors de l'écran : la souris ne peut pas y être, on ne mesure rien
+  // (getBoundingClientRect à chaque mouvement de souris forçait un calcul de mise en page sur toute la page)
+  let zoneVisible = !zone;
   if (zone) {
+    new IntersectionObserver(([e]) => { zoneVisible = e.isIntersecting; }).observe(zone);
     addEventListener("scroll", effacer, { passive: true });
     document.documentElement.addEventListener("pointerleave", effacer);  // la souris quitte la fenêtre
   }
 
   addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
+    if (!zoneVisible) { effacer(); return; }
     if (zone && !dedans(e.clientX, e.clientY)) { effacer(); return; }
     const now = performance.now();
     if (!cur || now - lastT > pauseMs) {

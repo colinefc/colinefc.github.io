@@ -18,6 +18,14 @@
   font-weight: 700;
   font-display: swap;
 }
+/* Drephonic (UICreative) : capitales dessinées à la main du CV, réservées aux titres.
+   Une seule graisse : les titres sont en font-weight 400 pour éviter le faux gras du navigateur. */
+@font-face {
+  font-family: "Drephonic";
+  src: url("../fonts/drephonic/Drephonic.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
 
 /* ---------- 1. VARIABLES ---------- */
 :root {
@@ -34,9 +42,11 @@
   --gris-filet: #b9b9bf;     /* filets de la liste Skills */
   --ph-fond: #ececf1;        /* emplacement vide */
   --ph-trait: #d9d9e2;
+  --rouge: #d40f12;          /* rouge des étoiles du CV (5,4:1 sur blanc : AA) */
 
   /* Typographie */
   --font: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-titre: "Drephonic", var(--font);
   --fs-xs: .75rem;
   --fs-s: .875rem;
   --fs-m: 1rem;
@@ -159,16 +169,57 @@ a { color: inherit; }
 
 /* Titres de section : capitales grasses + sous-titre léger sur la même ligne */
 .title {
-  font-size: var(--fs-l);
+  font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
 }
 .title__sub {
+  font-family: var(--font);
   font-size: var(--fs-s);
   font-weight: 400;
   text-transform: none;
+  color: var(--rouge);
 }
+
+/* Titres en Drephonic (DA du CV). Regroupés ici pour changer de police en un seul endroit */
+.title,
+.hero__title,
+.project__title,
+.projects-page__title,
+.case-hero__title,
+.case-row__title,
+.footer__title {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+/* Titre encadré par deux créatures, comme PROJECTS / EXPERIENCE sur le CV.
+   Les dessins sont décoratifs (pseudo-éléments : ignorés par les lecteurs d'écran) ;
+   les dessins regardent vers la gauche : celui de gauche est retourné (scale: -1 1) pour faire face au texte. */
+.title__mot {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+}
+.title--dragons .title__mot::before,
+.title--dragons .title__mot::after,
+.title--oiseaux .title__mot::before,
+.title--oiseaux .title__mot::after {
+  content: "";
+  flex-shrink: 0;
+  width: 1.9em;
+  aspect-ratio: 480 / 445;
+  background: url("../img/cv/dragon.webp") center / contain no-repeat;
+}
+.title--oiseaux .title__mot::before,
+.title--oiseaux .title__mot::after {
+  aspect-ratio: 480 / 475;
+  background-image: url("../img/cv/oiseau.webp");
+}
+.title--dragons .title__mot::before,
+.title--oiseaux .title__mot::before { scale: -1 1; }
 
 .section-head {
   display: flex;
@@ -218,7 +269,6 @@ a { color: inherit; }
 .theme-lettres { --logo-etoile: #ff3e8a; }   /* rose Loose Letters */
 /* À l'West Fest : jaune soleil, ressort sur le fond bluebonnet du hero */
 .theme-alwf    { --logo-etoile: #ffb000; }
-.theme-caurel  { --logo-etoile: #2479dd; }   /* bleu du lac de Caurel */
 .theme-locfit  { --logo-etoile: #3a8a1c; }   /* vert LOCFIT */
 .theme-tregor  { --logo-etoile: #8fb3d9; }   /* Trégor : bleu de lune (« Survivre à la nuit »), visible sur le noir */
 .theme-oups    { --logo-etoile: #b5562a; }   /* terre cuite OuPS! */
@@ -426,7 +476,9 @@ a { color: inherit; }
   background: rgb(225 228 255 / .5);
 }
 .hero[data-pause] .hero__fond::after,
-.hero[data-pause] .creature img { animation-play-state: paused; }
+.hero[data-pause] .creature img,
+.hero.est-hors-vue .hero__fond::after,
+.hero.est-hors-vue .creature img { animation-play-state: paused; }
 
 /* Gouttes au clic sur le dessin (js/hero-interactions.js) */
 .hero__media > .hero__fx {                           /* calque des gouttes, par-dessus le dessin */
@@ -470,7 +522,9 @@ a { color: inherit; }
 
 /* Bouton pause (WCAG 2.2.2) : fige les animations CSS (le JS fige le filtre et la parallaxe) */
 .hero[data-pause] .hero__dessin,
-.hero[data-pause] .couche { animation-play-state: paused; }
+.hero[data-pause] .couche,
+.hero.est-hors-vue .hero__dessin,
+.hero.est-hors-vue .couche { animation-play-state: paused; }
 
 @media (min-width: 48em) {
   .hero__dessin { left: auto; right: -3%; translate: none; }
@@ -527,9 +581,9 @@ a { color: inherit; }
   padding: var(--s6) var(--gouttiere) var(--s7);   /* bas : place pour le bouton pause */
 }
 /* Le nom fait exactement la largeur de « Designer » en dessous : sa taille est une fraction
-   de celle du titre (mesurée : 0,362), donc l'alignement tient à toutes les largeurs d'écran */
+   de celle du titre (mesurée avec Drephonic : 0,3165), donc l'alignement tient à toutes les largeurs d'écran */
 .hero__name {
-  font-size: calc(var(--fs-hero) * .362);
+  font-size: calc(var(--fs-hero) * .3165);
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: .15em;
@@ -543,6 +597,7 @@ a { color: inherit; }
 
 /* ABOUT */
 .about {
+  position: relative;                  /* repère de la main aux étoiles */
   display: grid;
   gap: var(--s6);
   padding: var(--s8) var(--gouttiere);
@@ -621,6 +676,7 @@ a { color: inherit; }
   transition: transform .6s cubic-bezier(.2, .7, .3, 1);
   animation: respire 3.2s ease-in-out infinite alternate;
 }
+.portrait.est-hors-vue .portrait__tete { animation-play-state: paused; }   /* figé hors de l'écran (js/about.js) */
 /* Sourcils : ils se lèvent quand je commence à parler (« Hey! ») */
 .portrait__sourcils { transition: translate .25s ease; }
 .portrait.leve-sourcils .portrait__sourcils { translate: 0 -2.5%; }
@@ -654,6 +710,63 @@ a { color: inherit; }
 
 .about__title { margin-bottom: var(--s4); }
 .about__text { font-size: var(--fs-s); }
+/* Main aux étoiles rouges (dessin du CV) : accrochée au bord droit, hors du flux de la grille */
+.about__main {
+  position: absolute;
+  bottom: var(--s4);                   /* en bas : le titre About est en haut à droite */
+  right: var(--gouttiere);
+  width: clamp(4rem, 9vw, 8rem);
+  height: auto;
+  pointer-events: none;
+}
+/* Guirlande de danseurs (fin de Skills).
+   Chaque danseur se balance autour de ses pieds (transform-origin en bas) et sautille ;
+   le délai calc(var(--i) * …) fait passer une vague le long de la guirlande.
+   Seul transform est animé : le navigateur le calcule sur la carte graphique, sans recalcul de mise en page.
+   L'animation ne tourne que quand la guirlande est visible (classe .est-visible, js/main.js). */
+.guirlande {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(.25rem, 1vw, .75rem);
+  margin: var(--s8) calc(var(--gouttiere) * -1) 0;   /* déborde jusqu'aux bords de l'écran */
+  padding: var(--s4) 0 0;
+  overflow: hidden;
+  list-style: none;
+}
+.guirlande li { flex-shrink: 0; }
+.guirlande img {
+  width: clamp(2.75rem, 6vw, 4.5rem);
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: danse 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.18s);
+  animation-play-state: paused;
+}
+.guirlande li:nth-child(odd) img { margin-bottom: .6rem; }       /* hauteurs alternées : effet guirlande */
+.guirlande .est-miroir img { scale: -1 1; }
+.guirlande.est-visible img { animation-play-state: running; }
+/* Survol : tout le monde danse plus vite */
+.guirlande:hover img { animation-duration: 1.2s; }
+@keyframes danse {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  25%      { transform: rotate(0deg) translateY(-.45rem); }
+  50%      { transform: rotate(6deg) translateY(0); }
+  75%      { transform: rotate(0deg) translateY(-.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guirlande img { animation: none; }
+}
+/* Bouton vers le CV, sous le texte de About */
+.about__cv { margin-top: var(--s5); }
+/* « Contact » en grand dans le footer, en Drephonic comme les titres du CV.
+   Décoratif (aria-hidden) : le vrai titre de la zone reste le h2 en dessous */
+.footer__mot {
+  font-family: var(--font-titre);
+  font-size: var(--fs-hero);
+  line-height: 1;
+  margin-bottom: var(--s3);
+}
 .about__corps p + p { margin-top: var(--s4); }
 
 /* PROJECTS */
@@ -1709,12 +1822,29 @@ ul.case-alwf__visuels {
   ul.case-alwf__visuels { gap: var(--s4); }
 }
 
-/* Caurel : couleurs du nouveau logo (forêt et lac). Accent = vert forêt foncé,
-   texte sur blanc : contraste ~6,6:1 (le bleu du logo seul, #2479dd, n'atteint que ~4,3:1) */
-.theme-caurel { --foret: #2f6b12; --lac: #2479dd; --accent: var(--foret); }
-.theme-caurel .case-hero__frame { background: var(--foret); }
+/* Inter-Asso : bleu du bandeau « Rejoins Inter'Asso ! ». Page en mise en page .case-alwf.
+   Le logo est rond : centré sur un aplat bleu au format 16:9 */
+.theme-interasso { --logo-etoile: #ffe81a; --accent: #362aca; }
+.theme-interasso .case-hero__frame { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--accent); }
+.theme-interasso .case-hero__media { width: 35%; aspect-ratio: 1; object-fit: contain; }
+.theme-interasso .case-hero__infos li { white-space: nowrap; font-size: clamp(1rem, .9rem + .8vw, 1.75rem); }
+@media (min-width: 48em) {
+  /* Titre blanc posé sur le bleu : pas de fondu blanc, qui passerait sur le logo */
+  .theme-interasso .case-hero__frame { width: 100%; max-height: 92svh; }
+  .theme-interasso .case-hero__frame::after { content: none; }
+  .theme-interasso .case-hero__media { width: min(30%, 48svh); }
+  .theme-interasso .case-hero__bas { color: var(--papier); }
+}
+.case-alwf__texte .case-row__title:not(:first-child) { margin-top: var(--s3); }
+.case-interasso__assos { margin-top: var(--s5); }
+.case-interasso__assos ul { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+.case-interasso__assos img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+/* Tuile de la page Projects : même logo sur le même bleu */
+.media--interasso { background: #362aca; }
+.media--interasso > img { object-fit: contain; padding: 8%; }
 
-/* Même mise en page que À l'West Fest : texte puis images, texte collant sur grand écran */
+/* Mise en page « texte collant à gauche, images à droite » (créée pour l'ancien projet Caurel,
+   réutilisée par LOCFIT et Trégor Cinéma) : texte puis images, texte collant sur grand écran */
 .case-caurel {
   display: grid;
   gap: var(--s6);

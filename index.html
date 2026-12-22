@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coline Fernandez-Curiel — Designer and Illustrator</title>
   <meta name="description" content="Portfolio of Coline Fernandez-Curiel, French illustrator and graphic designer: branding, publication design, illustration and UI/UX.">
-  <link rel="stylesheet" href="css/style.css?v=45">
-  <script src="js/main.js?v=16" defer></script>
-  <script src="js/about.js?v=6" defer></script>
-  <script src="js/hero-dessin.js?v=17" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <script src="js/main.js?v=17" defer></script>
+  <script src="js/about.js?v=7" defer></script>
+  <script src="js/hero-dessin.js?v=18" defer></script>
   <script src="js/hero-interactions.js?v=5" defer></script>
   <script src="js/hero-fond.js?v=8" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
-  <script src="js/encre.js?v=12" defer></script>
+  <script src="js/encre.js?v=13" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -152,6 +152,8 @@
         </button>
       </div>
 
+      <img class="about__main" src="img/cv/main-etoiles.webp" alt="" width="480" height="636" loading="lazy">
+
       <div class="about__text">
         <h2 class="title about__title" id="about-title">About</h2>
         <!-- Écriture manuscrite vectorisée (source : sources/identite/ecriturecoline.svg), une lettre = un <path>, dans l'ordre d'écriture.
@@ -187,13 +189,14 @@
           <p>Outside of design, I'm usually drawing, eating Thai food, or listening to rock and pop on loop.<br>
           If you like what you see, feel free to reach out—I'd love to collaborate!</p>
         </div>
+        <a class="pill about__cv" href="cv/coline-fernandez-curiel-cv.png">See my CV <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
       </div>
     </section>
 
     <!-- ========== PROJECTS ========== -->
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 class="title" id="projects-title">Selected projects</h2>
+        <h2 class="title title--dragons" id="projects-title"><span class="title__mot">Selected projects</span></h2>
         <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
       </div>
 
@@ -278,7 +281,7 @@
 
     <!-- ========== SKILLS & SERVICES ========== -->
     <section class="skills" aria-labelledby="skills-title">
-      <h2 class="title" id="skills-title">Skills &amp; Services <span class="title__sub">What my projects are made of</span></h2>
+      <h2 class="title title--oiseaux" id="skills-title"><span class="title__mot">Skills &amp; Services</span></h2>
 
       <!--
         ACCORDÉON : chaque compétence = un bouton + un panneau de description.
@@ -290,7 +293,7 @@
         <ul class="skills__list" role="list">
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="true" aria-controls="skill-brand" data-skill="brand">Brand Identity</button></h3>
-            <div class="skill__panel" id="skill-brand"><div><p>Logos, palettes, type and guidelines for brands with a strong personality: a ceramics studio (OuPS!), a seaweed skincare range (Alé), an energy data company (Kpler), a festival and a village (À l'West Fest, Caurel).</p></div></div>
+            <div class="skill__panel" id="skill-brand"><div><p>Logos, palettes, type and guidelines for brands with a strong personality: a ceramics studio (OuPS!), a seaweed skincare range (Alé), an energy data company (Kpler), a music festival (À l'West Fest).</p></div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-illu" data-skill="illu">Illustration</button></h3>
@@ -334,6 +337,26 @@
           </video>
         </div>
       </div>
+
+      <!-- Guirlande de danseurs aux étoiles rouges (dessins du CV, décoratifs).
+           --i = rang du danseur : décale son animation pour faire une vague (« ola »).
+           Les danseurs en trop sont coupés sur petit écran (overflow: hidden). -->
+      <ul class="guirlande" role="list" aria-hidden="true">
+        <li style="--i: 0"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 1"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 2" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 3" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 4"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 5"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 6" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 7" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 8"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 9"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 10" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 11" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+        <li style="--i: 12"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+        <li style="--i: 13"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      </ul>
     </section>
   </main>
 
@@ -341,15 +364,16 @@
   <footer class="footer" id="contact">
     <!-- Image du footer : elle se fond dans le blanc vers le haut (mask-image) et est assombrie pour le texte blanc -->
     <div class="media footer__media">
-      <img src="img/projects/tregor-cinema/tregor-scene-arbre.webp" alt="" width="1920" height="1061" loading="lazy">
+      <img src="img/footer-route.webp" alt="" width="1920" height="1280" loading="lazy">
     </div>
     <div class="footer__top">
       <div class="footer__contact">
+        <p class="footer__mot" aria-hidden="true">Contact</p>
         <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
         <ul class="footer__links" role="list">
           <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
-          <!-- Remplacer href="#" par l'URL du profil LinkedIn -->
-          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/colinefc"><span aria-hidden="true">→</span> LinkedIn</a></li>
+          <li><a href="cv/coline-fernandez-curiel-cv.png"><span aria-hidden="true">→</span> My CV</a></li>
         </ul>
       </div>
 
