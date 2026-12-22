@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PEZH, documentary — Coline Fernandez-Curiel</title>
-  <meta name="description" content="PEZH: a short documentary about the local currency of the Trégor, from the production file to the interviews and the edit. In progress.">
-  <link rel="stylesheet" href="css/style.css?v=45">
-  <script src="js/main.js?v=16" defer></script>
+  <title>PEZH, documentary film — Coline Fernandez-Curiel</title>
+  <meta name="description" content="PEZH: a short film that explains how the local currency of the Trégor works, with interviews and motion graphics, and its version for the deMMain series.">
+  <link rel="stylesheet" href="css/style.css?v=51">
+  <script src="js/main.js?v=17" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
-  <script src="js/encre.js?v=11" defer></script>
+  <script src="js/encre.js?v=13" defer></script>
 </head>
 <!-- theme-pezh : vert du logo PEZH, assombri pour le contraste, voir css/style.css -->
 <body class="theme-pezh">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ========== HERO : même structure que project-oxxo.html ==========
-       PROJET EN COURS : la vidéo est en montage, le <div class="media"> est un emplacement hachuré.
-       Quand l'export est prêt (img/projects/pezh/pezh-film.mp4), remplacer le <div> par le bloc <video>
-       de project-oxxo.html (extrait muet en boucle : data-debut / data-fin / #t=), et retirer
-       l'attribut hidden du bouton Pause plus bas (WCAG 2.2.2). -->
+       pezh-ouverture.mp4 : les 10 premières secondes de la version explicative, sans le son. Le fichier est déjà coupé :
+       pas besoin de data-debut / data-fin, l'attribut loop suffit.
+       Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2), voir js/main.js. -->
   <header class="case-hero case-video">
     <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
     <a class="retour" href="projects.html" data-retour>
@@ -45,7 +44,11 @@
     </nav>
 
     <div class="case-hero__frame">
-      <div class="case-hero__media media" data-ph="Documentary extract, 16:9 — editing in progress"></div>
+      <video class="case-hero__media" autoplay muted loop playsinline preload="metadata" width="1600" height="900"
+             poster="img/projects/pezh/pezh-ouverture.webp"
+             aria-label="Opening of the film, without sound: a Pezh note changes hands, a vegetable stall, then the Pezh logo over the beach">
+        <source src="img/projects/pezh/pezh-ouverture.mp4" type="video/mp4">
+      </video>
     </div>
 
     <div class="case-hero__bas">
@@ -54,79 +57,94 @@
         <li>Documentary</li>
         <li>2026</li>
       </ul>
+      <button class="case-hero__pause case-video__toggle" type="button" hidden>Pause video</button>
     </div>
   </header>
 
   <!--
-    TEXTES : résumés du dossier de production (sources/pezh/DossierProd_PEZH.pdf), traduits, rien d'ajouté.
-    Le film (emplacement) → l'angle (billets) → la préparation (schémas de dispositif) → crédit.
+    TEXTES : résumés du dossier de production (rendu 2, Google Docs), des notes de montage et des films, traduits.
+    Le dossier lui-même n'est pas publié : il contient les numéros de téléphone des personnes interviewées.
+    La version explicative (film principal) → les interviews → la version deMMain, plus petite → crédit.
   -->
   <main id="main" class="case">
-    <p class="case-intro">The Pezh is the local currency of the Trégor. New to Lannion, we had never heard of it: this short documentary discovers how it works at the same time as the viewer, by meeting the people who created it, use it and accept it.</p>
+    <p class="case-intro">The Pezh is a local currency that people in the Trégor, in Brittany, can use instead of the euro in the shops and markets that accept it. When we moved to Lannion we had never heard of it, so we made a film that explains how it works through two people who use it.</p>
 
-    <!-- ========== LE FILM : emplacement 16:9 tant que le montage n'est pas fini ==========
-         À la place du <div>, coller le bloc <video class="case-film" controls …> de project-oxxo.html
-         (poster, preload="none", lien de téléchargement en secours, et une piste .vtt de sous-titres). -->
+    <!-- ========== LE FILM : la version explicative, en grand ==========
+         preload="none" : la vidéo ne se télécharge qu'au clic sur lecture.
+         Sous-titres français déjà incrustés dans l'image. -->
     <section class="case-row case-row--accent case-row--film" aria-labelledby="film-title">
       <div class="case-row__text case-row__text--titre-bas">
         <h2 class="case-row__title" id="film-title">The film</h2>
-        <p>Currently in editing. The film will be online here soon.</p>
+        <p>You change your euros at an exchange point, one Pezh is worth one euro, and you spend your notes in the shops of the network, so the money keeps circulating in the area. I designed the motion graphics that show this circuit and the map, using the colours of the Pezh logo.</p>
+        <p>The film also covers what still holds the currency back, and the new digital version. It is in French, with French subtitles.</p>
       </div>
-      <div class="case-film media" data-ph="Documentary — coming soon"></div>
+      <video class="case-film" controls playsinline preload="none" width="1920" height="1080"
+             poster="img/projects/pezh/pezh-circuit.webp" aria-label="The film, in French with French subtitles">
+        <source src="img/projects/pezh/pezh-explicatif.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="img/projects/pezh/pezh-explicatif.mp4">Download the film (MP4)</a>.</p>
+      </video>
     </section>
 
-    <!-- ========== L'ANGLE : photo des billets à gauche, texte à droite ==========
-         Photo : vérifier qu'elle est à vous ou libre de droits avant la mise en ligne. -->
-    <section class="case-row case-row--inverse" aria-labelledby="angle-title">
+    <!-- ========== LES INTERVIEWS : images du film à gauche, texte à droite ========== -->
+    <section class="case-row case-row--inverse" aria-labelledby="interviews-title">
       <div class="case-row__text case-row__text--titre-bas">
-        <h2 class="case-row__title" id="angle-title">A currency that circulates</h2>
-        <p>The film follows the Pezh as an object passed from hand to hand: first an idea, then a collective project, a tool in a shop and an everyday habit, before asking what its limits are.</p>
+        <h2 class="case-row__title" id="interviews-title">The interviews</h2>
+        <p>Éric Le Guen is a painter who lives in Trégastel and does some of his shopping in Pezh, so we interviewed him on the beach near his home. Christel Cailleaux runs the Cafébellule and accepts Pezh from her customers, and we filmed her at her stall on the market in Le Vieux-Marché.</p>
+        <p>I led our team of three: I drew up the production schedule, and for Éric's interview I asked the questions while Leeloup and Faten handled the camera and the sound.</p>
       </div>
-      <figure class="case-row__visual work">
-        <img src="img/projects/pezh/pezh-billets.webp" alt="Four Pezh notes fanned out on a table, 1, 2, 5 and 10 Pezh, in purple, ochre, blue and green, printed with local landscapes and wildlife" width="1600" height="1201" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- ========== PRÉPARATION : texte à gauche, les deux schémas de dispositif à droite ========== -->
-    <section class="case-row" aria-labelledby="prod-title">
-      <div class="case-row__text">
-        <h2 class="case-row__title case-row__title--droite" id="prod-title">Production</h2>
-        <p>As team leader, I planned the project in a Gantt chart and co-wrote the production file: intention and treatment notes, interview setups and equipment list.</p>
-        <p>We shot the interviews with a Canon 90D on a tripod, a lavalier mic and an LED panel. The edit, in Premiere Pro, is under way.</p>
-      </div>
-      <ul class="case-row__visual case-dispositifs" role="list" data-lightbox-group>
+      <ul class="case-row__visual case-duo" role="list" data-lightbox-group>
         <li>
           <figure class="work">
-            <img src="img/projects/pezh/pezh-dispositif-asso.webp" alt="Interview setup diagram for the association's co-founder: LED panel at 45 degrees, the interviewee with Pezh documents in the background, the gaze direction, the Canon 90D on a tripod, lavalier mic and audio recorder" width="574" height="650" loading="lazy">
-            <figcaption><span class="work__title">Interview setup</span><span class="work__desc">The association</span></figcaption>
+            <img src="img/projects/pezh/pezh-eric.webp" alt="Éric Le Guen in a red shirt, talking with his hands, with the rocks and blue sea of Trégastel behind him" width="1600" height="900" loading="lazy">
+            <figcaption><span class="work__title">Éric Le Guen</span><span class="work__desc">Trégastel</span></figcaption>
           </figure>
         </li>
         <li>
           <figure class="work">
-            <img src="img/projects/pezh/pezh-dispositif-commerce.webp" alt="Interview setup diagram in a partner shop: shelves, products and till behind, the shopkeeper in their work area, two LED panels, the Canon 90D on a tripod and a discreet lavalier mic" width="574" height="730" loading="lazy">
-            <figcaption><span class="work__title">Interview setup</span><span class="work__desc">A partner shop</span></figcaption>
+            <img src="img/projects/pezh/pezh-christel.webp" alt="Christel Cailleaux in a yellow raincoat behind her market stall of bottles, biscuits and baskets" width="1600" height="900" loading="lazy">
+            <figcaption><span class="work__title">Christel Cailleaux</span><span class="work__desc">Le Vieux-Marché</span></figcaption>
           </figure>
         </li>
       </ul>
     </section>
 
+    <!-- ========== VERSION DEMMAIN : secondaire, dans une ligne texte + vidéo normale ==========
+         Sous-titres (WCAG 1.2.2) : anglais par défaut, français au choix dans le menu du lecteur.
+         Les <track> ne se chargent pas en ouvrant le fichier en file:// : passer par un serveur local. -->
+    <section class="case-row" aria-labelledby="demmain-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title case-row__title--droite" id="demmain-title">The deMMain version</h2>
+        <p>I also edited an episode for deMMain, our department's series about positive local initiatives, which has its own opening, closing and name captions. In this one I removed my graphics and let Éric and Christel speak for longer, with more shots of the coast and the market.</p>
+        <p>I edited both films in Premiere Pro and mixed the sound in Audition.</p>
+      </div>
+      <video class="case-row__visual case-film" controls playsinline preload="none" width="1920" height="1080"
+             poster="img/projects/pezh/pezh-billets-film.webp" aria-label="The deMMain episode about the Pezh, in French with subtitles">
+        <source src="img/projects/pezh/pezh-film.mp4" type="video/mp4">
+        <track kind="subtitles" src="img/projects/pezh/pezh-film.en.vtt" srclang="en" label="English" default>
+        <track kind="captions" src="img/projects/pezh/pezh-film.fr.vtt" srclang="fr" label="Français">
+        <p>Your browser cannot play this video. <a href="img/projects/pezh/pezh-film.mp4">Download the episode (MP4)</a>.</p>
+      </video>
+    </section>
+
     <!-- ========== CRÉDIT ========== -->
     <div class="case-liens">
-      <p class="case-credit">Made with <a href="https://lucarytales.github.io/portfolio/index.html">Leeloup Robert</a> and Faten Bouchhima</p>
+      <p class="case-credit">Written and filmed with <a href="https://lucarytales.github.io/portfolio/index.html">Leeloup Robert</a> and <a href="https://www.linkedin.com/in/faten-b-970215181/">Faten Bouchhima</a>. With Éric Le Guen and Christel Cailleaux.</p>
     </div>
   </main>
 
   <!-- ========== FOOTER (zone du curseur encre) ========== -->
   <footer class="footer" id="contact">
     <div class="media footer__media" data-ph="Footer — 2400 × 1200">
-      <img src="https://picsum.photos/seed/footer/2400/1200" alt="" width="2400" height="1200" loading="lazy">
+      <img src="img/projects/tregor-cinema/tregor-scene-arbre.webp" alt="" width="1920" height="1061" loading="lazy">
     </div>
     <div class="footer__top">
       <div class="footer__contact">
+        <p class="footer__mot" aria-hidden="true">Contact</p>
         <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
         <ul class="footer__links" role="list">
           <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
-          <li><a href="#"><span aria-hidden="true">→</span> LinkedIn</a></li>
+     <li><a href="https://www.linkedin.com/in/colinefc"><span aria-hidden="true">→</span> LinkedIn</a></li>
+     <li><a href="cv/coline-fernandez-curiel-cv.png"><span aria-hidden="true">→</span> My CV</a></li>
         </ul>
       </div>
 

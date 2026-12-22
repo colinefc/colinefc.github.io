@@ -1461,8 +1461,8 @@ a { color: inherit; }
   background: var(--encre);
 }
 
-/* Vidéo pas encore montée (PEZH) : emplacement hachuré au format 16:9, étiquette au centre.
-   Quand la vidéo est prête, remplacer le <div class="media"> par la balise <video> (voir project-pezh.html). */
+/* Vidéo pas encore montée : emplacement hachuré au format 16:9, étiquette au centre.
+   Quand la vidéo est prête, remplacer le <div class="media"> par la balise <video> (modèle : project-pezh.html). */
 .case-hero__media.media,
 .case-film.media { aspect-ratio: 16 / 9; }
 /* Hero : fond foncé pour que la nav blanche posée dessus reste lisible */
@@ -1474,16 +1474,16 @@ a { color: inherit; }
 .case-hero__media.media::after,
 .case-film.media::after { top: 50%; left: 50%; translate: -50% -50%; text-align: center; }
 
-/* PEZH — les deux schémas de dispositif côte à côte */
-.case-dispositifs {
+/* PEZH — les deux interviews : l'une sous l'autre sur mobile, côte à côte dès que la place le permet */
+.case-duo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--s3);
   padding: 0;
   list-style: none;
 }
-.case-dispositifs .work,
-.case-dispositifs img { height: auto; }
+.case-duo .work,
+.case-duo img { height: auto; }
 
 /* Atelier Tréma — croquis de logo : une grande piste, deux petites dessous.
    Cases carrées, dessin entier (contain) sur fond blanc comme le papier du croquis. */

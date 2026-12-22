@@ -108,11 +108,14 @@
           <span class="tile__title">OXXO</span>
         </a>
       </li>
-      <!-- PEZH : projet en cours. Quand la vidéo est montée, reprendre le bloc <video> de la tuile OXXO
-           (data-fx="video", poster, data-debut / data-fin). En attendant : photo des billets. -->
-      <li class="tile" data-disciplines="video">
+      <li class="tile" data-disciplines="video" data-fx="video">
         <a class="tile__link" href="project-pezh.html">
-          <span class="media tile__media"><img src="img/projects/pezh/pezh-billets.webp" alt="" width="1600" height="1201"></span>
+          <span class="media tile__media">
+            <video class="tile__video" muted playsinline loop preload="none" aria-hidden="true"
+                   poster="img/projects/pezh/pezh-ouverture.webp">
+              <source src="img/projects/pezh/pezh-ouverture.mp4" type="video/mp4">
+            </video>
+          </span>
           <span class="tile__title">PEZH</span>
         </a>
       </li>
