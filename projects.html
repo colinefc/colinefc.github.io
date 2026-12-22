@@ -119,10 +119,15 @@
           <span class="tile__title">PEZH</span>
         </a>
       </li>
-      <!-- Atelier Tréma : projet en cours. Quand la vidéo ou le logo final sont prêts, remplacer le croquis. -->
-      <li class="tile" data-disciplines="branding video">
+      <!-- Atelier Tréma : extrait du film, même principe que la tuile OXXO -->
+      <li class="tile" data-disciplines="branding video" data-fx="video">
         <a class="tile__link" href="project-ateliertrema.html">
-          <span class="media tile__media"><img src="img/projects/ateliertrema/trema-velo.webp" alt="" width="1443" height="1177"></span>
+          <span class="media tile__media">
+            <video class="tile__video" muted playsinline preload="none" aria-hidden="true"
+                   poster="img/projects/ateliertrema/trema-film-poster.webp" data-debut="44" data-fin="51">
+              <source src="img/projects/ateliertrema/trema-film.mp4#t=44" type="video/mp4">
+            </video>
+          </span>
           <span class="tile__title">Atelier Tréma</span>
         </a>
       </li>

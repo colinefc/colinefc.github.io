@@ -16,9 +16,8 @@
 
   <!-- ========== HERO : même structure que project-pezh.html ==========
        PROJET EN COURS (SAE 3.02 Créa IUT, sept. 2026 → printemps 2027).
-       Vidéo corporate en montage : le <div class="media"> est un emplacement hachuré.
-       Quand l'export est prêt (img/projects/ateliertrema/trema-film.mp4), remplacer le <div> par le bloc <video>
-       de project-oxxo.html (extrait muet en boucle) et afficher le bouton Pause (WCAG 2.2.2). -->
+       Extrait muet du film en boucle (data-debut / data-fin, en secondes, js/main.js), comme project-oxxo.html.
+       Bouton Pause obligatoire : contenu animé de plus de 5 s (WCAG 2.2.2). -->
   <header class="case-hero case-video">
     <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
     <a class="retour" href="projects.html" data-retour>
@@ -45,7 +44,11 @@
     </nav>
 
     <div class="case-hero__frame">
-      <div class="case-hero__media media" data-ph="Corporate video, 16:9 — editing in progress"></div>
+      <video class="case-hero__media" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             poster="img/projects/ateliertrema/trema-film-poster.webp" data-debut="44" data-fin="51"
+             aria-label="Extract from the Atelier Tréma film, played without sound: the founder working on a bike wheel in his workshop">
+        <source src="img/projects/ateliertrema/trema-film.mp4#t=44" type="video/mp4">
+      </video>
     </div>
 
     <div class="case-hero__bas">
@@ -56,24 +59,29 @@
         <li>Premiere Pro</li>
         <li>2026</li>
       </ul>
+      <button class="case-hero__pause case-video__toggle" type="button" hidden>Pause video</button>
     </div>
   </header>
 
   <!--
     TEXTES : tirés du dossier SAE (sources/ateliertrema/SAE3.02.pdf), traduits et raccourcis.
-    Le film (emplacement) → les pistes de logo (croquis) → les stories (emplacements) → crédit.
+    Le film → les pistes de logo (croquis) → les stories (emplacements) → crédit.
   -->
   <main id="main" class="case">
     <p class="case-intro">Atelier Tréma is a workshop that will electrify, repair and customise bikes in Morlaix, opening in May 2027. Through the Créa IUT programme, our team of four supports its founder in launching the brand: a corporate video, Instagram stories and a logo. Project in progress.</p>
 
-    <!-- ========== LE FILM : emplacement 16:9 tant que le montage n'est pas fini ==========
-         À la place du <div>, coller le bloc <video class="case-film" controls …> de project-oxxo.html. -->
+    <!-- ========== LE FILM ==========
+         preload="none" : il ne se télécharge qu'au clic sur lecture. Sous-titres français incrustés dans l'image. -->
     <section class="case-row case-row--accent case-row--film" aria-labelledby="film-title">
       <div class="case-row__text case-row__text--titre-bas">
         <h2 class="case-row__title" id="film-title">The film</h2>
-        <p>Shot in Morlaix: the town's streets and hills, then the founder's workshop and two interviews. About two minutes, now in editing.</p>
+        <p>Shot in Morlaix: the town's streets and hills, then the founder's workshop and two interviews. Two minutes, in French with subtitles.</p>
       </div>
-      <div class="case-film media" data-ph="Corporate video — coming soon"></div>
+      <video class="case-film" controls playsinline preload="none" width="1920" height="1080"
+             poster="img/projects/ateliertrema/trema-film-poster.webp" aria-label="The Atelier Tréma film, in French with subtitles">
+        <source src="img/projects/ateliertrema/trema-film.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="img/projects/ateliertrema/trema-film.mp4">Download the film (MP4)</a>.</p>
+      </video>
     </section>
 
     <!-- ========== LOGO : texte à gauche, les trois pistes dessinées à droite ==========
