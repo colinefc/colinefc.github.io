@@ -327,7 +327,8 @@ a { color: inherit; }
   left: 50%;
   height: 104%;
   aspect-ratio: 2000 / 1499; /* la largeur suit la hauteur, comme une image */
-  translate: -38.5% 0;
+  --centrage: -38.5%;
+  translate: var(--centrage) 0;
   transform: translate(calc(var(--mx, 0) * var(--prof) * 1px), calc(var(--my, 0) * var(--prof) * .6px));
   animation: emerger 1.6s cubic-bezier(.2, .7, .2, 1) both;
 }
@@ -337,7 +338,15 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
 }
-@keyframes emerger { from { bottom: -14%; opacity: 0; } }
+/* translate et opacity : gérés par la carte graphique (animer bottom relançait la mise en page à chaque image) */
+@keyframes emerger { from { translate: var(--centrage) 12%; opacity: 0; } }
+/* Tant que les calques ne sont pas prêts (.est-pret, js/hero-dessin.js), tout attend à la première image :
+   dessin invisible, fond marin invisible. Sans JavaScript, la règle ne s'applique pas : le dessin s'affiche. */
+@media (scripting: enabled) {
+  .hero:not(.est-pret) .hero__dessin,
+  .hero:not(.est-pret) .couche,
+  .hero:not(.est-pret) .hero__fond { animation-play-state: paused; }
+}
 
 /* Cheveux : ondulation liquide (filtre SVG) ; décalage en plus (ou en moins) de celui du dessin.
    Derrière : -4 px au maximum, la « mini bordure » sous la tête suffit à cacher l'écart. */
@@ -403,10 +412,12 @@ a { color: inherit; }
    plus pâles, plus lentes, et bougent moins avec la souris (parallaxe). */
 .hero__fond {
   position: absolute;
+  animation: apparaitre 1.2s ease-out both;          /* attend .est-pret, comme le dessin */
   inset: -2%;                                        /* déborde un peu pour la parallaxe */
   overflow: hidden;
   isolation: isolate;   /* contexte d'empilement : les z-index des créatures restent DANS le fond, donc derrière le dessin */
 }
+@keyframes apparaitre { from { opacity: 0; } }
 /* Rayons de lumière depuis la surface : bandes d'un dégradé conique, floutées,
    effacées vers le bas (mask-image) ; ils oscillent lentement. z-index 6 : devant les créatures lointaines. */
 .hero__fond::after {
@@ -527,7 +538,7 @@ a { color: inherit; }
 .hero.est-hors-vue .couche { animation-play-state: paused; }
 
 @media (min-width: 48em) {
-  .hero__dessin { left: auto; right: -3%; translate: none; }
+  .hero__dessin { left: auto; right: -3%; --centrage: 0%; }
 }
 
 .nav {
@@ -2063,7 +2074,7 @@ ul.case-tregor__grille--duo { grid-template-columns: repeat(auto-fit, minmax(min
   *, *::before, *::after { transition: none !important; }
   .apparait { opacity: 1; translate: none; }
   /* Hero : dessin immobile, sans ondulation */
-  .hero__dessin, .hero__dessin .couche, .hero__fond::after { animation: none; }
+  .hero__dessin, .hero__dessin .couche, .hero__fond, .hero__fond::after { animation: none; }
   .couche--cheveux-derriere, .couche--cheveux-devant { filter: none; }
   .couche--veines { -webkit-mask-image: none; mask-image: none; }
   /* Portrait : yeux ouverts, pas de balancement */

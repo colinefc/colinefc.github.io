@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coline Fernandez-Curiel — Designer and Illustrator</title>
   <meta name="description" content="Portfolio of Coline Fernandez-Curiel, French illustrator and graphic designer: branding, publication design, illustration and UI/UX.">
-  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="stylesheet" href="css/style.css?v=53">
   <script src="js/main.js?v=17" defer></script>
   <script src="js/about.js?v=7" defer></script>
-  <script src="js/hero-dessin.js?v=18" defer></script>
+  <script src="js/hero-dessin.js?v=19" defer></script>
   <script src="js/hero-interactions.js?v=5" defer></script>
-  <script src="js/hero-fond.js?v=8" defer></script>
+  <script src="js/hero-fond.js?v=9" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=13" defer></script>
 </head>
@@ -42,6 +42,9 @@
           - les cheveux ondulent (filtre SVG #liquide) ; ceux de derrière bougent moins que le visage, ceux de devant plus ;
           - les yeux s'ouvrent puis clignent, les pupilles suivent la souris ;
           - les veines se propagent depuis les yeux.
+        Chaque calque existe en 2 tailles (srcset) : 2000 px, et 1200 px pour les téléphones (3 fois moins lourd).
+        Rien ne s'anime tant que tous les calques ne sont pas chargés ET décodés (.est-pret, js/hero-dessin.js) :
+        en attendant, on voit le dégradé bleu, le menu et le titre.
       Ancienne version en une seule image : img/hero/dessin.webp ; version avec fond bleu : img/hero/dessin-fond-bleu.webp
     -->
     <div class="media hero__media" data-ph="Hero — drawing (transparent WebP layers)">
@@ -50,19 +53,19 @@
       <div class="hero__dessin">
         <!-- Chaque calque de cheveux en 2 exemplaires : l'un ondule (loin du visage), l'autre reste fixe
              (autour du visage) ; deux masques complémentaires les fondent l'un dans l'autre. -->
-        <img class="couche couche--cheveux-derriere" src="img/hero/cheveux-derriere.webp" alt="" width="2000" height="1499" fetchpriority="high">
-        <img class="couche couche--cheveux-derriere couche--stable" src="img/hero/cheveux-derriere.webp" alt="" width="2000" height="1499">
-        <img class="couche couche--silhouette" src="img/hero/silhouette.webp" alt="" width="2000" height="1499" fetchpriority="high">
-        <img class="couche couche--cheveux-devant" src="img/hero/cheveux-devant.webp" alt="" width="2000" height="1499" fetchpriority="high">
-        <img class="couche couche--cheveux-devant couche--stable" src="img/hero/cheveux-devant.webp" alt="" width="2000" height="1499">
+        <img class="couche couche--cheveux-derriere" src="img/hero/cheveux-derriere.webp" srcset="img/hero/cheveux-derriere-1200.webp 1200w, img/hero/cheveux-derriere.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499" fetchpriority="high">
+        <img class="couche couche--cheveux-derriere couche--stable" src="img/hero/cheveux-derriere.webp" srcset="img/hero/cheveux-derriere-1200.webp 1200w, img/hero/cheveux-derriere.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
+        <img class="couche couche--silhouette" src="img/hero/silhouette.webp" srcset="img/hero/silhouette-1200.webp 1200w, img/hero/silhouette.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499" fetchpriority="high">
+        <img class="couche couche--cheveux-devant" src="img/hero/cheveux-devant.webp" srcset="img/hero/cheveux-devant-1200.webp 1200w, img/hero/cheveux-devant.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499" fetchpriority="high">
+        <img class="couche couche--cheveux-devant couche--stable" src="img/hero/cheveux-devant.webp" srcset="img/hero/cheveux-devant-1200.webp 1200w, img/hero/cheveux-devant.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
         <!-- Le regard cligne d'un bloc : blanc des yeux + pupilles + paupières rouges -->
         <div class="couche regard">
-          <img class="couche" src="img/hero/yeux.webp" alt="" width="2000" height="1499">
-          <img class="couche couche--pupilles" src="img/hero/pupilles.webp" alt="" width="2000" height="1499">
-          <img class="couche" src="img/hero/paupieres.webp" alt="" width="2000" height="1499">
+          <img class="couche" src="img/hero/yeux.webp" srcset="img/hero/yeux-1200.webp 1200w, img/hero/yeux.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
+          <img class="couche couche--pupilles" src="img/hero/pupilles.webp" srcset="img/hero/pupilles-1200.webp 1200w, img/hero/pupilles.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
+          <img class="couche" src="img/hero/paupieres.webp" srcset="img/hero/paupieres-1200.webp 1200w, img/hero/paupieres.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
         </div>
-        <img class="couche couche--nez" src="img/hero/nez.webp" alt="" width="2000" height="1499">
-        <img class="couche couche--veines" src="img/hero/veines.webp" alt="" width="2000" height="1499">
+        <img class="couche couche--nez" src="img/hero/nez.webp" srcset="img/hero/nez-1200.webp 1200w, img/hero/nez.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
+        <img class="couche couche--veines" src="img/hero/veines.webp" srcset="img/hero/veines-1200.webp 1200w, img/hero/veines.webp 2000w" sizes="(max-width: 47.99em) 400px, 139svh" alt="" width="2000" height="1499">
       </div>
     </div>
     <!-- Filtre « liquide » (cheveux) : un bruit (turbulence) sert de carte pour décaler les pixels.

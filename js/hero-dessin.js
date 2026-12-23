@@ -1,6 +1,7 @@
 /**
  * Hero : dessin (l'apparition est en CSS, l'ondulation est un filtre SVG, voir index.html).
  * Ce script ajoute :
+ *  0. l'attente : l'animation ne part que quand tous les calques sont prêts (classe .est-pret) ;
  *  1. le bouton pause (WCAG 2.2.2 : ce qui bouge plus de 5 s doit pouvoir s'arrêter) ;
  *  2. la parallaxe : le dessin suit la souris, selon sa profondeur (--prof) ;
  *     sans souris (téléphone, tablette) : léger mouvement automatique, seulement quand le hero est visible ;
@@ -20,12 +21,13 @@
   const bruit = document.querySelector("#liquide feTurbulence");
   const CADENCE = matchMedia("(max-width: 47.99em)").matches ? 100 : 50;   // ms entre deux mises à jour
   let minuteur = 0;
+  let arrive = false;     // vrai quand le dessin a fini de monter : pas d'ondulation pendant l'arrivée (trop de calculs)
   function onduler() {
     const c = Math.cos((performance.now() / 16000) * Math.PI * 2);
     bruit.setAttribute("baseFrequency", `${(0.0075 - 0.0015 * c).toFixed(5)} ${(0.0075 + 0.0015 * c).toFixed(5)}`);
   }
   function majOndulation() {
-    const actif = bruit && visible && !enPause() && !document.hidden;
+    const actif = bruit && arrive && visible && !enPause() && !document.hidden;
     if (actif && !minuteur) minuteur = setInterval(onduler, CADENCE);
     if (!actif && minuteur) { clearInterval(minuteur); minuteur = 0; }
   }
@@ -57,8 +59,8 @@
     cibleVar.style.setProperty("--mx", pos.x.toFixed(3));
     cibleVar.style.setProperty("--my", pos.y.toFixed(3));
 
-    const arrive = Math.abs(cible.x - pos.x) < 0.001 && Math.abs(cible.y - pos.y) < 0.001;
-    if (!aLaSouris || !arrive) demarrer();
+    const enPlace = Math.abs(cible.x - pos.x) < 0.001 && Math.abs(cible.y - pos.y) < 0.001;
+    if (!aLaSouris || !enPlace) demarrer();
   }
 
   // 1. Souris : position dans le hero, ramenée entre -1 et 1 (0 = centre)
@@ -84,7 +86,6 @@
   // 3. Bouton pause : l'attribut data-pause fige les animations CSS (animation-play-state)
   if (bouton) {
     const label = bouton.querySelector(".hero__pause-label");
-    bouton.hidden = false;
     bouton.addEventListener("click", () => {
       const pause = hero.toggleAttribute("data-pause");
       bouton.setAttribute("aria-pressed", String(pause));
@@ -94,6 +95,15 @@
     });
   }
 
-  demarrer();
-  majOndulation();
+  // 0. Départ : decode() attend que l'image soit chargée ET prête à être affichée.
+  // Une image en erreur ne bloque pas les autres (allSettled), et au bout de 8 s on démarre quand même.
+  const calques = [...dessin.querySelectorAll("img")].map((img) => img.decode());
+  const delaiMax = new Promise((fin) => setTimeout(fin, 8000));
+  Promise.race([Promise.allSettled(calques), delaiMax]).then(() => {
+    hero.classList.add("est-pret");
+    hero.dispatchEvent(new Event("hero-pret"));      // le fond marin (js/hero-fond.js) démarre à ce moment-là
+    if (bouton) bouton.hidden = false;               // rien à mettre en pause avant
+    demarrer();
+    setTimeout(() => { arrive = true; majOndulation(); }, 1700);   // durée de « emerger » (CSS) + 0,1 s
+  });
 })();

@@ -265,30 +265,35 @@
     ], hasard(18, 30) * 1000, avance);
   }
 
-  /* ---------- Planification au hasard ---------- */
-  const actif = () => visible && !enPause() && !document.hidden;
-  function boucle(action, min, max) {
-    setTimeout(() => { if (actif()) action(); boucle(action, min, max); }, hasard(min, max));
-  }
-  boucle(() => creature(), 4000, 9000);
-  boucle(() => creature(0, true), 3000, 6500);   // il se passe toujours quelque chose à gauche de la fille
-  boucle(() => tache(), 500, 1500);
-  // Tourbillons : plutôt à gauche de la fille (avec les colonnes de méduses), parfois ailleurs
-  boucle(() => tourbillon(Math.random() < 0.65 ? undefined : hasard(0, fond.clientWidth)), 5000, 10000);
-  boucle(() => particule(), 500, 1200);
-  // De temps en temps, un chapelet de taches qui montent ensemble
-  boucle(() => {
-    const x = hasard(0, fond.clientWidth);
-    for (let i = 0; i < 5; i++) setTimeout(() => tache(x + hasard(-12, 12)), i * hasard(150, 350));
-  }, 7000, 14000);
+  /* ---------- Planification au hasard ----------
+     Lancée quand le dessin est prêt (js/hero-dessin.js) : les créatures ne lui prennent ni réseau ni processeur. */
+  function lancer() {
+    const actif = () => visible && !enPause() && !document.hidden;
+    function boucle(action, min, max) {
+      setTimeout(() => { if (actif()) action(); boucle(action, min, max); }, hasard(min, max));
+    }
+    boucle(() => creature(), 4000, 9000);
+    boucle(() => creature(0, true), 3000, 6500);   // il se passe toujours quelque chose à gauche de la fille
+    boucle(() => tache(), 500, 1500);
+    // Tourbillons : plutôt à gauche de la fille (avec les colonnes de méduses), parfois ailleurs
+    boucle(() => tourbillon(Math.random() < 0.65 ? undefined : hasard(0, fond.clientWidth)), 5000, 10000);
+    boucle(() => particule(), 500, 1200);
+    // De temps en temps, un chapelet de taches qui montent ensemble
+    boucle(() => {
+      const x = hasard(0, fond.clientWidth);
+      for (let i = 0; i < 5; i++) setTimeout(() => tache(x + hasard(-12, 12)), i * hasard(150, 350));
+    }, 7000, 14000);
 
-  // Au chargement : quelques groupes, taches et particules déjà en route
-  for (let i = 0; i < (petitEcran ? 2 : 3); i++) creature(hasard(0.15, 0.6));
-  creature(hasard(0.2, 0.5), true);
-  tourbillon(undefined, hasard(0.2, 0.6));
-  creature(hasard(0.55, 0.8), true);
-  for (let i = 0; i < 8; i++) tache(undefined, hasard(0, 0.9));
-  for (let i = 0; i < MAX_PARTICULES * 0.7; i++) particule(hasard(0, 0.9));
+    // Au chargement : quelques groupes, taches et particules déjà en route
+    for (let i = 0; i < (petitEcran ? 2 : 3); i++) creature(hasard(0.15, 0.6));
+    creature(hasard(0.2, 0.5), true);
+    tourbillon(undefined, hasard(0.2, 0.6));
+    creature(hasard(0.55, 0.8), true);
+    for (let i = 0; i < 8; i++) tache(undefined, hasard(0, 0.9));
+    for (let i = 0; i < MAX_PARTICULES * 0.7; i++) particule(hasard(0, 0.9));
+  }
+  if (hero.classList.contains("est-pret")) lancer();
+  else hero.addEventListener("hero-pret", lancer, { once: true });
 
   /* ---------- Pause, visibilité ---------- */
   new MutationObserver(() => {
