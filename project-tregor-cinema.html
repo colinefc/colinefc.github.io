@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trégor Cinéma, interactive greeting card — Coline Fernandez-Curiel</title>
   <meta name="description" content="Trégor Cinéma: an interactive greeting card for the cinemas of the Trégor. Survive the night, a horror mini-game drawn in Procreate and coded in JavaScript.">
-  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="stylesheet" href="css/style.css?v=53">
   <script src="js/main.js?v=17" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=13" defer></script>
+  <script src="js/jeu-3d.js?v=1" defer></script>
 </head>
 <!-- theme-tregor : rouge du jeu « Survivre à la nuit », voir css/style.css -->
 <body class="theme-tregor">
@@ -61,9 +62,11 @@
     <div class="case-tregor__texte">
       <p>A greeting card for Trégor Cinéma: “What will your script be for 2027?” Three film genres, three mini-games, one mission: survive the new year.</p>
       <p>For the horror film, I drew the forest and three monsters in Procreate, then coded the game in HTML, CSS and JavaScript. Pick a genre in the card to play each game.</p>
+      <p>I then rebuilt the horror game in 3D with Three.js, from the same drawings. You see through the survivor’s eyes, and a lantern is your only weapon. Reach dawn to read the New Year message.</p>
       <!-- Avertissement aussi affiché dans le jeu (WCAG 2.3.1 : flashs) -->
-      <p class="case-tregor__alerte">The horror game contains flashing lights. All games have sound.</p>
-      <p><a class="pill pill--dark" href="tregor-cinema-carte/index.html">Play full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
+      <p class="case-tregor__alerte">The horror game in the card contains flashing lights. All games have sound.</p>
+      <p><a class="pill pill--dark" href="tregor-cinema-carte/index.html">Play full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+         <a class="pill pill--dark" href="survivre-a-la-nuit/index.html?lang=en">3D game full screen <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
       <!-- Équipe : d’après le pied de page de sources/tregor-cinema/bonne année.pdf (projet de vœux 2027, BUT MMI, IUT de Lannion) -->
       <p class="case-credit">Made with <a href="https://www.linkedin.com/in/c%C3%A9lia-le-mau-b4274b1b8/">Célia Le Mau</a> and <a href="https://www.linkedin.com/in/nohad-faouzi-897171296/">Nohad Faouzi</a></p>
     </div>
@@ -72,6 +75,14 @@
       <!-- Accueil de la carte : on choisit un genre, la flèche jaune ramène à l.accueil. Le son ne démarre qu.au clic (règle des navigateurs) -->
       <div class="case-tregor__jeu">
         <iframe src="tregor-cinema-carte/index.html" title="Trégor Cinéma greeting card: choose a film genre and play its mini-game" loading="lazy"></iframe>
+      </div>
+
+      <!-- Version 3D : survivre-a-la-nuit/ (dossier autonome). Affiche d'abord, jeu chargé au clic (js/jeu-3d.js) -->
+      <div class="case-tregor__jeu case-tregor__jeu--3d">
+        <a class="case-tregor__affiche" href="survivre-a-la-nuit/index.html?lang=en" data-jeu-3d data-titre="Midnight Screening: a first-person horror game with three monsters">
+          <img src="img/projects/tregor-cinema/tregor-jeu-3d.webp" alt="A giant spider with a grinning skull-like head stands in the forest, two blue spirals glowing on its knees" width="1600" height="900" loading="lazy">
+          <span class="case-tregor__jouer">Play in 3D</span>
+        </a>
       </div>
 
       <ul class="case-tregor__grille" role="list" data-lightbox-group>

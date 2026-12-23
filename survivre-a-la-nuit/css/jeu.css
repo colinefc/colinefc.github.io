@@ -1,0 +1,132 @@
+/* SURVIVE THE NIGHT — interface
+   1. Variables  2. Scène et viseur  3. HUD  4. Écrans  5. Générique  6. Préférences */
+
+/* Trickster : fonderie Velvetyne, licence libre SIL OFL */
+@font-face { font-family: "Trickster"; src: url("../fonts/Trickster-Reg.otf") format("opentype"); font-display: swap; }
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --noir: #000;
+  --rouge: #ff0f35;
+  --bleu: #2438ff;
+  --os: #f3e9dc;        /* texte : ~17:1 sur noir */
+  --titre: "Trickster", Georgia, serif;
+  --texte: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;   /* serif de livre, déjà installée : rien à télécharger */
+  --e1: .5rem;
+  --e2: 1rem;
+  --e3: 1.5rem;
+  --e4: 2.5rem;
+  --marge-haut: max(var(--e2), env(safe-area-inset-top));
+  --marge-bas: max(var(--e2), env(safe-area-inset-bottom));
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--noir); }
+body { color: var(--os); font: 400 1.125rem/1.45 var(--texte); }
+#jeu { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- 2. Scène et viseur ---------- */
+#scene { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+.en-jeu #scene { cursor: none; }
+#voile { position: absolute; inset: 0; background: var(--noir); opacity: 0; pointer-events: none; }
+
+#viseur, #lanterne { position: absolute; left: 0; top: 0; pointer-events: none; visibility: hidden; fill: none; stroke: var(--os); stroke-linecap: round; stroke-linejoin: round; }
+.en-jeu #viseur, .en-jeu #lanterne { visibility: visible; }
+#viseur { width: 160px; height: 160px; margin: -80px 0 0 -80px; stroke-width: 4; filter: drop-shadow(0 0 1px var(--noir)) drop-shadow(0 0 1px var(--noir)); }
+.allume #viseur { opacity: 0; }                      /* allumée, le rond de lumière suffit */
+#lanterne { width: 120px; height: 190px; margin: -95px 0 0 -60px; transform-origin: 50% 50%; stroke-width: 3.5; }
+#lanterne .encre { fill: var(--noir); }
+#lanterne .verre { stroke-width: 2.5; }
+#lanterne .flamme { stroke: none; fill: var(--os); opacity: .35; transform: scale(.5); transform-origin: 0 32px; }
+.allume #lanterne .verre { fill: var(--os); }
+.allume #lanterne .flamme { fill: var(--rouge); opacity: 1; transform: none; }
+.allume #lanterne .trait { stroke: var(--os); }
+@media (orientation: portrait) { #lanterne { width: 90px; height: 142px; margin: -71px 0 0 -45px; } }
+
+/* ---------- 3. HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud button { pointer-events: auto; }
+#vies { position: absolute; left: var(--e2); top: var(--marge-haut); display: flex; gap: var(--e1); }
+#vies svg { width: 2rem; height: 2rem; padding: .25rem; background: var(--noir); fill: none; stroke: var(--os); stroke-width: 2; }
+#vies svg.perdue { opacity: .35; }
+/* Sous les boutons du haut sur mobile, entre eux sur grand écran : toujours sur le ciel, jamais noir sur noir */
+#message { position: absolute; left: 50%; top: calc(var(--marge-haut) + 4rem); width: max-content; max-width: min(92vw, 34rem); transform: translateX(-50%); padding: .5em .8em; color: var(--noir); background: var(--os); font: 400 1.75rem/1.1 var(--titre); text-align: center; }
+@media (min-width: 60rem) { #message { top: var(--marge-haut); } }
+#message:empty { display: none; }
+#pause { position: absolute; right: var(--e2); top: var(--marge-haut); }
+
+#positions { position: absolute; left: 50%; bottom: var(--marge-bas); transform: translateX(-50%); display: flex; gap: var(--e1); padding: .5rem; list-style: none; background: var(--noir); }
+#positions li { width: 2.25rem; height: .5rem; border: 1.5px solid var(--os); }
+#positions li.ici { background: var(--os); }
+#positions li.danger { border-color: var(--rouge); outline: 3px solid var(--rouge); }
+
+.pas { display: none; position: absolute; bottom: var(--marge-bas); min-width: 5.5rem; min-height: 4.5rem; touch-action: none; }
+.pas--gauche { left: var(--e2); }
+.pas--droite { right: var(--e2); }
+@media (pointer: coarse) { .pas { display: block; } }
+
+/* ---------- 4. Écrans et boutons ---------- */
+button { font: 400 1.375rem/1 var(--titre); color: var(--os); background: var(--noir); border: 2px solid var(--os); border-radius: 0; padding: .6em 1em; min-height: 2.75rem; cursor: pointer; }
+button:hover, .principal { color: var(--noir); background: var(--os); }
+.principal:hover { color: var(--os); background: var(--noir); }
+button:active { transform: translateY(2px); }
+button:focus-visible { outline: 3px solid var(--os); outline-offset: 4px; box-shadow: 0 0 0 4px var(--noir); }
+
+#ecran { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: var(--e3); padding: var(--e3); overflow: auto; text-align: center; background: rgb(0 0 0 / .72); }
+#ecran h1 { font: 400 clamp(3.5rem, 13vw, 9.5rem)/.9 var(--titre); max-width: 11ch; padding-bottom: .14em; text-wrap: balance; }
+#ecran-texte { display: grid; gap: .5rem; max-width: 36rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
+#ecran-texte strong { font: 400 1.2em/1 var(--titre); margin-right: .3em; }
+#ecran-texte .note { font-size: 1.125rem; }
+#ecran-actions, #ecran-reglages { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e1) var(--e2); }
+#ecran-actions button { font-size: 1.75rem; }
+/* Réglages : présents mais discrets, soulignés comme des liens */
+#ecran-reglages button { font: 400 1.125rem/1 var(--texte); padding: .5em; background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: .3em; }
+#ecran-reglages button:hover { text-decoration-thickness: 3px; }
+
+/* Invitation à découvrir les références : quatre images et une question */
+#ecran-actions .invitation { display: grid; justify-items: center; gap: .35em; padding: .5rem .5rem .8rem; }
+.invitation > span:first-child { display: grid; grid-template-columns: repeat(4, minmax(0, 10rem)); gap: .25rem; margin-bottom: .3rem; }
+.invitation img { display: block; width: 100%; height: auto; }
+.invitation strong { font: 400 1.75rem/1 var(--titre); }
+.invitation > span:last-child { font: 400 1.125rem/1.2 var(--texte); text-decoration: underline; text-underline-offset: .25em; }
+.aube #ecran-actions { flex-direction: column; align-items: center; }
+.aube .invitation:hover { outline: 4px solid var(--rouge); }
+
+/* Fin du jeu : l'écran passe au papier clair, comme le ciel de l'aube */
+.aube #ecran h1 { font-size: clamp(3rem, 9vw, 7rem); max-width: none; }   /* sur une ligne : laisse la place aux images */
+.aube #ecran { color: var(--noir); background: rgb(243 233 220 / .62); }
+.aube #ecran-actions button:not(:hover) { color: var(--os); background: var(--noir); }
+.aube button:focus-visible { outline-color: var(--noir); box-shadow: 0 0 0 4px var(--os); }
+@media (max-height: 34rem) { #ecran { gap: var(--e2); padding: var(--e2); } #ecran h1 { font-size: clamp(2.5rem, 13vh, 4rem); max-width: none; } #ecran-texte { font-size: 1.125rem; gap: .2rem; } #ecran-actions button { font-size: 1.375rem; } }
+
+/* ---------- 5. Générique ---------- */
+/* Petit écran : la bête en haut, les fiches dessous, on fait défiler */
+#generique { position: absolute; inset: 0; overflow: auto; padding: var(--marge-haut) var(--e2) 0; text-align: center; }
+#generique header { display: grid; justify-items: center; gap: var(--e1); min-height: 58vh; align-content: start; }
+#generique h2 { padding: .1em .35em .2em; font: 400 clamp(2.25rem, 5vw, 3.5rem)/1 var(--titre); color: var(--noir); background: var(--os); }
+#generique-texte, #generique-note { max-width: 40rem; padding: .4em .8em; background: var(--noir); line-height: 1.4; text-wrap: balance; }
+#generique-note { margin: var(--e2) auto; }
+#generique-oeuvres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--e2); list-style: none; padding: 0; }
+#generique li { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: .85rem; padding: .6rem; text-align: left; background: var(--noir); }
+#generique li img { display: block; width: 100%; height: auto; border: 2px solid var(--os); }
+#generique h3 { font: 400 1.375rem/1.05 var(--titre); }
+#generique li p { font-size: 1rem; line-height: 1.35; }
+#generique li h3 + p { margin: .2em 0 .35em; font-style: italic; }
+#generique footer { position: sticky; bottom: 0; display: flex; justify-content: center; gap: var(--e1); margin: var(--e2) calc(var(--e2) * -1) 0; padding: var(--e1) var(--e2) var(--marge-bas); background: var(--noir); }
+#generique button { font-size: 1.25rem; }
+#generique button:disabled { opacity: .4; cursor: default; color: var(--os); background: var(--noir); }
+.generique #lanterne { visibility: hidden; }
+/* Grand écran : les fiches encadrent la bête, la lanterne est posée au centre (même seuil que dans generique.js) */
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .generique #lanterne { visibility: visible; }
+  #generique { display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+  #generique header { min-height: 0; }
+  #generique-oeuvres { flex: 1; width: 100%; grid-template-columns: repeat(2, min(26.5rem, 34vw)); justify-content: space-between; align-content: center; gap: var(--e2); }
+  #generique-note { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 14.5rem; margin: 0; padding: .3em; color: var(--noir); background: var(--os); }   /* dans le rond de lumière */
+  #generique footer { position: static; background: none; }
+  #generique li:hover { color: var(--noir); background: var(--os); }
+}
+
+/* ---------- 6. Préférences ---------- */
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }

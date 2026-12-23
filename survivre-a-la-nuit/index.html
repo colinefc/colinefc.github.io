@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Midnight Screening</title>
+  <meta name="description" content="A short 3D shadow-theatre game: one lantern, three monsters, one new year.">
+  <link rel="stylesheet" href="css/jeu.css?v=3">
+  <!-- L'importmap dit au navigateur où trouver « three » : pas besoin d'outil de compilation -->
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <main id="jeu">
+    <canvas id="scene" aria-label="Game scene"></canvas>
+    <div id="voile" aria-hidden="true"></div>
+
+    <!-- Viseur : trait au pinceau, remplacé par le rond de lumière quand la lanterne est allumée -->
+    <svg id="viseur" viewBox="-80 -80 160 160" aria-hidden="true">
+      <path d="M-71 8C-74-34-38-74 4-72 48-70 76-32 71 9 66 50 30 74-7 71-42 68-66 42-69 14"/>
+    </svg>
+    <!-- Lanterne tenue par le joueur. Le point 0,0 est la flamme : le rayon part de là -->
+    <svg id="lanterne" viewBox="-60 -95 120 190" aria-hidden="true">
+      <path class="encre" d="M-31-40-38 47-44 50-45 66 44 65 45 51 37 47 32-41 40-45 25-60 10-69-9-70-26-59-40-44Z"/>
+      <path class="verre" d="M-24-37C-8-41 10-40 25-37L30 44C10 47-12 47-30 45Z"/>
+      <path class="flamme" d="M1 32C-15 30-17 12-9 0-4-8-3-16 1-26 6-14 15-6 15 9 15 23 10 32 1 32Z"/>
+      <path class="trait" d="M-2-71C-20-73-19-92 1-92 20-92 19-72 3-71M-39-44C-14-48 14-48 40-45M-43 50C-15 53 18 52 45 50M-9-39C-12-10-13 20-12 45M11-39C13-12 14 18 13 45"/>
+    </svg>
+
+        <div id="hud" hidden>
+      <p id="vies" role="img"></p>
+      <p id="message" role="status"></p>
+      <button id="pause" type="button">Pause</button>
+      <ol id="positions" aria-hidden="true"><li></li><li></li><li></li></ol>
+      <button class="pas pas--gauche" type="button" data-pas="-1">Left</button>
+      <button class="pas pas--droite" type="button" data-pas="1">Right</button>
+    </div>
+
+    <!-- Après les vœux : les bêtes reviennent saluer, avec les films dont elles descendent (js/generique.js) -->
+    <section id="generique" aria-labelledby="generique-titre" hidden>
+      <header>
+        <h2 id="generique-titre"></h2>
+        <p id="generique-texte"></p>
+      </header>
+      <ul id="generique-oeuvres"></ul>
+      <p id="generique-note"></p>
+      <footer>
+        <button id="generique-precedent" type="button"></button>
+        <button id="generique-suivant" type="button"></button>
+        <button id="generique-retour" type="button"></button>
+      </footer>
+    </section>
+
+    <section id="ecran" aria-live="polite">
+      <h1 id="ecran-titre">Loading</h1>
+      <div id="ecran-texte"></div>
+      <div id="ecran-actions"></div>
+      <div id="ecran-reglages"></div>
+    </section>
+  </main>
+  <noscript>Bonne année 2027 ! Ce jeu a besoin de JavaScript. — Happy New Year 2027! This game needs JavaScript.</noscript>
+  <script type="module" src="js/main.js?v=4"></script>
+</body>
+</html>
