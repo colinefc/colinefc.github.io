@@ -1842,26 +1842,20 @@ ul.case-alwf__visuels {
   ul.case-alwf__visuels { gap: var(--s4); }
 }
 
-/* Inter-Asso : bleu du bandeau « Rejoins Inter'Asso ! ». Page en mise en page .case-alwf.
-   Le logo est rond : centré sur un aplat bleu au format 16:9 */
-.theme-interasso { --logo-etoile: #ffe81a; --accent: #362aca; }
-.theme-interasso .case-hero__frame { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--accent); }
-.theme-interasso .case-hero__media { width: 35%; aspect-ratio: 1; object-fit: contain; }
+/* Inter-Asso : bleu des posts « Rejoins Inter'Asso ! ». Page en mise en page .case-alwf.
+   Bandeau : photo de soirée, fondu sombre (la foule est déjà noire) et titre blanc sur grand écran */
+.theme-interasso { --logo-etoile: #ffe81a; --accent: #362aca; --voile: #05030c; }
 .theme-interasso .case-hero__infos li { white-space: nowrap; font-size: clamp(1rem, .9rem + .8vw, 1.75rem); }
 @media (min-width: 48em) {
-  /* Titre blanc posé sur le bleu : pas de fondu blanc, qui passerait sur le logo */
-  .theme-interasso .case-hero__frame { width: 100%; max-height: 92svh; }
-  .theme-interasso .case-hero__frame::after { content: none; }
-  .theme-interasso .case-hero__media { width: min(30%, 48svh); }
+  .theme-interasso .case-hero__media { object-position: center 60%; }
   .theme-interasso .case-hero__bas { color: var(--papier); }
 }
+/* Photo voisine du reel : même format 9:16 pour aligner la ligne, photo entière dans l'agrandissement */
+.case-interasso__reel .work img { aspect-ratio: 9 / 16; object-fit: cover; }
 .case-alwf__texte .case-row__title:not(:first-child) { margin-top: var(--s3); }
 .case-interasso__assos { margin-top: var(--s5); }
 .case-interasso__assos ul { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
 .case-interasso__assos img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
-/* Tuile de la page Projects : même logo sur le même bleu */
-.media--interasso { background: #362aca; }
-.media--interasso > img { object-fit: contain; padding: 8%; }
 
 /* Mise en page « texte collant à gauche, images à droite » (créée pour le projet Caurel,
    réutilisée par LOCFIT et Trégor Cinéma) : texte puis images, texte collant sur grand écran */
