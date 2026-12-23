@@ -98,7 +98,7 @@ class Glb:
     """Écrit un fichier glTF binaire : une description JSON suivie des données brutes."""
     def __init__(self):
         self.bin = b''
-        self.j = {'asset': {'version': '2.0', 'generator': 'survivre-a-la-nuit/blender'}, 'scene': 0, 'scenes': [{'nodes': []}],
+        self.j = {'asset': {'version': '2.0', 'generator': 'seance-de-minuit/blender'}, 'scene': 0, 'scenes': [{'nodes': []}],
                   'nodes': [], 'meshes': [], 'materials': [], 'textures': [], 'images': [], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}],
                   'accessors': [], 'bufferViews': [], 'buffers': [], 'extensionsUsed': ['KHR_materials_unlit']}
 

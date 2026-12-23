@@ -1958,6 +1958,7 @@ ul.case-tregor__grille {
   gap: var(--s2);
   align-items: start;
 }
+ul.case-tregor__grille--duo { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }   /* captures du jeu : l'une sous l'autre sur téléphone, le texte reste lisible */
 .case-tregor__large { grid-column: 1 / -1; }
 .case-tregor__double { grid-column: span 2; }   /* croquis paysage + croquis portrait : même hauteur sur une ligne */
 .case-tregor__grille .work img { height: auto; }

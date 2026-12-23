@@ -9,7 +9,7 @@ Depuis `portfolio-v2`, il faut un serveur local (les modules JavaScript ne s'ouv
 python3 -m http.server 8765
 ```
 
-- Jeu entier : `http://localhost:8765/survivre-a-la-nuit/`
+- Jeu entier : `http://localhost:8765/seance-de-minuit/`
 - Un seul monstre : ajouter `?monstre=2` (taupe) ou `?monstre=3` (chenille).
 - Langue : `?lang=fr` ou `?lang=en`. Sans rien, le jeu suit la langue du navigateur.
 

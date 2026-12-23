@@ -4,7 +4,7 @@
 Depuis le dossier `portfolio-v2`, dans un terminal :
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender --python survivre-a-la-nuit/blender/ouvrir.py -- araignee
+/Applications/Blender.app/Contents/MacOS/Blender --python seance-de-minuit/blender/ouvrir.py -- araignee
 ```
 
 Pour les autres monstres, remplacer `araignee` par `taupe` ou `chenille`.
@@ -39,5 +39,5 @@ Les textures viennent des originaux 4K rangés dans `sources/tregor-cinema/` ; l
 Ils utilisent le Python de Blender, et `cwebp`/`dwebp` :
 
 ```bash
-/Applications/Blender.app/Contents/Resources/5.0/python/bin/python3.11 survivre-a-la-nuit/blender/construire_taupe.py
+/Applications/Blender.app/Contents/Resources/5.0/python/bin/python3.11 seance-de-minuit/blender/construire_taupe.py
 ```
