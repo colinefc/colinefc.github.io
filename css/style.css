@@ -269,6 +269,7 @@ a { color: inherit; }
 .theme-lettres { --logo-etoile: #ff3e8a; }   /* rose Loose Letters */
 /* À l'West Fest : jaune soleil, ressort sur le fond bluebonnet du hero */
 .theme-alwf    { --logo-etoile: #ffb000; }
+.theme-caurel  { --logo-etoile: #2479dd; }   /* bleu du lac de Caurel */
 .theme-locfit  { --logo-etoile: #3a8a1c; }   /* vert LOCFIT */
 .theme-tregor  { --logo-etoile: #8fb3d9; }   /* Trégor : bleu de lune (« Survivre à la nuit »), visible sur le noir */
 .theme-oups    { --logo-etoile: #b5562a; }   /* terre cuite OuPS! */
@@ -1305,6 +1306,14 @@ a { color: inherit; }
 .work:focus-within figcaption { opacity: 1; translate: 0 0; }
 .work:hover img { scale: 1.03; }
 .masonry .work img { height: auto; }   /* mosaïque : l'image garde sa forme d'origine */
+/* Légendes de la galerie, plus longues : voile plus dense sous le texte (contraste AA même sur une image claire) */
+.masonry .work figcaption {
+  padding-top: var(--s5);
+  background: linear-gradient(to top, rgb(0 0 0 / .82), rgb(0 0 0 / .7) 70%, transparent);
+}
+.masonry .work__desc { opacity: 1; text-wrap: pretty; }
+/* « Inspiration » : image qui n'est pas de moi, à ne pas confondre avec mes créations */
+.work__type { font-size: var(--fs-xs); font-style: italic; }
 
 /* Écrans tactiles : pas de survol, la légende reste lisible dans la modale */
 @media (hover: none) {
@@ -1854,8 +1863,10 @@ ul.case-alwf__visuels {
 .media--interasso { background: #362aca; }
 .media--interasso > img { object-fit: contain; padding: 8%; }
 
-/* Mise en page « texte collant à gauche, images à droite » (créée pour l'ancien projet Caurel,
+/* Mise en page « texte collant à gauche, images à droite » (créée pour le projet Caurel,
    réutilisée par LOCFIT et Trégor Cinéma) : texte puis images, texte collant sur grand écran */
+.theme-caurel { --foret: #2f6b12; --lac: #2479dd; --accent: var(--foret); }
+.theme-caurel .case-hero__frame { background: var(--foret); }
 .case-caurel {
   display: grid;
   gap: var(--s6);

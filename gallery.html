@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery — Coline Fernandez-Curiel</title>
   <meta name="description" content="Gallery of Coline Fernandez-Curiel: illustrations, graphic work and visual inspirations.">
-  <link rel="stylesheet" href="css/style.css?v=53">
+  <link rel="stylesheet" href="css/style.css?v=55">
   <script src="js/main.js?v=17" defer></script>
   <script src="js/lightbox.js?v=12" defer></script>
   <script src="js/encre.js?v=13" defer></script>
@@ -53,6 +53,8 @@
         - <img> : src, alt, width/height = dimensions réelles (évite que la page « saute »)
         - optionnel : data-full="img/xxx-grand.jpg" = version haute définition ouverte dans la modale
         - <figcaption> : titre + description courte (au survol et dans la modale)
+        - <span class="work__type">Inspiration</span> : pour les images qui ne sont PAS de moi (auteur dans la description)
+      Les images sont mélangées à la main : mes créations, mes photos et mes inspirations alternent.
     -->
     <ul class="masonry" role="list" data-lightbox-group>
       <li><figure class="work">
@@ -60,96 +62,144 @@
         <figcaption><span class="work__title">Starlit Embrace</span><span class="work__desc">Digital illustration, Procreate</span></figcaption>
       </figure></li>
       <li><figure class="work">
-        <img src="img/gallery/web/02-deuce.jpg" alt="Magazine cover “Deuce” on a bright blue background: a giant tennis ball and a player diving for the ball, seen from above." width="1131" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Deuce</span><span class="work__desc">Magazine cover — tennis issue</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/03-lilac-portrait.jpg" alt="Loose digital portrait of a woman with long white wavy hair, gold hoop earrings and blue shadows, on a lilac background." width="1199" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Lilac Portrait</span><span class="work__desc">Digital illustration, Procreate</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/04-rothko-firenze.jpg" alt="Collage board in red, pink and orange comparing a Fra Angelico fresco and a Mark Rothko painting, with photos of the exhibition and hand-lettered notes." width="1600" height="1131" loading="lazy">
-        <figcaption><span class="work__title" lang="it">Rothko a Firenze</span><span class="work__desc">Exhibition board — collage and hand lettering</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/05-decoded.jpg" alt="Magazine cover “Decoded”: profile portrait of a Native American woman wearing long beaded earrings, in front of a huge black masthead." width="1131" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Decoded</span><span class="work__desc">Magazine cover — society issue</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/06-breathe.jpg" alt="Tourism poster “Breathe.”: a hiker walks a frosty ridge above a lake at sunrise, with white hand-drawn flowers." width="1132" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Breathe.</span><span class="work__desc">Tourism poster for Caurel — team project</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/07-witches.jpg" alt="Editorial cover “Witches” on crumpled turquoise paper: screen-printed portrait of a woman, pressed flowers and mirrored typewriter text." width="1237" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Witches</span><span class="work__desc">Editorial cover — collage and textures</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/08-chimera.jpg" alt="Editorial layout “Chimera”: two women in white dresses on a beach painting, above a deep blue band where the script title reveals the painting." width="1600" height="1181" loading="lazy">
-        <figcaption><span class="work__title">Chimera</span><span class="work__desc">Editorial layout — painting and lettering</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/09-vague.jpg" alt="Magazine cover “Vague”: collage of a musician at a synthesizer, ransom-note letters spelling Major Tom and a red burst shape." width="790" height="1120" loading="lazy">
-        <figcaption><span class="work__title">Vague</span><span class="work__desc">Magazine cover — independent music collage</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/10-drift.jpg" alt="Tourism poster “Drift.”: a small boat on a misty lake at dawn, with white hand-drawn flowers." width="1132" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Drift.</span><span class="work__desc">Tourism poster for Caurel — team project</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/11-mmi-lannion.jpg" alt="Poster for the BUT MMI at IUT Lannion: halftone photo of a person at a computer with white flowers, above a lilac textured band with a black emblem." width="883" height="1600" loading="lazy">
-        <figcaption><span class="work__title" lang="fr">Métiers du Multimédia et de l'Internet</span><span class="work__desc">Poster for the BUT MMI, IUT Lannion</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/14-wander.jpg" alt="Tourism poster “Wander.”: two cyclists on a path by a lake, above an aerial view of the lake shore." width="1132" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Wander.</span><span class="work__desc">Tourism poster for Caurel — team project</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/13-lumiere-matiere.jpg" alt="Science poster on absorption spectroscopy in the food industry: a rainbow runs down a black background, with illustrated food and a spectrometer." width="1130" height="1600" loading="lazy">
-        <figcaption><span class="work__title" lang="fr">Quand la lumière révèle la matière</span><span class="work__desc">Science poster — Fête de la Science</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/12-roots-that-speak.jpg" alt="Magazine spread “Roots that speak, art that answers”: article on Native American language and art revival, with photos and red and yellow patterns." width="1131" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Roots That Speak</span><span class="work__desc">Article layout for Decoded</span></figcaption>
+        <img src="img/gallery/web/25-paris.webp" alt="A Paris street corner at dusk: friends talk around motorbikes and café tables under a striped orange awning." width="736" height="552" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Paris</span><span class="work__desc">Where I grew up. I learned to look at people from café terraces.</span></figcaption>
       </figure></li>
       <li><figure class="work">
         <img src="img/gallery/web/15-smash.webp" alt="Badminton player mid-jump in a sports hall, racket raised behind his head to smash." width="1008" height="1600" loading="lazy">
         <figcaption><span class="work__title">Smash</span><span class="work__desc">Photography — badminton</span></figcaption>
       </figure></li>
       <li><figure class="work">
-        <img src="img/gallery/web/16-rally.webp" alt="A young badminton player waits for the shuttlecock, which hangs in the air above him, in a wooden sports hall." width="1056" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Rally</span><span class="work__desc">Photography — badminton</span></figcaption>
+        <img src="img/gallery/web/30-twin-peaks.webp" alt="Film still: a man in a black suit runs between red velvet curtains on a black and cream zigzag floor." width="736" height="552" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Twin Peaks</span><span class="work__desc">David Lynch</span></figcaption>
       </figure></li>
       <li><figure class="work">
-        <img src="img/gallery/web/17-focus.webp" alt="Black and white profile of a curly-haired badminton player holding his racket, light streaming from the hall ceiling." width="1152" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Focus</span><span class="work__desc">Photography — badminton, black and white</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/18-between-points.webp" alt="Black and white portrait of a badminton player resting his racket on his shoulder between two points." width="1166" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Between Points</span><span class="work__desc">Photography — badminton, black and white</span></figcaption>
-      </figure></li>
-      <li><figure class="work">
-        <img src="img/gallery/web/19-foosball.webp" alt="Close-up of a foosball table: a yellow ball between a red player and a blue player, a hand blurred in the background." width="1108" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Foosball</span><span class="work__desc">Photography — evening with friends</span></figcaption>
+        <img src="img/gallery/web/05-decoded.jpg" alt="Magazine cover “Decoded”: profile portrait of a Native American woman wearing long beaded earrings, in front of a huge black masthead." width="1131" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Decoded</span><span class="work__desc">Magazine cover — society issue</span></figcaption>
       </figure></li>
       <li><figure class="work">
         <img src="img/gallery/web/20-laugh.webp" alt="A young woman with glasses and short hair laughs, hands joined in front of her face, in warm light." width="1050" height="1600" loading="lazy">
         <figcaption><span class="work__title">Laugh</span><span class="work__desc">Photography — portrait</span></figcaption>
       </figure></li>
       <li><figure class="work">
-        <img src="img/gallery/web/21-night-shift.webp" alt="Black and white portrait of a young woman with glasses leaning over a foosball table." width="1117" height="1600" loading="lazy">
-        <figcaption><span class="work__title">Night Shift</span><span class="work__desc">Photography — portrait, black and white</span></figcaption>
+        <img src="img/gallery/web/31-ponyo.webp" alt="Animation still: a ship rides a huge pastel wave full of glowing golden fish, under a purple night sky." width="735" height="398" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Ponyo</span><span class="work__desc">Hayao Miyazaki</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/07-witches.jpg" alt="Editorial cover “Witches” on crumpled turquoise paper: screen-printed portrait of a woman, pressed flowers and mirrored typewriter text." width="1237" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Witches</span><span class="work__desc">Editorial cover — collage and textures</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/37-book-of-kells.webp" alt="Illuminated manuscript page: the Chi Rho letters filled with Celtic spirals, knots and small animals." width="648" height="817" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">The Book of Kells</span><span class="work__desc">Illuminated manuscript, around 800</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/24-golden-hour.webp" alt="Two friends seen from the back seat of a car, one raising a hand towards the sunroof in the golden evening light." width="1600" height="1067" loading="lazy">
+        <figcaption><span class="work__title">Golden Hour</span><span class="work__desc">Photography — road trip</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/26-singapore.webp" alt="Two men eat at a Singapore hawker centre, in front of glowing stall signs and a row of roast ducks." width="735" height="479" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Singapore</span><span class="work__desc">The city that inspires me. Every sign speaks at once, and somehow it is music.</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/02-deuce.jpg" alt="Magazine cover “Deuce” on a bright blue background: a giant tennis ball and a player diving for the ball, seen from above." width="1131" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Deuce</span><span class="work__desc">Magazine cover — tennis issue</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/34-moebius.webp" alt="Comic illustration: two people sleep under a white tree while a giant star shines and winged figures fly around it." width="736" height="1017" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Moebius</span><span class="work__desc">Comic illustration</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/17-focus.webp" alt="Black and white profile of a curly-haired badminton player holding his racket, light streaming from the hall ceiling." width="1152" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Focus</span><span class="work__desc">Photography — badminton, black and white</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/38-akira.webp" alt="Animation still: two motorbikes ride a cracked empty road towards a wall of skyscrapers." width="736" height="823" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Akira</span><span class="work__desc">Katsuhiro Otomo</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/08-chimera.jpg" alt="Editorial layout “Chimera”: two women in white dresses on a beach painting, above a deep blue band where the script title reveals the painting." width="1600" height="1181" loading="lazy">
+        <figcaption><span class="work__title">Chimera</span><span class="work__desc">Editorial layout — painting and lettering</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/28-breton-dress.webp" alt="Close-up of folded hands on a traditional Breton costume: embroidered cuffs, red woven ribbon and blue brocade." width="640" height="480" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Hands and Thread</span><span class="work__desc">Someone spent whole winters on these sleeves. Patience is a way of loving.</span></figcaption>
       </figure></li>
       <li><figure class="work">
         <img src="img/gallery/web/22-game-night.webp" alt="Black and white photo of a smiling young woman with long dark hair playing foosball." width="1067" height="1600" loading="lazy">
         <figcaption><span class="work__title">Game Night</span><span class="work__desc">Photography — portrait, black and white</span></figcaption>
       </figure></li>
       <li><figure class="work">
+        <img src="img/gallery/web/04-rothko-firenze.jpg" alt="Collage board in red, pink and orange comparing a Fra Angelico fresco and a Mark Rothko painting, with photos of the exhibition and hand-lettered notes." width="1600" height="1131" loading="lazy">
+        <figcaption><span class="work__title" lang="it">Rothko a Firenze</span><span class="work__desc">Exhibition board — collage and hand lettering</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/39-secret-of-kells.webp" alt="Animation still: a symmetrical blue forest in the mist, with round trees like lace." width="736" height="413" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">The Secret of Kells</span><span class="work__desc">Tomm Moore</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/16-rally.webp" alt="A young badminton player waits for the shuttlecock, which hangs in the air above him, in a wooden sports hall." width="1056" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Rally</span><span class="work__desc">Photography — badminton</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/11-mmi-lannion.jpg" alt="Poster for the BUT MMI at IUT Lannion: halftone photo of a person at a computer with white flowers, above a lilac textured band with a black emblem." width="883" height="1600" loading="lazy">
+        <figcaption><span class="work__title" lang="fr">Métiers du Multimédia et de l'Internet</span><span class="work__desc">Poster for the BUT MMI, IUT Lannion</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/32-capri.webp" alt="Oil painting: on a white rooftop in Capri, a woman dances at dusk while another plays the tambourine." width="735" height="574" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Capri Girl on a Rooftop</span><span class="work__desc">John Singer Sargent</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/19-foosball.webp" alt="Close-up of a foosball table: a yellow ball between a red player and a blue player, a hand blurred in the background." width="1108" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Foosball</span><span class="work__desc">Photography — evening with friends</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/03-lilac-portrait.jpg" alt="Loose digital portrait of a woman with long white wavy hair, gold hoop earrings and blue shadows, on a lilac background." width="1199" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Lilac Portrait</span><span class="work__desc">Digital illustration, Procreate</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/27-locquirec.webp" alt="A white house with red shutters stands alone on a rocky headland above the sea in Locquirec, Brittany." width="736" height="358" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Locquirec</span><span class="work__desc">Where I grew up too, between the rocks and the tide.</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/29-stone-beast.webp" alt="Small winged beast carved in a granite wall, painted white with black ermine-like marks." width="736" height="775" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Stone Beast</span><span class="work__desc">Carved granite, Brittany</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
         <img src="img/gallery/web/23-mid-sentence.webp" alt="Black and white portrait of a young man with glasses and curly hair, caught mid-sentence, phone in hand." width="1067" height="1600" loading="lazy">
         <figcaption><span class="work__title">Mid-Sentence</span><span class="work__desc">Photography — portrait, black and white</span></figcaption>
       </figure></li>
       <li><figure class="work">
-        <img src="img/gallery/web/24-golden-hour.webp" alt="Two friends seen from the back seat of a car, one raising a hand towards the sunroof in the golden evening light." width="1600" height="1067" loading="lazy">
-        <figcaption><span class="work__title">Golden Hour</span><span class="work__desc">Photography — road trip</span></figcaption>
+        <img src="img/gallery/web/35-arrival.webp" alt="Film still: a tall black oval vessel floats above a misty sea, surrounded by small ships." width="736" height="414" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Arrival</span><span class="work__desc">Denis Villeneuve</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/09-vague.jpg" alt="Magazine cover “Vague”: collage of a musician at a synthesizer, ransom-note letters spelling Major Tom and a red burst shape." width="790" height="1120" loading="lazy">
+        <figcaption><span class="work__title">Vague</span><span class="work__desc">Magazine cover — independent music collage</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/18-between-points.webp" alt="Black and white portrait of a badminton player resting his racket on his shoulder between two points." width="1166" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Between Points</span><span class="work__desc">Photography — badminton, black and white</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/36-sainte-berthilde.webp" alt="Illustration in the style of a medieval icon: a veiled woman with round glasses and several arms holds open books under an arch." width="640" height="800" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">Sainte Berthilde</span><span class="work__desc">@cylindric on Instagram</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/13-lumiere-matiere.jpg" alt="Science poster on absorption spectroscopy in the food industry: a rainbow runs down a black background, with illustrated food and a spectrometer." width="1130" height="1600" loading="lazy">
+        <figcaption><span class="work__title" lang="fr">Quand la lumière révèle la matière</span><span class="work__desc">Science poster — Fête de la Science</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/33-black-panther.webp" alt="A large black panther turns its head back, its body half hidden by hundreds of finely drawn plants." width="736" height="515" loading="lazy">
+        <figcaption><span class="work__type">Inspiration</span><span class="work__title">The Panther</span><span class="work__desc">Merab Abramishvili</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/21-night-shift.webp" alt="Black and white portrait of a young woman with glasses leaning over a foosball table." width="1117" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Night Shift</span><span class="work__desc">Photography — portrait, black and white</span></figcaption>
+      </figure></li>
+      <li><figure class="work">
+        <img src="img/gallery/web/12-roots-that-speak.jpg" alt="Magazine spread “Roots that speak, art that answers”: article on Native American language and art revival, with photos and red and yellow patterns." width="1131" height="1600" loading="lazy">
+        <figcaption><span class="work__title">Roots That Speak</span><span class="work__desc">Article layout for Decoded</span></figcaption>
       </figure></li>
     </ul>
   </main>
