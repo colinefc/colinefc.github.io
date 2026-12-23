@@ -28,8 +28,9 @@ const adouci = t => t * t * (3 - 2 * t);
 const melange = (a, b, t) => a + (b - a) * t;
 
 export class Taupe {
+  static fichier = 'modeles/taupe.glb'; static annonce = 'passage';
   constructor(scene, modele, dessinSpirale) {
-    this.consigneDepart = 'leconNoir'; this.ecranDefaite = 'perduTaupe'; this.salut = 'ouverte'; this.annonce = 'passage';
+    this.consigneDepart = 'leconNoir'; this.ecranDefaite = 'perduTaupe'; this.salut = 'ouverte';
     this.groupe = new THREE.Group();
     scene.add(this.groupe);
     const piece = nom => {
@@ -77,7 +78,6 @@ export class Taupe {
     this.nid.scale.setScalar(.85); this.nid.add(this.spirale.objet);
     this.groupe.add(this.tronc, this.griffe, this.bosse, this.marque, this.fissure, this.nid, ...this.mottes.map(m => m.objet));
     this.depart = v(0, 0, 0); this.arrivee = v(0, 0, 0);
-    this.reinitialiser();
     this.groupe.visible = false;
   }
 

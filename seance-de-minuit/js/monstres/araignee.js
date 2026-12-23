@@ -19,6 +19,7 @@ const CACHEE = 24;            // hauteur de départ, hors de l'écran même sur 
 const adouci = t => t * t * (3 - 2 * t);
 
 export class Araignee {
+  static fichier = 'modeles/araignee.glb';
   constructor(scene, modele, dessinSpirale) {
     this.consigneDepart = 'leconLumiere'; this.ecranDefaite = 'perdu'; this.salut = 'posee';
     this.groupe = new THREE.Group();
@@ -72,7 +73,6 @@ export class Araignee {
     this.groupe.add(this.spiraleFil.objet, this.spiraleLecon.objet);
     this.total = this.pattes.filter(p => p.spirale).length;
     this.oeil = v(0, 0, 0); this.arrivee = v(0, 0, 0);
-    this.reinitialiser();
     this.groupe.visible = false;                          // cachée tant que la partie n'a pas commencé
   }
 

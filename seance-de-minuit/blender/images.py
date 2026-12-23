@@ -34,13 +34,16 @@ def png(image):
             + bloc(b'IDAT', zlib.compress(lignes, 9)) + bloc(b'IEND', b''))
 
 
+ALPHA = '60'                           # transparence sur 14 niveaux : invisible sur des contours noirs, et deux fois plus léger que 90
+
+
 def ecrire_webp(image, chemin, largeur):
-    subprocess.run(['cwebp', '-quiet', '-q', '70', '-alpha_q', '80', '-resize', str(largeur), '0', '-o', str(chemin), '--', '-'],
+    subprocess.run(['cwebp', '-quiet', '-m', '6', '-q', '70', '-alpha_q', ALPHA, '-resize', str(largeur), '0', '-o', str(chemin), '--', '-'],
                    input=png(image), check=True)
 
 
 def webp(image, qualite=82):
-    return subprocess.run(['cwebp', '-quiet', '-q', str(qualite), '-alpha_q', '90', '-o', '-', '--', '-'],
+    return subprocess.run(['cwebp', '-quiet', '-m', '6', '-q', str(qualite), '-alpha_q', ALPHA, '-o', '-', '--', '-'],
                           input=png(image), capture_output=True, check=True).stdout
 
 

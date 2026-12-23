@@ -8,6 +8,7 @@ const jeu = $('#jeu'), hud = $('#hud'), ecran = $('#ecran'), viseur = $('#viseur
 const lanterne = $('#lanterne'), message = $('#message'), cases = [...document.querySelectorAll('#positions li')];
 const SPIRALE = 'M12 12c0-2 3-2 3 0 0 4-6 4-6 0 0-6 9-6 9 0 0 8-12 8-12 0C6 2 21 2 21 12';
 const tactile = matchMedia('(pointer: coarse)');
+let patience = false;                                     // le joueur a cliqué avant la fin du chargement
 let lent = false;                                         // vitesse ralentie, au choix du joueur
 let minuterie = 0, consigneActuelle = null;
 
@@ -42,7 +43,7 @@ export function montrerEcran(cle, action, second) {
   const zone = $('#ecran-actions'), reglages = $('#ecran-reglages');
   zone.replaceChildren(); reglages.replaceChildren();
   if (t.action) {
-    const jouer = bouton(() => t.action, action, 'principal');
+    const jouer = bouton(() => patience ? TEXTES.patience : t.action, action, 'principal');
     zone.append(jouer);
     if (second?.images) zone.prepend(invitation(second));
     else if (second) zone.append(bouton(() => TEXTES[second.cle], second.action));
@@ -63,7 +64,9 @@ export function basculerGenerique(oui) {
   if (oui) { ecran.hidden = true; montrerViseur(true); }
 }
 export function vitesse() { return lent ? .7 : 1; }
+export function patienter() { patience = true; }
 export function cacherEcran() {
+  patience = false;
   ecran.hidden = true; hud.hidden = false; jeu.classList.add('en-jeu');
   $('#scene').focus({ preventScroll: true });
 }

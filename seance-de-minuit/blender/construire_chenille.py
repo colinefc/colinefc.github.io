@@ -1,5 +1,5 @@
-"""CONSTRUCTION — fabrique modeles/chenille.glb à partir de chenille-corps-1, chenille-corps-2 et chenille-bouche.
-   Quatre pièces : le corps, les deux positions de pattes (ton animation en deux images) et la bouche, détachée pour pouvoir bondir.
+"""CONSTRUCTION — fabrique modeles/chenille.glb à partir de chenille-corps-1 et chenille-bouche.
+   Trois pièces : le corps, les pattes (pliées en continu par le jeu) et la bouche, détachée pour pouvoir bondir.
    ATTENTION : relancer ce script écrase le .glb, donc les retouches exportées depuis Blender."""
 import numpy as np
 from construire_araignee import Glb
@@ -28,8 +28,8 @@ def cadre(image):
 
 
 def preparer(lecture, k):
-    """Sépare le dessin en quatre images. k = 2 pour la version HD : mêmes repères, deux fois plus de pixels."""
-    un, deux, bouche = (lecture(n) for n in ('chenille-corps-1', 'chenille-corps-2', 'chenille-bouche'))
+    """Sépare le dessin en trois images. k = 2 pour la version HD : mêmes repères, deux fois plus de pixels."""
+    un, bouche = (lecture(n) for n in ('chenille-corps-1', 'chenille-bouche'))
     trou = elargir(bouche[..., 3] > 20, 3 * k)
     yy, xx = np.mgrid[0:un.shape[0], 0:un.shape[1]] / k
     corps = un.copy()
@@ -37,10 +37,9 @@ def preparer(lecture, k):
     corps[..., 3] = np.where(dedans(CORPS, xx + .5 / k, yy + .5 / k), corps[..., 3], 0)
     # Les pattes du haut sont coupées net par le bord du dessin : on leur rend un bout déchiré
     dechire = 9 + 5 * np.sin(xx[0] / 9) + 4 * np.sin(xx[0] / 3.7 + 1)
-    for i in (un, deux):
-        i[trou, 3] = 0
-        i[..., 3] = (i[..., 3] * np.clip((yy - dechire) * k / 2, 0, 1)).astype(np.uint8)
-    images = {'corps': corps, 'pattes_1': un, 'pattes_2': deux, 'bouche': bouche}
+    un[trou, 3] = 0
+    un[..., 3] = (un[..., 3] * np.clip((yy - dechire) * k / 2, 0, 1)).astype(np.uint8)
+    images = {'corps': corps, 'pattes_1': un, 'bouche': bouche}
     for m in images.values(): m[..., :3] = (m[..., :3] * (m[..., 3:] / 255)).astype(np.uint8)
     return images
 
@@ -49,7 +48,7 @@ if __name__ == '__main__':
     images, images_hd = preparer(lambda n: lire(DESSINS / f'{n}.webp'), 1), preparer(lire_hd, HD)
     # nom : pivot, place dans l'atlas, épaisseur, finesse, profondeur
     pieces = {'corps': (PIVOT_CORPS, (1115, 0), .5, 12, 0), 'pattes_1': (PIVOT_CORPS, (0, 0), .14, 14, -.15),
-              'pattes_2': (PIVOT_CORPS, (0, 620), .14, 14, -.15), 'bouche': (PIVOT_BOUCHE, (1112, 700), .3, 12, 0)}
+              'bouche': (PIVOT_BOUCHE, (1112, 700), .3, 12, 0)}
     atlas, formes = np.zeros((ATLAS[1] * HD, ATLAS[0] * HD, 4), np.uint8), {}
     for nom, (pivot, (ax, ay), prof, pas, _) in pieces.items():
         x0, y0, x1, y1 = cadre(images[nom])
@@ -63,7 +62,7 @@ if __name__ == '__main__':
     glb = Glb()
     matiere = glb.matiere('encre-chenille', atlas, True, en_webp=True)
     corps = glb.piece('corps', formes['corps'], matiere)
-    for nom in ('pattes_1', 'pattes_2'): glb.piece(nom, formes[nom], matiere, corps, [0, 0, float(pieces[nom][4])])
+    glb.piece('pattes_1', formes['pattes_1'], matiere, corps, [0, 0, float(pieces['pattes_1'][4])])
     glb.piece('bouche', formes['bouche'], matiere, place=[(PIVOT_BOUCHE[0] - PIVOT_CORPS[0]) * ECHELLE, -PIVOT_BOUCHE[1] * ECHELLE, .45])
     sortie = JEU / 'modeles' / 'chenille.glb'
     glb.ecrire(sortie)

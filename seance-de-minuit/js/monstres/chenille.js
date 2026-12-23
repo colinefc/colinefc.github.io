@@ -49,8 +49,9 @@ function raccourcir(forme, yMin) {
 }
 
 export class Chenille {
+  static fichier = 'modeles/chenille.glb'; static annonce = 'passageForet';
   constructor(scene, modele, dessinSpirale, decor) {
-    this.consigneDepart = null; this.ecranDefaite = 'perduChenille'; this.salut = 'regard'; this.annonce = 'passageForet';
+    this.consigneDepart = null; this.ecranDefaite = 'perduChenille'; this.salut = 'regard';
     this.decor = decor;
     this.groupe = new THREE.Group();
     scene.add(this.groupe);
@@ -71,7 +72,6 @@ export class Chenille {
     /* Les pattes : un seul dessin, animé en continu par la carte graphique */
     this.encrePattes = encre(COULEURS.noir, { dessin, mode: 'relief', pattes: true });
     const pattes = corps.getObjectByName('pattes_1');
-    corps.getObjectByName('pattes_2').visible = false;
     pattes.geometry = articuler(pattes.geometry); pattes.material = this.encrePattes;
 
     /* Paupières : deux bords noirs qui se rejoignent. Fermées, il reste un trait rouge et des cils. */
@@ -100,7 +100,7 @@ export class Chenille {
     });
     /* Deux segments : le second, plus gros, est une copie accrochée au-dessus. La houle passe de l'un à l'autre. */
     const second = corps.clone();
-    ['pattes_1', 'pattes_2'].forEach(n => { second.getObjectByName(n).visible = false; });   // un seul jeu de pattes, comme dans le dessin
+    second.getObjectByName('pattes_1').visible = false;   // un seul jeu de pattes, comme dans le dessin
     second.geometry = raccourcir(corps.geometry, -470 * E);   // sa pointe dépasserait à côté du premier
     this.segments = [corps, second].map(s => ({ corps: s, paupieres: poserPaupieres(s) }));
     second.scale.setScalar(1.6);
@@ -118,8 +118,7 @@ export class Chenille {
     this.feuilles = Array.from({ length: FEUILLES }, (_, i) => ({ objet: new THREE.Mesh(feuille, noir), phase: i / FEUILLES, depart: v((Math.random() - .5) * 2.4, Math.random() * 1.5, 1.5 + Math.random() * 2) }));
     this.groupe.add(corps, second, this.bouche, this.nid, this.fond, this.marque, ...this.feuilles.map(f => f.objet));
     this.creux = v(0, 0, 0); this.devant = v(0, 0, 0); this.depuis = v(0, 0, 0); this.sens = v(0, 0, 0); this.droit = new THREE.Quaternion(); this.incline = new THREE.Quaternion();
-    this.reinitialiser();
-    this.cacher();
+    this.groupe.visible = false;
   }
 
   reinitialiser(lecon = false) {

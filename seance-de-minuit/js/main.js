@@ -16,6 +16,8 @@ import { ouvrirGenerique, fermerGenerique, cibleGenerique } from './generique.js
 /* Couleurs brutes : le rouge affiché est exactement celui du code hexadécimal */
 THREE.ColorManagement.enabled = false;
 
+/* L'ordre du tableau est l'ordre de la nuit. Tous les monstres ont les mêmes méthodes : le moteur les traite pareil. */
+const NUIT = [Araignee, Taupe, Chenille];
 const canvas = document.querySelector('#scene');
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
 canvas.tabIndex = -1;
@@ -33,20 +35,27 @@ try {
 
 async function lancer() {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, .1, 80);
-  const [modeleAraignee, modeleTaupe, modeleChenille, dessinSpirale, decor] = await Promise.all([
-    chargerModele('modeles/araignee.glb'), chargerModele('modeles/taupe.glb'), chargerModele('modeles/chenille.glb'), chargerImage('textures/spirale.webp'), creerDecor(scene, chargerImage)
-  ]);
-  const joueur = new Joueur(canvas);
-  /* L'ordre du tableau est l'ordre de la nuit. Tous les monstres ont les mêmes méthodes : le moteur les traite pareil. */
-  const monstres = [new Araignee(scene, modeleAraignee, dessinSpirale), new Taupe(scene, modeleTaupe, dessinSpirale), new Chenille(scene, modeleChenille, dessinSpirale, decor)];
-  const aApprendre = monstres.map(() => true);            // une leçon par monstre, jouée une seule fois
   const adresse = new URLSearchParams(location.search);
   /* ?monstre=2 dans l'adresse : commence directement par la taupe, pour tester */
-  const premier = Math.max(0, Math.min(monstres.length, +adresse.get('monstre') || 1) - 1);
+  const premier = Math.max(0, Math.min(NUIT.length, +adresse.get('monstre') || 1) - 1);
+  /* L'accueil se lit pendant le chargement. Clic trop tôt : le bouton fait patienter et la partie part toute seule. */
+  let presse = false, pret = false;
+  ui.montrerEcran('accueil', () => { demarrerSon(); presse = true; if (pret) commencer(premier); else ui.patienter(); });
+
+  /* On n'attend que la forêt et le premier monstre. Les autres arrivent pendant qu'on joue. */
+  const commun = Promise.all([chargerImage('textures/spirale.webp'), creerDecor(scene, chargerImage)]);
+  const monstres = [], arrivees = [];
+  const inviter = n => arrivees[n] ??= Promise.all([chargerModele(NUIT[n].fichier), commun])
+    .then(([modele, [dessinSpirale, decor]]) => { monstres[n] = new NUIT[n](scene, modele, dessinSpirale, decor); })
+    .catch(erreur => { arrivees[n] = null; throw erreur; });   // oublié : la prochaine demande réessaie
+  await inviter(premier);
+  const [, decor] = await commun;
+  const joueur = new Joueur(canvas);
+  const aApprendre = NUIT.map(() => true);                // une leçon par monstre, jouée une seule fois
   let rang = premier, monstre = monstres[rang];
   const ecran = new THREE.Vector3(), regard = new THREE.Vector3();
   let etat = 'accueil', avant = 0, secousse = 0, noirceur = 0, pouls = 0, voyage = 0;
-  let visible = true, finesse = Math.min(devicePixelRatio, 2), images = 0, cumul = 0, source = [0, 0], vedette = null, entree = '';                 // source : position de la lanterne à l'écran
+  let visible = true, finesse = Math.min(devicePixelRatio, 2), images = 0, cumul = 0, source = [0, 0], vedette = null, entree = '', tableau = 0;                 // source : position de la lanterne à l'écran
 
   function dimensionner() {
     const l = innerWidth, h = innerHeight;
@@ -83,17 +92,24 @@ async function lancer() {
   }
   function perdre() { passer('perdu'); ui.montrerEcran(monstre.ecranDefaite, () => commencer(), { cle: 'passer', action: finir }); }   // on reprend au monstre en cours
   function vaincre() {
-    if (rang + 1 < monstres.length) { passer('passage'); ui.consigne(monstres[rang + 1].annonce); }
-    else saluer();
+    if (rang + 1 === NUIT.length) return saluer();
+    passer('passage'); ui.consigne(NUIT[rang + 1].annonce);
+    inviter(rang + 1).catch(echouer);
   }
   function saluer() { passer('gagne'); ui.montrerEcran('gagne', () => commencer(0), { cle: 'origines', action: raconter, images: ['maman', 'alien', 'dune', 'nosferatu'] }); }
+  function echouer(erreur) { console.error(erreur); passer('erreur'); suspendreSon(); ui.montrerEcran('erreur'); }
   /* Générique : la nuit revient, les bêtes entrent en scène l'une après l'autre. Le dernier tableau est la forêt seule. */
   function raconter() {
     passer('generique'); demarrerSon(); ui.basculerGenerique(true); joueur.reinitialiser(); joueur.guide = true;
     ouvrirGenerique(n => {
       monstres.forEach(m => m.cacher());
-      vedette = monstres[n] ?? null; noirceur = 1.33;
-      if (vedette) { monstre = vedette; vedette.reinitialiser(false); entree = vedette.etat; }
+      vedette = null; tableau = n; noirceur = 1.33;
+      const entrer = () => {
+        if (etat !== 'generique' || tableau !== n) return;    // le joueur a déjà tourné la page
+        monstre = vedette = monstres[n]; vedette.reinitialiser(false); entree = vedette.etat;
+      };
+      if (monstres[n]) entrer();
+      else if (n < NUIT.length) inviter(n).then(entrer).catch(console.error);   // pas encore là : la forêt seule, puis la bête
     }, () => { fermerGenerique(); ui.basculerGenerique(false); joueur.guide = false; finir(); });
   }
   const spectateur = { position: 1, x: 0, lanterne: { allumee: false }, blesser: () => false };
@@ -168,7 +184,9 @@ async function lancer() {
     else ui.montrerViseur(!monstre.finie);
     if (etat === 'morsure' && monstre.avancer(dt, joueur, () => false, camera, ui) === 'devore') perdre();
     /* Entre deux monstres : fondu au noir, on change de monstre dans le noir, puis la scène revient */
-    if (etat === 'passage' && (voyage += dt / 1.2) >= 1) { commencer(rang + 1); noirceur = 1.33; }
+    if (etat === 'passage' && (voyage += dt / 1.2) >= 1 && monstres[rang + 1]) {   // pas encore chargé : on reste dans le noir
+      commencer(rang + 1); noirceur = 1.33;
+    }
     if (etat === 'jeu') {
       /* Dernière vie : le cœur s'entend */
       pouls = joueur.vies === 1 ? pouls + dt : 0;
@@ -214,8 +232,11 @@ async function lancer() {
     requestAnimationFrame(boucle);
   }
 
-  ui.montrerEcran('accueil', () => commencer(premier));
   requestAnimationFrame(boucle);
+  pret = true;
+  if (presse) commencer(premier);
+  /* Un par un, dans l'ordre de la nuit : le prochain monstre passe toujours en premier */
+  (async () => { for (const n of NUIT.keys()) await inviter(n); })().catch(console.error);
 
   /* ?debug dans l'adresse : accès depuis la console pour tester une situation précise */
   if (adresse.has('debug')) window.jeu = { joueur, monstres, camera, rendu, simuler, dessiner, commencer, placeEcran, get etat() { return etat; }, get monstre() { return monstre; } };

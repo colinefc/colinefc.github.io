@@ -8,6 +8,32 @@
   <link rel="stylesheet" href="css/jeu.css?v=3">
   <!-- L'importmap dit au navigateur où trouver « three » : pas besoin d'outil de compilation -->
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+  <!-- Tout ce que le début demande est annoncé ici : le navigateur le télécharge en même temps, au lieu de le découvrir fichier après fichier -->
+  <link rel="modulepreload" href="js/vendor/three.module.min.js">
+  <link rel="modulepreload" href="js/vendor/three.core.min.js">
+  <link rel="modulepreload" href="js/vendor/addons/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="js/vendor/addons/utils/BufferGeometryUtils.js">
+  <link rel="modulepreload" href="js/joueur.js">
+  <link rel="modulepreload" href="js/interface.js">
+  <link rel="modulepreload" href="js/textes.js">
+  <link rel="modulepreload" href="js/reglages.js">
+  <link rel="modulepreload" href="js/son.js">
+  <link rel="modulepreload" href="js/generique.js">
+  <link rel="modulepreload" href="js/references.js">
+  <link rel="modulepreload" href="js/monstres/araignee.js">
+  <link rel="modulepreload" href="js/monstres/taupe.js">
+  <link rel="modulepreload" href="js/monstres/chenille.js">
+  <link rel="modulepreload" href="js/rendu/decor.js">
+  <link rel="modulepreload" href="js/rendu/materiaux.js">
+  <link rel="modulepreload" href="js/rendu/charger.js">
+  <link rel="modulepreload" href="js/rendu/spirale.js">
+  <link rel="modulepreload" href="js/rendu/tendre.js">
+  <link rel="preload" href="fonts/Trickster-Reg.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="modeles/araignee.glb" as="fetch" crossorigin>
+  <link rel="preload" href="textures/foret-loin.webp" as="image" crossorigin>
+  <link rel="preload" href="textures/foret-milieu.webp" as="image" crossorigin>
+  <link rel="preload" href="textures/foret-proche.webp" as="image" crossorigin>
+  <link rel="preload" href="textures/spirale.webp" as="image" crossorigin>
 </head>
 <body>
   <main id="jeu">
@@ -58,6 +84,6 @@
     </section>
   </main>
   <noscript>Bonne année 2027 ! Ce jeu a besoin de JavaScript. — Happy New Year 2027! This game needs JavaScript.</noscript>
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

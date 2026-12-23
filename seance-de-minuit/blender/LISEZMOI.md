@@ -27,7 +27,7 @@ Toujours passer par cette commande : c'est elle qui ajoute le bouton d'export.
 - Araignée : chaque os garde une hauteur de 1 : le jeu l'étire entre deux articulations.
 - Araignée : la place des pièces n'a pas d'effet, le jeu les pose lui-même.
 - Taupe : les pièces sont emboîtées (`tronc` > `bras_g` > `avant_g` > `main_g`). Leur place compte, et chacune tourne autour de son point d'origine.
-- Chenille : le jeu n'utilise que `pattes_1`, qu'il plie en continu (réglages dans `js/rendu/materiaux.js`, partie `PATTES`). `pattes_2` reste masquée.
+- Chenille : le jeu plie `pattes_1` en continu (réglages dans `js/rendu/materiaux.js`, partie `PATTES`).
 
 ## Les scripts
 - `decouper.py` : dessins d'origine → textures de la forêt.
