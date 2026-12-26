@@ -18,7 +18,34 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="JfiMio5QTLD4s6XRkwwulUl9hLhYZ2617zamlWxMnkg">
-  <link rel="stylesheet" href="css/style.css?v=58">
+  <!-- Données structurées (JSON-LD, schema.org) : invisibles à l'écran, elles disent à Google à qui est ce site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://colinefc.github.io/#website",
+        "url": "https://colinefc.github.io/",
+        "name": "Coline Fernandez-Curiel",
+        "inLanguage": "en",
+        "author": { "@id": "https://colinefc.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://colinefc.github.io/#person",
+        "name": "Coline Fernandez-Curiel",
+        "url": "https://colinefc.github.io/",
+        "jobTitle": "Designer and Illustrator",
+        "description": "French illustrator and graphic designer, studying Multimedia and Internet in Lannion.",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "IUT de Lannion" },
+        "knowsAbout": ["Branding", "Publication design", "Typography", "Illustration", "UI/UX design"],
+        "sameAs": ["https://www.linkedin.com/in/colinefc"]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=59">
   <script src="js/main.js?v=18" defer></script>
   <script src="js/about.js?v=7" defer></script>
   <script src="js/hero-dessin.js?v=19" defer></script>
@@ -125,8 +152,11 @@
     </nav>
 
     <div class="hero__titles">
-      <p class="hero__name">Coline Fernandez-Curiel</p>
-      <h1 class="hero__title">Designer and Illustrator</h1>
+      <!-- Le nom fait partie du h1 : c'est ce que les gens cherchent sur Google -->
+      <h1>
+        <span class="hero__name">Coline Fernandez-Curiel</span>
+        <span class="hero__title">Designer and Illustrator</span>
+      </h1>
       <p class="hero__dispo">Available for an internship, 5 April – 18&nbsp;June&nbsp;2027</p>
     </div>
   </header>

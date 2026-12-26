@@ -597,12 +597,14 @@ a { color: inherit; }
 /* Le nom fait exactement la largeur de « Designer » en dessous : sa taille est une fraction
    de celle du titre (mesurée avec Drephonic : 0,3165), donc l'alignement tient à toutes les largeurs d'écran */
 .hero__name {
+  display: block;   /* span dans le h1 : chacun sur sa ligne */
   font-size: calc(var(--fs-hero) * .3165);
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: .15em;
 }
 .hero__title {
+  display: block;
   font-size: var(--fs-hero);
   font-weight: 700;
   line-height: 1;
@@ -1249,6 +1251,15 @@ a { color: inherit; }
   .stamp { animation: none; }
 }
 
+/* ---------- PAGE 404 ---------- */
+.erreur {
+  display: grid;
+  justify-items: center;
+  gap: var(--s5);
+  text-align: center;
+}
+.erreur__liens { display: flex; gap: var(--s3); }
+
 /* ---------- PAGE GALLERY ---------- */
 
 /* Bandeau : image qui se fond dans le blanc (mask-image), nav par-dessus */
@@ -1274,6 +1285,10 @@ a { color: inherit; }
   background: linear-gradient(to bottom, rgb(0 0 0 / .4), transparent);
   pointer-events: none;
 }
+
+/* Bandeau sans photo (page 404) : aplat de bleu, menu blanc bien lisible */
+.banner--uni { height: auto; background: var(--bleu-dessin); }
+.banner--uni::before { content: none; }
 
 .gallery-page {
   position: relative;
