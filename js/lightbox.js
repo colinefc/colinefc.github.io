@@ -17,13 +17,13 @@
  * Pointer Events (souris, doigt et stylet avec le même code), transform translate + scale.
  */
 (() => {
-  const oeuvres = [...document.querySelectorAll("figure.work")];
+  const oeuvres = document.querySelectorAll("figure.work");
   if (!oeuvres.length) return;
 
   /* ---------- 1. Chaque image devient un bouton (accessible au clavier) ---------- */
-  oeuvres.forEach((fig) => {
+  function preparer(fig) {
     const img = fig.querySelector("img");
-    if (!img) return;
+    if (!img || fig.querySelector(".work__btn")) return;
     const titre = fig.querySelector(".work__title")?.textContent.trim() || img.alt || "image";
     const btn = document.createElement("button");
     btn.type = "button";
@@ -32,7 +32,10 @@
     img.replaceWith(btn);
     btn.append(img);
     btn.addEventListener("click", () => ouvrir(fig));
-  });
+  }
+  oeuvres.forEach(preparer);
+  // Œuvres ajoutées plus tard (aperçu aléatoire de l'accueil, js/galerie-apercu.js)
+  document.addEventListener("oeuvres-ajoutees", () => document.querySelectorAll("figure.work").forEach(preparer));
 
   /* ---------- 2. La modale, créée une seule fois ---------- */
   const icone = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;

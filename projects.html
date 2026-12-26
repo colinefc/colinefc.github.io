@@ -17,8 +17,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/style.css?v=57">
-  <script src="js/main.js?v=17" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=58">
+  <script src="js/main.js?v=18" defer></script>
   <script src="js/projets.js?v=4" defer></script>
   <script src="js/encre.js?v=13" defer></script>
 </head>
@@ -74,6 +74,8 @@
       - Le titre est posé sur l'image en mode de fusion « difference » : il reste lisible sur fond clair comme sombre.
     -->
     <ul class="tiles" role="list">
+      <!-- L'ordre est pensé pour la grille de 3 colonnes : une seule vidéo par ligne (OXXO, Atelier Tréma, PEZH),
+           et des fonds clairs, sombres et photos qui alternent. -->
       <li class="tile" data-disciplines="branding editorial" data-fx="kpler">
         <a class="tile__link" href="project-kpler.html">
           <span class="media tile__media">
@@ -81,96 +83,6 @@
             <img class="tile__logo" src="img/projects/kpler/kpler-logo.webp" alt="" width="599" height="203">
           </span>
           <span class="tile__title">Kpler</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="branding">
-        <a class="tile__link" href="project-interasso.html">
-          <span class="media tile__media"><img src="img/projects/interasso/soiree-scene.webp" alt="" width="2000" height="1333"></span>
-          <span class="tile__title">Inter-Asso</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="branding illustration">
-        <a class="tile__link" href="project-ale.html">
-          <span class="media tile__media media--ale"><img src="img/projects/ale/ale-gamme-apercu.webp" alt="" width="1610" height="1110"></span>
-          <span class="tile__title">Alé</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="illustration editorial" data-fx="book">
-        <a class="tile__link" href="project-abc-books.html">
-          <span class="media tile__media"><img src="img/projects/abc-books/abc-books-gh.webp" alt="" width="1600" height="1180"></span>
-          <span class="tile__title">ABC books</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="ux">
-        <a class="tile__link" href="project-taolenn.html">
-          <span class="media tile__media"><img src="img/projects/taolenn/taolenn-hero.webp" alt="" width="1600" height="1000"></span>
-          <span class="tile__title">Taolenn</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="video branding" data-fx="video">
-        <a class="tile__link" href="project-oxxo.html">
-          <span class="media tile__media">
-            <!-- Extrait lu en boucle par js/projets.js (de data-debut à data-fin, en secondes).
-                 Le poster s'affiche tant que la vidéo n'a pas démarré, et reste seul si l'animation est réduite. -->
-            <video class="tile__video" muted playsinline preload="none" aria-hidden="true"
-                   poster="img/projects/oxxo/oxxo-keyvisual.webp" data-debut="24" data-fin="31">
-              <source src="img/projects/oxxo/oxxo-pub.mp4#t=24" type="video/mp4">
-            </video>
-          </span>
-          <span class="tile__title">OXXO</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="video" data-fx="video">
-        <a class="tile__link" href="project-pezh.html">
-          <span class="media tile__media">
-            <video class="tile__video" muted playsinline loop preload="none" aria-hidden="true"
-                   poster="img/projects/pezh/pezh-ouverture.webp">
-              <source src="img/projects/pezh/pezh-ouverture.mp4" type="video/mp4">
-            </video>
-          </span>
-          <span class="tile__title">PEZH</span>
-        </a>
-      </li>
-      <!-- Atelier Tréma : extrait du film, même principe que la tuile OXXO -->
-      <li class="tile" data-disciplines="branding video" data-fx="video">
-        <a class="tile__link" href="project-ateliertrema.html">
-          <span class="media tile__media">
-            <video class="tile__video" muted playsinline preload="none" aria-hidden="true"
-                   poster="img/projects/ateliertrema/trema-film-poster.webp" data-debut="44" data-fin="51">
-              <source src="img/projects/ateliertrema/trema-film.mp4#t=44" type="video/mp4">
-            </video>
-          </span>
-          <span class="tile__title">Atelier Tréma</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="editorial illustration">
-        <a class="tile__link" href="project-illumin.html">
-          <span class="media tile__media"><img src="img/projects/illumin/illumin-campus.webp" alt="" width="2048" height="1535" style="object-position: center bottom"></span>
-          <span class="tile__title">Illumin</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="ux branding">
-        <a class="tile__link" href="project-locfit.html">
-          <span class="media tile__media"><img src="img/projects/locfit/locfit-cover.webp" alt="" width="1440" height="645"></span>
-          <span class="tile__title">LOCFIT</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="editorial">
-        <a class="tile__link" href="project-cfc.html">
-          <span class="media tile__media"><img src="img/projects/cfc/cfc-mockup.webp" alt="" width="1402" height="1122"></span>
-          <span class="tile__title">CFC editions</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="branding illustration">
-        <a class="tile__link" href="project-alwf.html">
-          <span class="media tile__media"><img src="img/projects/alwf/alwf-cover.webp" alt="" width="1068" height="572"></span>
-          <span class="tile__title">À l'West Fest</span>
-        </a>
-      </li>
-      <li class="tile" data-disciplines="branding illustration">
-        <a class="tile__link" href="project-caurel.html">
-          <span class="media tile__media"><img src="img/projects/caurel/caurel-lac.webp" alt="" width="2560" height="1462"></span>
-          <span class="tile__title">Caurel</span>
         </a>
       </li>
       <li class="tile" data-disciplines="illustration code">
@@ -186,10 +98,81 @@
           <span class="tile__title">Distant Relatives</span>
         </a>
       </li>
+      <li class="tile" data-disciplines="branding">
+        <a class="tile__link" href="project-interasso.html">
+          <span class="media tile__media"><img src="img/projects/interasso/soiree-scene.webp" alt="" width="2000" height="1333"></span>
+          <span class="tile__title">Inter-Asso</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="video branding" data-fx="video">
+        <a class="tile__link" href="project-oxxo.html">
+          <span class="media tile__media">
+            <!-- Extrait lu en boucle par js/projets.js (de data-debut à data-fin, en secondes).
+                 Le poster s'affiche tant que la vidéo n'a pas démarré, et reste seul si l'animation est réduite. -->
+            <video class="tile__video" muted playsinline preload="none" aria-hidden="true"
+                   poster="img/projects/oxxo/oxxo-keyvisual.webp" data-debut="24" data-fin="31">
+              <source src="img/projects/oxxo/oxxo-pub.mp4#t=24" type="video/mp4">
+            </video>
+          </span>
+          <span class="tile__title">OXXO</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="branding illustration">
+        <a class="tile__link" href="project-ale.html">
+          <span class="media tile__media media--ale"><img src="img/projects/ale/ale-gamme-apercu.webp" alt="" width="1610" height="1110"></span>
+          <span class="tile__title">Alé</span>
+        </a>
+      </li>
       <li class="tile" data-disciplines="illustration code">
         <a class="tile__link" href="project-tregor-cinema.html">
           <span class="media tile__media"><img src="img/projects/tregor-cinema/tregor-scene-cri.webp" alt="" width="1920" height="1067"></span>
           <span class="tile__title">Trégor Cinéma</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="illustration editorial" data-fx="book">
+        <a class="tile__link" href="project-abc-books.html">
+          <span class="media tile__media"><img src="img/projects/abc-books/abc-books-gh.webp" alt="" width="1600" height="1180"></span>
+          <span class="tile__title">ABC books</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="ux">
+        <a class="tile__link" href="project-taolenn.html">
+          <span class="media tile__media"><img src="img/projects/taolenn/taolenn-hero.webp" alt="" width="1600" height="1000"></span>
+          <span class="tile__title">Taolenn</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="branding video" data-fx="video">
+        <a class="tile__link" href="project-ateliertrema.html">
+          <span class="media tile__media">
+            <video class="tile__video" muted playsinline preload="none" aria-hidden="true"
+                   poster="img/projects/ateliertrema/trema-film-poster.webp" data-debut="44" data-fin="51">
+              <source src="img/projects/ateliertrema/trema-film.mp4#t=44" type="video/mp4">
+            </video>
+          </span>
+          <span class="tile__title">Atelier Tréma</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="code ux" data-fx="letters">
+        <a class="tile__link" href="project-loose-letters.html">
+          <!-- Visuel animé en HTML/CSS (aria-hidden : purement décoratif). --i = décalage de chaque lettre -->
+          <span class="media tile__media tile__lettres" aria-hidden="true">
+            <span><b style="--i:0">P</b><b style="--i:1">L</b><b style="--i:2">A</b><b style="--i:3">Y</b></span>
+            <span><b style="--i:4">Y</b><b style="--i:5">O</b><b style="--i:6">U</b><b style="--i:7">R</b></span>
+            <span><b style="--i:8">T</b><b style="--i:9">Y</b><b style="--i:10">P</b><b style="--i:11">E</b></span>
+          </span>
+          <span class="tile__title">Loose Letters</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="editorial illustration">
+        <a class="tile__link" href="project-illumin.html">
+          <span class="media tile__media"><img src="img/projects/illumin/illumin-campus.webp" alt="" width="2048" height="1535" style="object-position: center bottom"></span>
+          <span class="tile__title">Illumin</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="editorial">
+        <a class="tile__link" href="project-cfc.html">
+          <span class="media tile__media"><img src="img/projects/cfc/cfc-mockup.webp" alt="" width="1402" height="1122"></span>
+          <span class="tile__title">CFC editions</span>
         </a>
       </li>
       <li class="tile" data-disciplines="branding" data-fx="oups">
@@ -204,15 +187,33 @@
           <span class="tile__title">OuPS!</span>
         </a>
       </li>
-      <li class="tile" data-disciplines="code ux" data-fx="letters">
-        <a class="tile__link" href="project-loose-letters.html">
-          <!-- Visuel animé en HTML/CSS (aria-hidden : purement décoratif). --i = décalage de chaque lettre -->
-          <span class="media tile__media tile__lettres" aria-hidden="true">
-            <span><b style="--i:0">P</b><b style="--i:1">L</b><b style="--i:2">A</b><b style="--i:3">Y</b></span>
-            <span><b style="--i:4">Y</b><b style="--i:5">O</b><b style="--i:6">U</b><b style="--i:7">R</b></span>
-            <span><b style="--i:8">T</b><b style="--i:9">Y</b><b style="--i:10">P</b><b style="--i:11">E</b></span>
+      <li class="tile" data-disciplines="video" data-fx="video">
+        <a class="tile__link" href="project-pezh.html">
+          <span class="media tile__media">
+            <video class="tile__video" muted playsinline loop preload="none" aria-hidden="true"
+                   poster="img/projects/pezh/pezh-ouverture.webp">
+              <source src="img/projects/pezh/pezh-ouverture.mp4" type="video/mp4">
+            </video>
           </span>
-          <span class="tile__title">Loose Letters</span>
+          <span class="tile__title">PEZH</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="branding illustration">
+        <a class="tile__link" href="project-alwf.html">
+          <span class="media tile__media"><img src="img/projects/alwf/alwf-cover.webp" alt="" width="1068" height="572"></span>
+          <span class="tile__title">À l'West Fest</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="ux branding">
+        <a class="tile__link" href="project-locfit.html">
+          <span class="media tile__media"><img src="img/projects/locfit/locfit-cover.webp" alt="" width="1440" height="645"></span>
+          <span class="tile__title">LOCFIT</span>
+        </a>
+      </li>
+      <li class="tile" data-disciplines="branding illustration">
+        <a class="tile__link" href="project-caurel.html">
+          <span class="media tile__media"><img src="img/projects/caurel/caurel-lac.webp" alt="" width="2560" height="1462"></span>
+          <span class="tile__title">Caurel</span>
         </a>
       </li>
     </ul>

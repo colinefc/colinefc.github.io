@@ -60,7 +60,7 @@
     { // les trois poissons ensemble, chacun d'une taille un peu différente
       nom: "trio", poids: 2, prof: [0.55, 1], duree: [28, 40], mouvement: "nage", regarde: "gauche",
       membres: () => {
-        const f = hasard(1, 1.7);
+        const f = hasard(0.7, 1.15);
         return [[0, 0], [150, 95], [20, 175]].map(([x, y], i) => ({
           src: POISSONS[i].src, l: POISSONS[i].l * f * hasard(0.85, 1.15),
           x: (x + hasard(-25, 25)) * f, y: (y + hasard(-15, 15)) * f,
@@ -69,7 +69,7 @@
     },
     { // un poisson seul, taille et vitesse très variables
       nom: "solo", poids: 3, prof: [0.4, 1], duree: [16, 40], mouvement: "nage", regarde: "gauche",
-      membres: () => { const p = unDe(POISSONS); return [{ src: p.src, l: p.l * hasard(0.8, 2.4), x: 0, y: 0 }]; },
+      membres: () => { const p = unDe(POISSONS); return [{ src: p.src, l: p.l * hasard(0.65, 1.4), x: 0, y: 0 }]; },
     },
     { // une à trois méduses qui remontent ensemble
       nom: "meduses", poids: 2, prof: [0.35, 0.9], duree: [45, 65], mouvement: "monte",

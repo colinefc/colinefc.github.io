@@ -734,30 +734,32 @@ a { color: inherit; }
   height: auto;
   pointer-events: none;
 }
-/* Guirlande de danseurs (fin de Skills).
+/* Guirlande de danseurs (après Skills), d'un bord à l'autre de l'écran.
+   Les tailles sont en vw : 20 danseurs font toujours un peu plus que la largeur de l'écran, ceux des bords sont coupés.
    Chaque danseur se balance autour de ses pieds (transform-origin en bas) et sautille ;
    le délai calc(var(--i) * …) fait passer une vague le long de la guirlande.
    Seul transform est animé : le navigateur le calcule sur la carte graphique, sans recalcul de mise en page.
    L'animation ne tourne que quand la guirlande est visible (classe .est-visible, js/main.js). */
 .guirlande {
+  position: relative;                  /* repère des étoiles de l'explosion */
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: clamp(.25rem, 1vw, .75rem);
-  margin: var(--s8) calc(var(--gouttiere) * -1) 0;   /* déborde jusqu'aux bords de l'écran */
+  gap: max(.25rem, .8vw);
   padding: var(--s4) 0 0;
-  overflow: hidden;
+  overflow-x: clip;                    /* clip (et pas hidden) : les étoiles peuvent dépasser en haut et en bas */
   list-style: none;
 }
-.guirlande li { flex-shrink: 0; }
+.guirlande li { flex-shrink: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .guirlande img {
-  width: clamp(2.75rem, 6vw, 4.5rem);
+  width: max(2.75rem, 5vw);
   height: auto;
   transform-origin: 50% 100%;
   animation: danse 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * -.18s);
   animation-play-state: paused;
 }
+.guirlande__etoile { position: absolute; z-index: 2; fill: var(--logo-etoile, #e90000); pointer-events: none; overflow: visible; }
 .guirlande li:nth-child(odd) img { margin-bottom: .6rem; }       /* hauteurs alternées : effet guirlande */
 .guirlande .est-miroir img { scale: -1 1; }
 .guirlande.est-visible img { animation-play-state: running; }
@@ -903,15 +905,26 @@ a { color: inherit; }
   transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1);
 }
 .skill__panel > div { overflow: hidden; }
+/* visibility : panneau fermé = texte ignoré par les lecteurs d'écran */
+.skill__panel > div { visibility: hidden; opacity: 0; transition: opacity .3s, visibility .45s; }
 .skill__panel p {
   max-width: 34rem;
-  padding: 0 0 var(--s4);
+  padding: 0 0 var(--s3);
   font-size: var(--fs-s);
-  opacity: 0;
-  transition: opacity .3s;
 }
+/* Logiciels et langages : logos seuls (le nom est dans alt et title) */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  list-style: none;
+}
+.skill .outils { padding-bottom: var(--s4); }   /* .skill : passe devant la remise à zéro des listes */
+.outils img { display: block; width: auto; height: 2.25rem; }
+.outils .outil--app { border-radius: 22%; }     /* icône d'app iPad : carrée dans le fichier, arrondie à l'affichage */
+
 .skill:has(.skill__btn[aria-expanded="true"]) .skill__panel { grid-template-rows: 1fr; }
-.skill:has(.skill__btn[aria-expanded="true"]) .skill__panel p { opacity: 1; transition-delay: .15s; }
+.skill:has(.skill__btn[aria-expanded="true"]) .skill__panel > div { visibility: visible; opacity: 1; transition-delay: .15s, 0s; }
 
 /* Visuels empilés : seul l'actif est visible, changement en fondu.
    Le cadre prend la proportion du visuel actif (--ratio, écrit par js/main.js §3) et s'y ajuste en douceur :
@@ -920,19 +933,39 @@ a { color: inherit; }
   aspect-ratio: var(--ratio, 16 / 10);
   transition: aspect-ratio .6s cubic-bezier(.2, .7, .2, 1);
 }
-.skills__media > [data-skill] {
+.skills__visuel {
   position: absolute;
   inset: 0;
   opacity: 0;
+  visibility: hidden;                  /* visuel caché = ni clic, ni focus clavier */
   scale: 1.04;
-  transition: opacity .6s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1);
+  transition: opacity .6s ease, visibility .6s, scale 1.2s cubic-bezier(.2, .7, .2, 1);
 }
-.skills__media > .is-active { opacity: 1; scale: 1; }
-.skills__media > :not(.is-active) { pointer-events: none; }
-.skills__media > .skills__ale { padding: 4%; background: #f3f7d4; object-fit: contain; }   /* gamme Alé sur le crème de la marque */
-.skills__double { display: flex; }
+.skills__visuel.is-active { opacity: 1; visibility: visible; scale: 1; }
+.skills__visuel > img,
+.skills__visuel > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.skills__visuel > .skills__ale { padding: 4%; background: #f3f7d4; object-fit: contain; }   /* gamme Alé sur le crème de la marque */
+.skills__double { display: flex; height: 100%; }
 .skills__double img { width: 50%; height: 100%; object-fit: cover; }
-.skills__video { cursor: pointer; }
+/* Étiquette : dit quel projet s'ouvre au clic */
+.skills__projet {
+  position: absolute;
+  left: var(--s3);
+  bottom: var(--s3);
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .35em .8em;
+  border-radius: 99px;
+  background: var(--papier);
+  color: var(--encre);
+  font-size: var(--fs-xs);
+  transition: background .2s, color .2s;
+}
+.skills__visuel:hover .skills__projet,
+.skills__visuel:focus-visible .skills__projet { background: var(--indigo); color: var(--papier); }
+.skills__visuel:hover .pill__ico { transform: translate(2px, -2px); }
+.skills__visuel:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; }
 
 /* FOOTER (zone du curseur encre, voir js/encre.js) */
 .footer {
@@ -2115,6 +2148,16 @@ ul.case-tregor__grille--duo { grid-template-columns: repeat(auto-fit, minmax(min
 ::view-transition-new(root) { animation: page-entree .55s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes page-sortie { to { opacity: 0; translate: 0 -1rem; } }
 @keyframes page-entree { from { opacity: 0; translate: 0 1.5rem; } }
+
+/* ---------- Mobile : titres de section de l'accueil centrés ---------- */
+@media (max-width: 47.99em) {
+  .section-head { flex-direction: column; align-items: center; text-align: center; }
+  .section-head .title__sub { display: block; }
+  .skills > .title,
+  .about__title,
+  .footer__mot { text-align: center; }
+  .section-foot { justify-content: center; }
+}
 
 /* ---------- Tablette et plus ---------- */
 @media (min-width: 48em) {

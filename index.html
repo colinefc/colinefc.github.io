@@ -18,13 +18,14 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="JfiMio5QTLD4s6XRkwwulUl9hLhYZ2617zamlWxMnkg">
-  <link rel="stylesheet" href="css/style.css?v=57">
-  <script src="js/main.js?v=17" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=58">
+  <script src="js/main.js?v=18" defer></script>
   <script src="js/about.js?v=7" defer></script>
   <script src="js/hero-dessin.js?v=19" defer></script>
   <script src="js/hero-interactions.js?v=5" defer></script>
-  <script src="js/hero-fond.js?v=9" defer></script>
-  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/hero-fond.js?v=10" defer></script>
+  <script src="js/galerie-apercu.js?v=1" defer></script>
+  <script src="js/lightbox.js?v=13" defer></script>
   <script src="js/encre.js?v=13" defer></script>
 </head>
 <body>
@@ -243,12 +244,16 @@
           </a>
         </li>
         <li>
-          <a class="project" href="project-ale.html">
-            <!-- La gamme plutôt que le logo seul : le logo doublait le titre, rendu rose par la fusion « difference » -->
-            <div class="media project__media media--ale">
-              <img src="img/projects/ale/ale-gamme-apercu.webp" alt="" width="1610" height="1110" loading="lazy">
-            </div>
-            <h3 class="project__title">Alé</h3>
+          <a class="project" href="project-distant-relatives.html">
+            <!-- Les dessins du récit, posés sur une ligne de sol (comme sur projects.html) -->
+            <div class="media project__media"><div class="famille-ligne">
+              <img src="distant-relatives/images/dessins/josephine-15ans.webp" alt="" width="547" height="900" style="--l: 547" loading="lazy">
+              <img src="distant-relatives/images/dessins/rinaldi-mineur.webp" alt="" width="336" height="900" style="--l: 336" loading="lazy">
+              <img src="distant-relatives/images/dessins/rinaldi-soldat.webp" alt="" width="405" height="900" style="--l: 405" loading="lazy">
+              <img src="distant-relatives/images/dessins/josephine-manif.webp" alt="" width="348" height="900" style="--l: 348" loading="lazy">
+              <img src="distant-relatives/images/dessins/june-10ans.webp" alt="" width="529" height="900" style="--l: 529" loading="lazy">
+            </div></div>
+            <h3 class="project__title">Distant Relatives</h3>
           </a>
         </li>
         <li>
@@ -273,8 +278,10 @@
         <a class="pill pill--dark" href="gallery.html">See more <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
       </div>
 
+      <!-- 4 œuvres tirées au hasard dans gallery.html à chaque visite (js/galerie-apercu.js).
+           Celles écrites ici servent de secours si le JS ou le chargement échoue. -->
       <!-- Même format que la page Gallery : <figure class="work"> = image + légende (survol + modale) -->
-      <ul class="gallery__grid" role="list" data-lightbox-group>
+      <ul class="gallery__grid" role="list" data-lightbox-group data-apercu>
         <li class="media gallery__item"><figure class="work">
           <img src="img/gallery/web/01-starlit-embrace.jpg" alt="Digital painting: a woman with glowing white hair and an iridescent violet dress holds the face of a dark-haired man in a feathered cloak, under a starry sky." width="1206" height="1600" loading="lazy">
           <figcaption><span class="work__title">Starlit Embrace</span><span class="work__desc">Digital illustration, Procreate</span></figcaption>
@@ -303,6 +310,7 @@
       <h2 class="title title--oiseaux" id="skills-title"><span class="title__mot">Skills &amp; Services</span></h2>
 
       <!--
+        LOGOS (img/outils/) : le nom est dans alt (lecteurs d'écran) et title (infobulle au survol).
         ACCORDÉON : chaque compétence = un bouton + un panneau de description.
         L'image de droite qui correspond porte le même data-skill que le bouton.
         Pour ajouter une compétence : copier un <li> ET un visuel (img, video ou div), avec un nouveau data-skill.
@@ -312,71 +320,136 @@
         <ul class="skills__list" role="list">
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="true" aria-controls="skill-brand" data-skill="brand">Brand Identity</button></h3>
-            <div class="skill__panel" id="skill-brand"><div><p>Logos, palettes, type and guidelines for brands with a strong personality: a ceramics studio (OuPS!), a seaweed skincare range (Alé), an energy data company (Kpler), a music festival (À l'West Fest).</p></div></div>
+            <div class="skill__panel" id="skill-brand"><div>
+              <p>Designing how a brand looks and speaks: logo, colour palette, typography, tone of voice, and the guidelines that keep everything consistent across print and screen.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img src="img/outils/illustrator.svg" alt="Illustrator" title="Illustrator" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/affinity.webp" alt="Affinity" title="Affinity" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/figma.svg" alt="Figma" title="Figma" width="86" height="129" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-illu" data-skill="illu">Illustration</button></h3>
-            <div class="skill__panel" id="skill-illu"><div><p>Digital painting and ink in Procreate, from character sketches to finished scenes: children's alphabet books (ABC books), the monsters of a horror game (Trégor Cinéma), botanical motifs for packaging.</p></div></div>
+            <div class="skill__panel" id="skill-illu"><div>
+              <p>Drawing images that explain, tell a story or set a mood: characters, scenes, patterns and lettering, from the first sketch to the final file.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img class="outil--app" src="img/outils/procreate.webp" alt="Procreate" title="Procreate" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/photoshop.svg" alt="Photoshop" title="Photoshop" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/affinity.webp" alt="Affinity" title="Affinity" width="128" height="128" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-edito" data-skill="edito">Editorial Design</button></h3>
-            <div class="skill__panel" id="skill-edito"><div><p>Book covers, magazine layouts and data sheets: building grids and type hierarchies that carry the story (CFC editions, ABC books, magazine covers in the gallery).</p></div></div>
+            <div class="skill__panel" id="skill-edito"><div>
+              <p>Laying out books, magazines, posters and reports: grids, type hierarchy, image selection, and files ready for the printer.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img src="img/outils/indesign.svg" alt="InDesign" title="InDesign" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/affinity.webp" alt="Affinity" title="Affinity" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/illustrator.svg" alt="Illustrator" title="Illustrator" width="128" height="128" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-ui" data-skill="ui">UI/UX Design</button></h3>
-            <div class="skill__panel" id="skill-ui"><div><p>User research, flows, wireframes and high-fidelity interfaces in Figma, with attention to accessibility and design systems (Taolenn, LOCFIT).</p></div></div>
+            <div class="skill__panel" id="skill-ui"><div>
+              <p>Understanding what users need, then designing it: research, user flows, wireframes, prototypes, user testing and accessible interfaces.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img src="img/outils/figma.svg" alt="Figma" title="Figma" width="86" height="129" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-web" data-skill="web">Web &amp; Creative Coding</button></h3>
-            <div class="skill__panel" id="skill-web"><div><p>Responsive sites and playful experiments built with HTML, CSS, JavaScript and PHP: a type playground (Loose Letters), a 3D horror game (Trégor Cinéma) and this portfolio.</p></div></div>
+            <div class="skill__panel" id="skill-web"><div>
+              <p>Building responsive, accessible websites and interactive pages, from the layout to the animations and the database.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img src="img/outils/html.svg" alt="HTML" title="HTML" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/css.svg" alt="CSS" title="CSS" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/javascript.svg" alt="JavaScript" title="JavaScript" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/php.svg" alt="PHP" title="PHP" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/wordpress.svg" alt="WordPress" title="WordPress" width="128" height="128" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
           <li class="skill">
             <h3><button class="skill__btn" type="button" aria-expanded="false" aria-controls="skill-motion" data-skill="motion">Motion &amp; Video</button></h3>
-            <div class="skill__panel" id="skill-motion"><div><p>Storyboards, ads and brand reels: from the script to the edit, so the identity keeps moving (OXXO, PEZH, Atelier Tréma, Alé reel).</p></div></div>
+            <div class="skill__panel" id="skill-motion"><div>
+              <p>Turning an idea into a film: script, storyboard, shooting, editing, sound, and animated titles or logos.</p>
+              <ul class="outils" role="list" aria-label="Tools">
+                <li><img src="img/outils/premiere.svg" alt="Premiere Pro" title="Premiere Pro" width="128" height="128" loading="lazy"></li>
+                <li><img src="img/outils/aftereffects.svg" alt="After Effects" title="After Effects" width="128" height="128" loading="lazy"></li>
+              </ul>
+            </div></div>
           </li>
         </ul>
 
-        <!-- Un visuel par compétence, tiré d'un projet (même data-skill que le bouton) -->
+        <!-- Un visuel par compétence (même data-skill que le bouton) : chacun est un lien vers le projet montré.
+             data-ratio = largeur / hauteur du visuel, pour que le cadre l'affiche en entier. -->
         <div class="media skills__media">
-          <img data-skill="brand"  class="is-active skills__ale" src="img/projects/ale/ale-gamme-apercu.webp" alt="Alé skincare range: bottles and tube with the seaweed labels" width="1610" height="1110" loading="lazy">
-          <!-- Double page S·T des ABC books : deux pages carrées côte à côte (format 2:1) -->
-          <div data-skill="illu" class="skills__double" role="img" aria-label="ABC books, double page: S and T illustrated letters" data-ratio="2">
-            <img src="img/projects/abc-books/abc-books-page-s.webp" alt="" width="800" height="800" loading="lazy">
-            <img src="img/projects/abc-books/abc-books-page-t.webp" alt="" width="800" height="800" loading="lazy">
-          </div>
-          <img data-skill="edito"  src="img/projects/cfc/cfc-mockup.webp" alt="CFC editions book covers, mock-up" width="1402" height="1122" loading="lazy">
-          <img data-skill="ui"     src="img/projects/taolenn/taolenn-hero.webp" alt="Taolenn app screens" width="1600" height="1000" loading="lazy">
-          <img data-skill="web"    src="img/projects/loose-letters/loose-letters-hero.jpg" alt="Loose Letters, an interactive type playground" width="1600" height="1000" loading="lazy">
-          <!-- Extrait de la pub OXXO (24 s → 31 s), lu seulement quand « Motion » est ouvert (js/main.js §3).
-               Un clic met en pause / relance. Animations réduites : le poster seul. -->
-          <video data-skill="motion" class="skills__video" muted playsinline preload="none" width="1920" height="1080"
-                 poster="img/projects/oxxo/oxxo-keyvisual.webp" data-debut="24" data-fin="31"
-                 aria-label="Excerpt from the OXXO video ad, without sound">
-            <source src="img/projects/oxxo/oxxo-pub.mp4#t=24" type="video/mp4">
-          </video>
+          <a class="skills__visuel is-active" data-skill="brand" data-ratio="1610 / 1110" href="project-ale.html">
+            <img class="skills__ale" src="img/projects/ale/ale-gamme-apercu.webp" alt="" width="1610" height="1110" loading="lazy">
+            <span class="skills__projet">Alé <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
+          <a class="skills__visuel" data-skill="illu" data-ratio="2" href="project-abc-books.html">
+            <!-- Double page S·T : deux pages carrées côte à côte -->
+            <span class="skills__double">
+              <img src="img/projects/abc-books/abc-books-page-s.webp" alt="" width="800" height="800" loading="lazy">
+              <img src="img/projects/abc-books/abc-books-page-t.webp" alt="" width="800" height="800" loading="lazy">
+            </span>
+            <span class="skills__projet">ABC books <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
+          <a class="skills__visuel" data-skill="edito" data-ratio="1402 / 1122" href="project-cfc.html">
+            <img src="img/projects/cfc/cfc-mockup.webp" alt="" width="1402" height="1122" loading="lazy">
+            <span class="skills__projet">CFC editions <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
+          <a class="skills__visuel" data-skill="ui" data-ratio="1600 / 1000" href="project-taolenn.html">
+            <img src="img/projects/taolenn/taolenn-hero.webp" alt="" width="1600" height="1000" loading="lazy">
+            <span class="skills__projet">Taolenn <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
+          <a class="skills__visuel" data-skill="web" data-ratio="1600 / 1000" href="project-loose-letters.html">
+            <img src="img/projects/loose-letters/loose-letters-hero.jpg" alt="" width="1600" height="1000" loading="lazy">
+            <span class="skills__projet">Loose Letters <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
+          <a class="skills__visuel" data-skill="motion" data-ratio="1920 / 1080" href="project-oxxo.html">
+            <!-- Extrait de la pub (24 s → 31 s), lu seulement quand « Motion » est ouvert (js/main.js §3).
+                 Refermer le panneau met la vidéo en pause. Animations réduites : le poster seul. -->
+            <video muted playsinline preload="none" width="1920" height="1080" aria-hidden="true"
+                   poster="img/projects/oxxo/oxxo-keyvisual.webp" data-debut="24" data-fin="31">
+              <source src="img/projects/oxxo/oxxo-pub.mp4#t=24" type="video/mp4">
+            </video>
+            <span class="skills__projet">OXXO <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+          </a>
         </div>
       </div>
-
-      <!-- Guirlande de danseurs aux étoiles rouges (dessins du CV, décoratifs).
-           --i = rang du danseur : décale son animation pour faire une vague (« ola »).
-           Les danseurs en trop sont coupés sur petit écran (overflow: hidden). -->
-      <ul class="guirlande" role="list" aria-hidden="true">
-        <li style="--i: 0"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 1"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 2" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 3" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 4"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 5"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 6" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 7" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 8"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 9"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 10" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 11" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-        <li style="--i: 12"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
-        <li style="--i: 13"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
-      </ul>
     </section>
+
+    <!-- Guirlande de danseurs aux étoiles rouges (dessins du CV, décoratifs), d'un bord à l'autre de l'écran.
+         Cliquer sur un danseur le fait exploser en étoiles, puis il revient (js/main.js §4 bis).
+         --i = rang du danseur : décale son animation pour faire une vague (« ola »). -->
+    <ul class="guirlande" role="list" aria-hidden="true">
+      <li style="--i: 0"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 1"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 2" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 3" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 4"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 5"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 6" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 7" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 8"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 9"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 10" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 11" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 12"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 13"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 14" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 15" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 16"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 17"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+      <li style="--i: 18" class="est-miroir"><img src="img/cv/danseur-2.webp" alt="" width="360" height="332" loading="lazy"></li>
+      <li style="--i: 19" class="est-miroir"><img src="img/cv/danseur-1.webp" alt="" width="360" height="444" loading="lazy"></li>
+    </ul>
   </main>
 
   <!-- ========== FOOTER (zone du curseur encre) ========== -->
