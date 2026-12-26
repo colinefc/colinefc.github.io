@@ -1,0 +1,754 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("polices/Outfit.ttf") format("truetype");
+  font-weight: 100 900; /* police variable : un seul fichier pour toutes les graisses */
+  font-display: swap;
+}
+
+:root {
+  /* Paysage */
+  --prairie: #f7f9f3;
+  --mer: #8fb6c0;
+  --riviere: #a9c4c9;
+
+  /* Interface */
+  --papier: #f7f9f3;
+  --encre: #11130f;
+  --encre-douce: #54584d;
+  --filet: #d3d6cb;
+  --survol: #e6eae0;
+  --terre-cuite: #e30e0f;
+
+  /* Sens des déplacements */
+  --depart: #e30e0f;
+  --arrivee: #145870;
+
+  --titre: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --texte: var(--titre);
+
+  /* Échelle d'espacements, base 4 px */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 1rem;
+  --e4: 1.5rem;
+  --e5: 2.5rem;
+  --e6: 4rem;
+  --e7: 7rem;
+  --bord: clamp(1rem, 5vw, 6rem);
+}
+
+/* Fondu entre deux pages, sans script (navigateurs récents). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 1rem/1.5 var(--texte);
+}
+
+h1, h2, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--arrivee); }
+
+:focus-visible {
+  outline: 3px solid var(--arrivee);
+  outline-offset: 2px;
+}
+
+/* Titre et navigation */
+h1 {
+  font: 500 clamp(2.125rem, 1.6rem + 2vw, 3.25rem)/1.02 var(--titre);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.chapeau {
+  max-width: 46ch;
+  margin-top: var(--e2);
+  font: 1.0625rem/1.45 var(--titre);
+}
+
+.pages { display: flex; flex-wrap: wrap; gap: 0 var(--e3); margin-bottom: var(--e2); font-size: 0.875rem; }
+.pages a { padding: var(--e2) 0; color: var(--encre-douce); text-underline-offset: 0.3em; }
+.pages a:hover { color: var(--encre); }
+.pages a[aria-current] { color: var(--encre); font-weight: 600; text-decoration: none; }
+
+.panneau { padding: var(--e3); background: var(--papier); }
+
+/* Paysage */
+.mer { fill: var(--mer); }
+.terre { fill: var(--prairie); }
+.rivage { fill: none; stroke: var(--encre); stroke-width: 0.6; stroke-opacity: 0.5; stroke-linejoin: round; }
+.photo-mer { filter: saturate(0.6) brightness(1.5); }
+.fleuves { fill: none; stroke: var(--riviere); stroke-width: 1.75; stroke-linejoin: round; }
+.graticule { fill: none; stroke: var(--papier); stroke-opacity: 0.4; stroke-width: 1; }
+
+/* Carte */
+.cadre { position: relative; height: min(105vw, 60svh); overflow: hidden; }
+.cadre > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.cadre > svg, .copie, .copie svg { transform-origin: 0 0; }
+.copie { position: absolute; inset: 0; pointer-events: none; }
+.copie svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#fond { will-change: transform; } /* calque séparé : le décor n'est pas repeint pendant la lecture */
+
+.flux { fill: none; transition: opacity 0.15s; }
+.foyer { fill: var(--papier); stroke: var(--encre); stroke-width: 1.5; }
+.zone { fill: none; stroke: transparent; }
+.zone-foyer { fill: transparent; }
+.zone, .zone-foyer { cursor: pointer; }
+
+.nom {
+  fill: var(--encre);
+  stroke: var(--papier);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 500 0.875rem var(--titre);
+  pointer-events: none;
+}
+
+.nom.exterieur { font-weight: 300; }
+.attenue .flux:not(.actif) { opacity: 0.12 !important; }
+
+/* Zone, détail et frise */
+.temps {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+}
+
+.vues { grid-column: 1 / -1; display: flex; gap: var(--e1); overflow-x: auto; }
+
+.vues button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 var(--e3);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--encre-douce);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.vues button:focus-visible { outline-offset: -3px; }
+.vues button:hover { background: var(--survol); color: var(--encre); }
+.vues button[aria-pressed="true"] { background: var(--encre); color: var(--papier); font-weight: 600; }
+
+.detail { min-height: 1.5rem; font-size: 0.9375rem; }
+.temps .detail { grid-column: 1 / -1; }
+
+.annee {
+  font: 400 clamp(2.75rem, 2rem + 2vw, 3.75rem)/1 var(--titre);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#lecture {
+  min-height: 2.75rem;
+  padding: 0 var(--e3);
+  border: 0;
+  border-radius: 0;
+  background: var(--terre-cuite);
+  color: var(--papier);
+  font: 600 0.9375rem var(--texte);
+  cursor: pointer;
+}
+
+#lecture:hover { background: var(--encre); }
+
+.frise { grid-column: 1 / -1; min-width: 0; }
+#histogramme { display: block; width: 100%; height: 2.5rem; }
+#histogramme rect { fill: var(--filet); }
+#histogramme rect.passe { fill: var(--encre); }
+
+#curseur {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#curseur::-webkit-slider-runnable-track { height: 2px; background: var(--encre); }
+#curseur::-moz-range-track { height: 2px; background: var(--encre); }
+
+#curseur::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--terre-cuite);
+}
+
+#curseur::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--terre-cuite); }
+
+.reperes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--encre-douce);
+}
+
+/* Légende et courants */
+.marge { display: grid; gap: var(--e3); align-content: start; }
+.marge h2 { margin-bottom: var(--e2); font: 500 1.1875rem/1.3 var(--titre); }
+
+.legende { display: grid; gap: var(--e2); font-size: 0.8125rem; line-height: 1.4; }
+.legende li { display: grid; grid-template-columns: 56px 1fr; gap: var(--e3); align-items: center; }
+
+.courants li { border-top: 1px solid var(--filet); }
+
+.courants button {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  gap: var(--e3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--e2) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.courants button:hover, .courants button[aria-pressed="true"] { background: var(--survol); }
+.courants b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.vide { font-size: 0.9375rem; color: var(--encre-douce); }
+
+.pied {
+  display: grid;
+  gap: var(--e2);
+  max-width: 80ch;
+  padding: var(--e4) var(--e3);
+  font-size: 0.875rem;
+  color: var(--encre-douce);
+}
+
+/* Grand écran : la carte occupe tout, les panneaux flottent dessus */
+@media (min-width: 60rem) {
+  .scene {
+    position: relative;
+    height: calc(100svh - 2 * var(--e3));
+    min-height: 44rem;
+    margin: var(--e3);
+  }
+
+  .cadre { position: absolute; inset: 0; height: auto; border-radius: 0; }
+
+  .scene > .panneau, .scene main > .panneau {
+    position: absolute;
+    z-index: 1;
+    border-radius: 0;
+  }
+
+  .titre { top: var(--e3); left: var(--e3); width: 23rem; }
+  .marge { top: var(--e3); right: var(--e3); width: 18.5rem; max-height: calc(100% - 2 * var(--e3)); overflow-y: auto; }
+
+  .temps {
+    left: var(--e3);
+    right: calc(18.5rem + 2 * var(--e3));
+    bottom: var(--e3);
+    grid-template-columns: auto auto 1fr;
+    gap: var(--e1) var(--e3);
+    padding: var(--e2) var(--e3);
+  }
+
+  .frise { grid-column: auto; }
+  .pied { padding: var(--e3) var(--e4) var(--e5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux { transition: none; }
+}
+
+/* Complète style.css pour la page « Récit ». */
+html { scroll-behavior: smooth; }
+.ouverture em, .etape em { font-style: normal; font-weight: 300; } /* Outfit n’a pas d’italique : l’accent passe par la graisse */
+
+/* Ouverture : une photo plein écran, un fil qui mène aux chapitres. */
+.ouverture {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #17150f;
+  color: var(--papier);
+}
+.ouverture > * { position: relative; }
+.ouverture .decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  animation: approche 24s ease-out both;
+}
+.ouverture .pages { padding: var(--e3) var(--bord); }
+.ouverture .pages a { color: var(--papier); }
+.ouverture h1 {
+  max-width: 13ch;
+  margin: auto var(--bord) var(--e5);
+  font-size: clamp(2.75rem, 1rem + 7vw, 8rem);
+  line-height: 0.96;
+  text-shadow: 0 0 40px rgb(23 21 15 / 0.55);
+  animation: monter 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ouverture :focus-visible { outline-color: var(--papier); }
+
+.fil { display: grid; padding: var(--e3) var(--bord) var(--e4); background: rgb(23 21 15 / 0.72); }
+.fil svg { display: none; }
+.fil a { padding: 0.65rem 0; color: var(--papier); text-decoration-color: rgb(247 249 243 / 0.45); text-underline-offset: 0.35em; }
+.fil a:hover { text-decoration-color: currentColor; }
+
+@keyframes approche { from { transform: scale(1.12); } }
+@keyframes monter { from { opacity: 0; transform: translateY(2.5rem); } }
+@keyframes tracer { from { stroke-dashoffset: 1; } }
+
+/* La scène reste à l'écran, les textes passent devant. */
+.recit { display: grid; }
+.scene-fixe, .etapes { grid-area: 1 / 1; min-width: 0; }
+.scene-fixe { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.scene-fixe > * { position: absolute; }
+#toile { inset: 0; width: 100%; height: 100%; }
+.ocean { inset: 0; background: url("images/mer.jpg") center / cover; filter: saturate(0.45) brightness(1.5); opacity: 0; will-change: transform, opacity; }
+.voile { display: none; }
+
+#dessin { top: 14%; left: 50%; height: 44%; aspect-ratio: 230 / 270; transform: translateX(-50%); fill: var(--encre); visibility: hidden; -webkit-mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+
+#dessin svg { position: absolute; left: 0; width: 100%; overflow: visible; }
+.bande { will-change: transform, opacity; }
+.houle { fill: none; stroke: var(--papier); stroke-width: 1.6; }
+
+.photo { inset: 0; margin: 0; overflow: hidden; visibility: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(var(--zoom, 1) * var(--base, 1))); }
+.photo[data-photo="newyork"] img, .photo[data-photo="minekansas"] img, .photo[data-photo="mine"] img { filter: grayscale(1); }
+.photo[data-photo="mine"] img { object-position: 42% 50%; }
+.photo[data-photo="kansas"], .photo[data-photo="paris"] { --base: 1.06; }
+.photo[data-photo="paris"] img { object-position: 50% 78%; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 19 15 / 0.75), transparent 65%); }
+.photo[data-photo="ble"]::after { background: linear-gradient(to top, rgb(247 249 243 / 0.75), transparent 65%); }
+.photo figcaption {
+  position: absolute;
+  z-index: 1;
+  top: var(--e3);
+  right: var(--e3);
+  padding: 0.2rem 0.5rem;
+  background: rgb(17 19 15 / 0.78);
+  color: var(--papier);
+  font-size: 0.75rem;
+}
+
+.annees {
+  top: 4svh;
+  left: var(--bord);
+  display: flex;
+  gap: clamp(2rem, 6vw, 6rem);
+  white-space: nowrap;
+  font: 500 clamp(1.875rem, 1rem + 3.4vw, 4.5rem)/1 var(--titre);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  opacity: 0;
+}
+.annees li { opacity: 0.25; transition: opacity 0.4s; }
+.annees .active { opacity: 1; }
+
+/* Textes */
+.etapes { position: relative; z-index: 1; pointer-events: none; }
+.etape { display: flex; align-items: flex-end; min-height: 135svh; padding: 0 var(--e3) 29svh; }
+.texte { width: 100%; padding: var(--e3); background: var(--papier); pointer-events: auto; }
+.etape h2, .etape h3 { margin: 0; font: 500 clamp(1.875rem, 1.3rem + 2.3vw, 3.5rem)/1.06 var(--titre); letter-spacing: -0.03em; text-wrap: balance; }
+.etape h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); line-height: 0.98; }
+.etape p { max-width: 38ch; margin-top: var(--e3); font-size: 1.0625rem; line-height: 1.5; }
+
+/* Le texte entre et sort avec le défilement (animation-timeline), sans script. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .texte { animation: passer linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes passer {
+  0%, 3% { opacity: 0; transform: translateY(3rem); }
+  14%, 82% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateY(-3rem); }
+}
+
+/* Suite */
+.suite { position: relative; padding: var(--e7) var(--bord); background: var(--papier); }
+.suite h2 { font: 400 clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem)/1.15 var(--titre); }
+.suite ul { margin-top: var(--e4); }
+.suite li { border-top: 1px solid var(--encre); }
+.suite a { display: grid; gap: var(--e1); padding: var(--e3) 0; color: var(--encre); text-decoration: none; transition: padding-left 0.35s; }
+.suite b { transition: font-weight 0.25s; font: 500 clamp(2.25rem, 1.5rem + 3.6vw, 5rem)/1 var(--titre); letter-spacing: -0.03em; }
+.suite a:hover, .suite a:focus-visible { padding-left: var(--e4); }
+.suite a:hover b, .suite a:focus-visible b { font-weight: 300; }
+
+@media (min-width: 60rem) {
+  .fil { height: 15rem; padding: 0; background: none; }
+  .fil svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .fil path { fill: none; stroke: var(--papier); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .fil a { position: absolute; left: var(--x); top: var(--y); padding: 0.75rem 0 0.5rem; text-decoration: none; font-weight: 600; text-shadow: 0 0 12px #17150f; }
+  .fil a::before { content: ""; position: absolute; top: 0; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--papier); transition: transform 0.25s; }
+  .fil a:hover::before, .fil a:focus-visible::before { transform: scale(2); }
+
+  .etape { align-items: center; min-height: 150svh; padding: 0 var(--bord); }
+  .texte { width: min(32vw, 31rem); padding: 0; background: none; }
+  .droite { justify-content: flex-end; }
+  .centre { justify-content: center; align-items: flex-end; padding-bottom: 32svh; }
+  .centre .texte { width: auto; padding: var(--e3) var(--e4); background: var(--papier); text-align: center; }
+  .centre p { margin-inline: auto; }
+  .bas { align-items: flex-end; padding-bottom: 34svh; }
+  .bas .texte { width: min(46vw, 44rem); }
+  .bas, .clair { color: var(--papier); }
+
+  .photo::after { background: linear-gradient(to top, rgb(17 19 15 / 0.85), transparent 75%); }
+  .photo[data-photo="kansas"]::after, .photo[data-photo="mine"]::after { background: linear-gradient(to right, rgb(17 19 15 / 0.85), transparent 65%); }
+  .photo[data-photo="minekansas"]::after, .photo[data-photo="paris"]::after, .photo[data-photo="bougies"]::after { background: linear-gradient(to left, rgb(17 19 15 / 0.9), rgb(17 19 15 / 0.55) 40%, transparent 70%); }
+  .photo[data-photo="ble"]::after { background: linear-gradient(to right, rgb(247 249 243 / 0.92) 20%, transparent 58%); }
+  .photo figcaption { top: auto; bottom: var(--e3); }
+
+  .voile { inset: 0; display: block; }
+  .voile::before, .voile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--papier) 26%, transparent 54%); opacity: var(--gauche, 0); }
+  .voile::after { background: linear-gradient(to left, var(--papier) 26%, transparent 54%); opacity: var(--droite, 0); }
+
+  #dessin { top: 12%; left: 30%; height: 88%; }
+  .suite a { grid-template-columns: 1fr minmax(16rem, 26rem); align-items: baseline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ouverture *, .fil path { animation: none; }
+}
+
+/* Version famille : complète style.css. */
+:root { --barre: 3.25rem; }
+
+/* Barre du haut : se cache en descendant, revient en remontant */
+.barre { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 0 var(--e4); align-items: center; min-height: var(--barre); padding: 0 var(--bord); background: var(--papier); border-bottom: 1px solid var(--filet); transition: transform 0.3s; }
+.barre.cachee { transform: translateY(-101%); }
+.barre .pages { flex: 1; flex-wrap: nowrap; gap: 0 clamp(0.75rem, 2.4vw, 1.75rem); margin: 0; font-size: 0.9375rem; }
+.barre .pages a { padding: 0.9rem 0; }
+.cotes { color: var(--encre-douce); font-size: 0.9375rem; }
+.cotes select { min-height: 2.75rem; border: 0; background: none; color: var(--encre); font: 600 0.9375rem var(--texte); cursor: pointer; }
+.volet { position: relative; font-size: 0.9375rem; }
+.volet summary { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; cursor: pointer; }
+.volet summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0 0 0.6rem; border: solid var(--encre); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.volet ol { position: absolute; right: 0; top: 100%; width: max-content; max-width: calc(100vw - 2rem); max-height: 75svh; overflow-y: auto; padding: var(--e2) 0; background: var(--papier); border: 1px solid var(--encre); }
+.volet a { display: block; padding: 0.7rem var(--e4); color: var(--encre); text-decoration: none; }
+.volet a:hover, .volet a:focus-visible { background: var(--survol); }
+.volet a:focus-visible { outline-offset: -3px; }
+.volet li:first-child { border-bottom: 1px solid var(--filet); }
+@media (max-width: 40rem) {
+  .barre { gap: 0 var(--e3); }
+  .barre .pages { flex-basis: 100%; justify-content: space-between; }
+  .cotes, .volet summary { font-size: 0.875rem; }
+  .cotes { flex: 1; border-top: 0; }
+}
+
+@media (max-width: 59.99rem) { /* le mot « Côté » est masqué mais reste lu par les lecteurs d'écran : la barre tient sur deux lignes */
+  .barre { column-gap: var(--e2); }
+  .barre .cotes { font-size: 0; }
+}
+
+/* Recherche */
+.chercher { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--encre); font: 600 0.9375rem var(--texte); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+.chercher:hover { text-decoration-thickness: 2px; }
+.recherche { width: min(44rem, 100vw); max-width: none; height: min(48rem, 100dvh); max-height: none; margin: auto; padding: var(--e4); border: 1px solid var(--encre); background: var(--papier); color: var(--encre); }
+.recherche[open] { display: flex; flex-direction: column; }
+.recherche::backdrop { background: rgb(17 19 15 / 0.6); }
+.tete-recherche { display: flex; justify-content: space-between; align-items: center; gap: var(--e3); }
+.tete-recherche label { font: 500 1.375rem/1.15 var(--titre); text-wrap: balance; }
+.recherche input { width: 100%; min-height: 3.25rem; margin: var(--e3) 0 var(--e2); padding: 0 var(--e2); border: 1px solid var(--encre); border-radius: 0; background: #fff; color: var(--encre); font: 400 1.125rem var(--texte); }
+.compte-recherche { min-height: 1.5rem; color: var(--encre-douce); font-size: 0.9375rem; }
+.resultats { flex: 1; min-height: 0; margin: var(--e2) 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.resultats a { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: 0 var(--e2); padding: var(--e2) var(--e1); border-top: 1px solid var(--filet); color: var(--encre); text-decoration: none; }
+.resultats a:hover, .resultats a:focus-visible { background: var(--survol); }
+.resultats a:focus-visible { outline-offset: -3px; }
+.resultats small { grid-column: 2; color: var(--encre-douce); font-size: 0.875rem; }
+.resultats .village b { color: var(--terre-cuite); }
+.chercher-ici { margin-top: var(--e3); }
+
+/* Portraits gravés */
+.visage { display: block; aspect-ratio: 5 / 6; }
+.visage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.plein { padding: var(--e6) var(--bord); }
+.plein h2 { font: 500 clamp(1.875rem, 1.3rem + 2.3vw, 3.5rem)/1.05 var(--titre); letter-spacing: -0.03em; text-wrap: balance; }
+.plein .intro { max-width: 52ch; margin-top: var(--e2); font-size: 1.0625rem; }
+.bouton { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; text-decoration: none; border: 1px solid var(--encre); border-radius: 0; background: none; color: var(--encre); font: 600 0.9375rem var(--texte); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.bouton:hover { background: var(--encre); color: var(--papier); }
+.bouton.fort { border-color: var(--terre-cuite); background: var(--terre-cuite); color: var(--papier); }
+.bouton.fort:hover { border-color: var(--encre); background: var(--encre); }
+
+
+/* Accueil */
+.heros { position: relative; display: grid; place-items: center; min-height: max(30rem, calc(100svh - var(--barre))); overflow: hidden; background: #0e2c38; color: var(--papier); }
+.heros .mer { position: absolute; inset: 0; background: url("images/mer.jpg") center / cover; filter: saturate(0.7) brightness(0.85); }
+#heros { position: absolute; inset: 0; width: 100%; height: 100%; }
+.accroche { position: relative; padding: var(--e5) var(--bord); text-align: center; }
+.accroche h1 { max-width: 12ch; margin-inline: auto; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 7rem); letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
+.accroche p { max-width: 32ch; margin: var(--e3) auto var(--e4); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); text-wrap: balance; }
+.accroche .bouton:hover { border-color: var(--papier); background: var(--papier); color: var(--encre); }
+.pause { position: absolute; left: var(--bord); bottom: var(--e2); min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 500 0.9375rem var(--texte); text-decoration: underline; text-underline-offset: 0.3em; text-shadow: 0 0 8px #0e2c38, 0 0 8px #0e2c38; cursor: pointer; }
+.pause:hover { text-decoration-thickness: 2px; }
+.pause[hidden] { display: none; }
+.lie { white-space: nowrap; }
+.heros :focus-visible { outline-color: var(--papier); }
+#histoires { scroll-margin-top: var(--barre); }
+.qui { padding: var(--e5) var(--bord); border-bottom: 1px solid var(--encre); text-align: center; }
+.qui + .deux-cotes { border-top: 0; }
+.qui h2 { font: 500 clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)/1.1 var(--titre); letter-spacing: -0.02em; }
+.qui select { max-width: 100%; text-overflow: ellipsis; min-height: 3rem; margin: var(--e3) 0 var(--e2); padding: 0 var(--e2); border: 1px solid var(--encre); border-radius: 0; background: var(--papier); color: var(--encre); font: 500 1rem var(--texte); }
+.qui p { max-width: 52ch; margin-inline: auto; color: var(--encre-douce); text-wrap: balance; }
+.deux-cotes { display: grid; border-top: 1px solid var(--encre); }
+.cote { min-width: 0; padding: var(--e5) var(--bord); text-align: center; }
+.cote + .cote { border-top: 1px solid var(--encre); }
+.visages { display: flex; justify-content: center; gap: var(--e2); margin-bottom: var(--e3); }
+.visages .visage { flex: 0 1 8.5rem; min-width: 0; }
+.cote h2 { font: 500 clamp(2rem, 1.4rem + 2.4vw, 3.5rem)/1.02 var(--titre); letter-spacing: -0.03em; }
+.cote > p { margin: var(--e2) 0 var(--e4); font-size: 1.0625rem; color: var(--encre-douce); }
+.cote .fort { min-height: 3.5rem; padding: 0 2rem; font-size: 1.125rem; }
+.cote h3 { margin: var(--e5) 0 var(--e1); font: 400 0.875rem/1.3 var(--texte); color: var(--encre-douce); }
+.chapitres a { display: inline-block; padding: 0.45rem var(--e2); color: var(--encre-douce); font-size: 0.9375rem; text-decoration: underline transparent; text-underline-offset: 0.25em; transition: color 0.2s, text-decoration-color 0.2s; }
+.chapitres a:hover, .chapitres a:focus-visible { color: var(--encre); text-decoration-color: var(--terre-cuite); }
+.ensemble { background: var(--encre); color: var(--papier); text-align: center; }
+.ensemble .bouton { margin-top: var(--e4); border-color: var(--papier); color: var(--papier); }
+.ensemble .bouton:hover { background: var(--papier); color: var(--encre); }
+.ensemble .bouton:focus-visible { outline-color: var(--papier); }
+.portes { display: grid; gap: 0 var(--e5); margin-top: var(--e4); }
+.portes a { display: block; padding: var(--e3) 0; border-top: 1px solid var(--encre); color: var(--encre); text-decoration: none; }
+.portes b { display: block; font: 500 1.75rem/1.1 var(--titre); letter-spacing: -0.02em; text-decoration: underline transparent; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s; }
+.portes a:hover b { text-decoration-color: var(--terre-cuite); }
+.portes span { display: block; margin-top: var(--e1); color: var(--encre-douce); }
+
+.fiche-vie .grave { padding: var(--e4) var(--e3) 0; }
+.grave > img { display: block; width: 70%; margin: 0 auto; }
+.grave summary { min-height: 2.75rem; padding: var(--e2) 0; font-weight: 600; cursor: pointer; }
+
+.vers-histoire { font-weight: 600; }
+.temoigner { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 600 1em var(--texte); text-align: left; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.temoigner:hover { text-decoration-thickness: 2px; }
+
+/* Récit */
+.pour-toi { margin-top: var(--e2); padding-left: var(--e2); border-left: 3px solid var(--terre-cuite); font-weight: 600; }
+.filiation { display: flex; flex-wrap: wrap; gap: 0 0.5rem; margin: var(--e2) 0 var(--e1); padding: 0; list-style: none; font-size: 0.9375rem; }
+.filiation li + li::before { content: "→" / ""; margin-right: 0.5rem; }
+.vers-fiches { display: flex; flex-wrap: wrap; gap: 0 var(--e3); margin-top: var(--e1); }
+.vers-fiches a { display: inline-block; padding: 0.6rem 0; font-weight: 600; font-size: 0.9375rem; }
+.appel-histoires { margin-top: var(--e4); }
+.voix { margin-top: var(--e2); }
+.voix span { display: block; font-weight: 600; }
+.voix audio { width: 100%; margin-top: var(--e1); }
+.debut { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--barre)); padding: var(--e6) var(--bord) var(--e5); overflow: hidden; background: #17150f; color: var(--papier); scroll-margin-top: 10rem; }
+.debut > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+.debut > :not(img) { position: relative; }
+.debut h1 { max-width: 14ch; font-size: clamp(2.75rem, 1rem + 6.4vw, 7.5rem); line-height: 0.96; text-shadow: 0 0 40px rgb(23 21 15 / 0.6); }
+.debut em { font-style: normal; font-weight: 300; }
+.debut p { max-width: 44ch; margin-top: var(--e3); font-size: 1.1875rem; text-shadow: 0 0 16px #17150f; }
+.portraits { display: flex; gap: var(--e2); margin-top: var(--e3); }
+.portraits figure { flex: 0 1 5.5rem; }
+.portraits figcaption { margin-top: var(--e1); font-size: 0.875rem; text-align: center; }
+.clair .portraits .visage { background: var(--papier); }
+.photo[data-photo="mine"] img, .photo[data-photo="boulangerie"] img { filter: grayscale(1); }
+.photo[data-photo="boulangerie"] img { object-position: 70% 60%; }
+.photo[data-photo="piano"] img { object-position: 50% 30%; }
+
+.recit-famille .annees { top: calc(var(--barre) + 1.25rem); }
+@media (max-width: 59.99rem) { .recit-famille .annees { top: 6.5rem; } .recit-famille .annees li:not(.active) { opacity: 0; } } /* petit écran : une seule année, la carte reste lisible */
+.etape[id] { scroll-margin-top: -25svh; } /* un lien vers un chapitre arrive sur son texte, pas au-dessus */
+
+/* Arbre « qui est qui » et grands portraits : du dessin sur papier, pas une photo assombrie */
+.gravure { background: var(--papier); }
+.gravure::after { display: none; }
+.gravure img { position: absolute; height: auto; transform: none; }
+.tirages { position: absolute; display: flex; justify-content: center; align-items: center; gap: var(--e3); }
+.tirages img { position: static; display: block; width: 100%; }
+.tirages p { margin-top: var(--e1); color: var(--encre-douce); font-size: 0.9375rem; line-height: 1.3; }
+.gravure svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lien { fill: none; stroke: #b4b9a9; stroke-width: 1.25; }
+.lien.vif { stroke: var(--terre-cuite); stroke-width: 2.5; }
+.personne text { fill: var(--encre-douce); font: 400 0.9375rem var(--titre); }
+.personne image { opacity: 0.45; }
+.personne.passage text { fill: var(--encre); font-weight: 600; }
+.personne.passage image { opacity: 0.8; }
+.personne.vif text { fill: var(--terre-cuite); font-size: 1.125rem; font-weight: 700; }
+.personne.vif image { opacity: 1; }
+.generation { fill: var(--encre); font: 500 1rem var(--titre); }
+.generation.nous { font-size: 1.375rem; font-weight: 600; }
+.suite-arbre { background: var(--survol); text-align: center; }
+.suite-arbre .portes { text-align: left; }
+.recit-famille .pied { justify-items: center; max-width: 80ch; margin-inline: auto; padding-inline: var(--e3); text-align: center; }
+.recit-famille .pied p { text-wrap: pretty; }
+.etape .texte a { color: inherit; text-underline-offset: 0.2em; }
+.suites { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e2); margin-top: var(--e5); }
+
+@media (max-width: 59.99rem) { /* écran étroit : le texte occupe le bas, l'image reste au-dessus */
+  .photo:is([data-photo="modiste"], [data-photo="piano"]) { background: var(--encre); }
+  .photo:is([data-photo="modiste"], [data-photo="piano"]) img { height: 52%; transform-origin: 50% 0; }
+  .personne text { font-size: 0.6875rem; }
+  .personne.vif text { font-size: 0.8125rem; }
+  .generation { font-size: 0.875rem; }
+  .generation.nous { font-size: 1rem; }
+}
+@media (min-width: 60rem) {
+  .deux-cotes { grid-template-columns: 1fr 1fr; }
+  .cote + .cote { border-top: 0; border-left: 1px solid var(--encre); }
+  .portes { grid-template-columns: repeat(4, 1fr); }
+  .scene { height: calc(100svh - var(--barre) - 2 * var(--e3)); }
+  .portraits figure { flex-basis: 9rem; }
+  .photo[data-photo="boulangerie"]::after, .photo[data-photo="piano"]::after { background: linear-gradient(to right, rgb(17 19 15 / 0.92) 12%, rgb(17 19 15 / 0.6) 40%, transparent 75%); }
+  .photo[data-photo="modiste"]::after { background: linear-gradient(to left, rgb(17 19 15 / 0.92) 12%, rgb(17 19 15 / 0.6) 40%, transparent 75%); }
+}
+@media (prefers-reduced-motion: reduce) { .barre, .chapitres a { transition: none; } }
+
+/* Origines par région : fiches et « D'où viens-tu ? ». Mêmes couleurs que l'éventail de la page Chiffres. */
+:root { --o0: #e30e0f; --o1: #145870; --o2: #c9952b; --o3: #7a4b70; --o4: #5f7d2f; --o5: #6fa8ad; --o6: #d98f74; --o7: #1f2a30; --o8: #a8a22e; --o9: #8a6fb0; --o10: #8f8a72; }
+.barre-origines { display: flex; gap: 2px; height: 1.5rem; }
+.barre-origines i { flex: 0 1 0; min-width: 2px; }
+.liste-origines { margin: var(--e2) 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.liste-origines li { display: grid; grid-template-columns: 0.875rem 1fr auto; gap: var(--e2); align-items: center; padding: var(--e1) 0; border-top: 1px solid var(--filet); }
+.liste-origines li:first-child { border-top: 0; }
+.liste-origines i { width: 0.875rem; height: 0.875rem; }
+.liste-origines b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.barre-origines .vide, .liste-origines .vide { background: repeating-linear-gradient(135deg, var(--encre-douce) 0 1px, transparent 1px 5px); outline: 1px solid var(--encre-douce); outline-offset: -1px; }
+.barre-origines .miettes, .liste-origines .miettes { background: var(--filet); }
+.note-origines { margin-top: var(--e2); color: var(--encre-douce); font-size: 0.875rem; }
+.tes-origines { display: grid; gap: var(--e4) var(--e6); border-bottom: 1px solid var(--encre); scroll-margin-top: var(--barre); }
+.tes-origines > * { min-width: 0; }
+.champ { display: grid; gap: var(--e1); margin-top: var(--e3); }
+.champ label { font-weight: 600; font-size: 0.9375rem; }
+.champ select { width: 100%; max-width: 26rem; min-height: 3rem; padding: 0 var(--e2); border: 1px solid var(--encre); border-radius: 0; background: var(--papier); color: var(--encre); font: 500 1rem var(--texte); text-overflow: ellipsis; }
+#a-completer > p:first-child { margin-top: var(--e4); max-width: 40ch; }
+.tes-origines .barre-origines { height: 3.5rem; }
+.tes-origines .liste-origines { font-size: 1.0625rem; }
+.tes-origines .liste-origines li { padding: var(--e2) 0; }
+@media (min-width: 60rem) { .tes-origines { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } #resultat-origines { padding-top: var(--e2); } }
+
+/* Frères et sœurs, dans les fiches */
+.fratrie { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.fratrie li { padding: var(--e1) 0; border-top: 1px solid var(--filet); }
+.fratrie li:first-child { border-top: 0; }
+.fratrie b { font-weight: 600; }
+.fratrie em { margin-left: var(--e1); font-style: normal; font-size: 0.8125rem; color: var(--encre-douce); }
+.fratrie small { display: block; font-size: 0.8125rem; color: var(--encre-douce); }
+.fratrie-cachee { margin-top: var(--e1); color: var(--encre-douce); font-size: 0.875rem; }
+
+/* Côté choisi : toujours visible en haut, avec le changement à portée de main */
+.toi summary { gap: 0.6rem; font-weight: 400; }
+.toi summary span { overflow: hidden; max-width: 15rem; white-space: nowrap; text-overflow: ellipsis; }
+.toi summary::after { flex: none; margin-left: 0; }
+.toi summary img { flex: none; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+.toi b { font-weight: 700; }
+.toi.inconnu summary { color: var(--terre-cuite); font-weight: 700; }
+.panneau-toi { position: absolute; right: 0; top: 100%; display: grid; gap: var(--e1); width: min(22rem, calc(100vw - 2rem)); padding: var(--e3); background: var(--papier); border: 1px solid var(--encre); }
+.panneau-toi label { font-weight: 600; }
+.panneau-toi select { width: 100%; min-height: 2.75rem; margin-bottom: var(--e2); padding: 0 var(--e1); border: 1px solid var(--encre); border-radius: 0; background: var(--papier); color: var(--encre); font: 500 1rem var(--texte); text-overflow: ellipsis; }
+.lecteur button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 600 1em var(--texte); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.debut :focus-visible { outline-color: var(--papier); }
+@media (max-width: 40rem) {
+  .toi { position: static; flex: 1; min-width: 0; }
+  .toi summary { font-size: 0.875rem; }
+  .panneau-toi { left: 1rem; right: 1rem; width: auto; }
+}
+
+/* Accueil : ta place dans la famille */
+#ta-place { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); max-width: 72rem; margin: var(--e4) auto 0; padding: 0; list-style: none; }
+#ta-place:empty { display: none; }
+#ta-place li { flex: 0 1 7.5rem; min-width: 6rem; }
+#ta-place b, #ta-place span:not(.visage) { display: block; line-height: 1.25; }
+#ta-place b { margin-top: var(--e1); font-size: 0.9375rem; text-wrap: balance; }
+#ta-place span:not(.visage) { color: var(--encre-douce); font-size: 0.9375rem; }
+#ta-place .moi .visage { outline: 3px solid var(--terre-cuite); outline-offset: 3px; }
+#ta-place .moi b { margin-top: 0.6rem; color: var(--terre-cuite); font-size: 1.125rem; }
+.sans-photo { background: var(--survol); }
+.sans-photo svg { display: block; width: 100%; height: 100%; }
+.sans-photo path, .buste { fill: #a9ae9e; }
+
+/* Silhouettes */
+.ombres { fill: var(--encre); }
+.gravure svg.ombres { inset: auto; }
+.ombres .decor { fill: #dfe3d8; }
+.ombres .sol { stroke: var(--encre); stroke-width: 1.5; }
+.ombres .vif { fill: var(--terre-cuite); }
+.ombres text { fill: var(--encre); font: 600 11px var(--titre); }
+
+/* Portraits nommés, et « toi » dans l'arbre */
+.portrait-nomme { position: absolute; }
+.gravure .portrait-nomme img { position: static; display: block; width: 100%; }
+.portrait-nomme p { margin-top: var(--e1); font-size: 1.0625rem; line-height: 1.3; }
+.portraits figcaption small { display: block; color: inherit; font-size: 0.8125rem; }
+.personne .parente { fill: var(--encre-douce); font-size: 0.8125rem; font-weight: 400; }
+.personne.vif .parente { fill: var(--terre-cuite); font-size: 0.875rem; font-weight: 500; }
+.personne .parente.serree { font-size: 0.75rem; }
+.personne.moi text { fill: var(--terre-cuite); font-size: 1.25rem; font-weight: 800; }
+.personne.moi image { opacity: 1; }
+
+/* Photos d’époque en plein écran */
+.photo:is([data-photo="soldat"], [data-photo="depart-sto"], [data-photo="gare-munich"], [data-photo="retour-sto"]) img { filter: grayscale(1); }
+.photo[data-photo="retour-sto"] img { object-position: 50% 60%; }
+
+/* Photo de famille posée sur une image du lieu ou de l’époque */
+.sur-photo { background: var(--encre); }
+.sur-photo .fond, .sur-photo .fond::after { position: absolute; inset: 0; }
+.sur-photo .fond::after { content: ""; background: rgb(17 19 15 / 0.55); }
+.sur-photo .fond img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transform: scale(var(--zoom, 1)); }
+.sur-photo .tirages img { border: 0.5rem solid var(--papier); }
+.sur-photo .tirages p { color: var(--papier); }
+@media (min-width: 60rem) {
+  .photo:is([data-photo="soldat"], [data-photo="gare-munich"])::after { background: linear-gradient(to left, rgb(17 19 15 / 0.92) 12%, rgb(17 19 15 / 0.65) 40%, transparent 75%); }
+  .photo:is([data-photo="depart-sto"], [data-photo="retour-sto"])::after { background: linear-gradient(to right, rgb(17 19 15 / 0.92) 12%, rgb(17 19 15 / 0.65) 40%, transparent 75%); }
+  .sur-photo .fond::after { background: rgb(17 19 15 / 0.72); }
+}
+
+/* Version portfolio */
+.suite-arbre .suites { margin-top: var(--e4); }
+.volet li:last-child { border-top: 1px solid var(--filet); }
+
+/* Petit écran : la barre tient sur une ligne, l’ouverture reste entière */
+@media (max-width: 30rem) { .barre { flex-wrap: nowrap; gap: 0 var(--e2); } }
+
+/* Petit écran : le texte recouvrait les jambes de Rinaldi. Son portrait revient plus loin, en grand. */
+@media (max-width: 59.99rem) { [data-scene="ombres-rinaldi"] .portraits { display: none; } }
+
+/* Petit écran : sans la filiation, la légende (et sa date) reste visible sous la mairie. */
+@media (max-width: 59.99rem) { [data-scene="photo-mairie"] .filiation { display: none; } [data-scene="photo-mairie"] .texte { padding-top: 0; } }
+
+/* Texte réservé aux lecteurs d’écran */
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Liens dans le récit : soulignés en rouge, la couleur du texte reste lisible sur carte comme sur photo */
+.etape .texte a { text-decoration: underline 1.5px var(--terre-cuite); transition: text-decoration-color 0.2s; }
+.etape .texte a:hover { text-decoration-thickness: 3px; }
+.plus { display: grid; gap: var(--e1); margin-top: var(--e3); font-size: 0.9375rem; line-height: 1.35; }
+.plus b, .sources li b { margin-right: var(--e1); font-weight: 600; }
+
+/* Sources */
+.sources .colonnes { display: grid; gap: var(--e5); margin-top: var(--e5); }
+.sources h3 { margin: 0 0 var(--e3); padding-top: var(--e2); border-top: 1px solid var(--encre); font: 500 1.25rem/1.2 var(--titre); }
+.sources ul { display: grid; gap: var(--e3); }
+.sources li { font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+.sources li a { color: inherit; text-decoration: underline 1.5px var(--terre-cuite); text-underline-offset: 0.2em; }
+.sources li a:hover { text-decoration-thickness: 3px; }
+.sources li > span:not([data-pour]) { display: block; color: var(--encre-douce); }
+@media (min-width: 60rem) {
+  .sources .colonnes { grid-template-columns: 1fr 1.6fr 1fr; }
+  .sources .colonnes > :nth-child(2) ul { grid-template-columns: 1fr 1fr; gap: var(--e3) var(--e4); }
+}

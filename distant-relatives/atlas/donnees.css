@@ -1,0 +1,216 @@
+/* Complète style.css pour la page « L'arbre en chiffres ». */
+:root {
+  --r0: #e30e0f; /* Boulonnais */
+  --r1: #145870; /* Cotentin */
+  --r2: #c9952b; /* Paris */
+  --r3: #7a4b70; /* Maine */
+  --r4: #5f7d2f; /* Alsace */
+  --r5: #6fa8ad; /* Vosges */
+  --r6: #d98f74; /* Bresse */
+  --r7: #1f2a30; /* Estrémadure */
+  --r8: #8f8a72; /* ailleurs */
+  --r9: #d3d6cb; /* lieu inconnu */
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+  /* Fond pleine largeur, contenu centré sur 80rem au plus. */
+  padding: var(--e6) max(var(--e3), (100% - 80rem) / 2);
+}
+
+/* Aplats de couleur : chacun redéfinit les variables, le contenu suit. */
+.fond-pre { background: #e6eae0; --filet: #bcc2b2; --encre-douce: #474b41; }
+.fond-mer { background: var(--mer); --filet: #6f99a4; --encre-douce: #1f2f33; }
+
+.fond-terre {
+  --encre: #f7f9f3;
+  --encre-douce: #c9cdbf;
+  --filet: #4a4d45;
+  --depart: #e30e0f;
+  background: #11130f;
+  color: var(--encre);
+}
+
+/* Ouverture */
+.mer { fill: var(--papier); }
+.ouverture { position: relative; }
+#paysage { display: block; width: 100%; height: 13rem; }
+
+.bloc h2 { font: 500 clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem)/1.15 var(--titre); }
+.bloc h3 { margin: 0; font: 600 1rem/1.3 var(--texte); }
+.texte { max-width: 60ch; }
+.bloc h2, .chapeau { text-wrap: balance; }
+.note { max-width: 75ch; font-size: 0.875rem; color: var(--encre-douce); }
+.bloc svg { display: block; width: 100%; }
+
+/* Éventail */
+#eventail path { stroke: var(--papier); }
+#eventail .masque { fill: none; stroke: var(--filet); stroke-width: 1; }
+#eventail .centre { fill: var(--encre); }
+#eventail path { transition: opacity 0.15s; }
+#eventail.filtre path:not(.actif) { opacity: 0.13; }
+#eventail path:hover { opacity: 0.7; }
+
+.cotes-famille {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: var(--e2);
+  font: 500 1rem var(--titre);
+}
+
+.regions { margin-top: var(--e3); }
+.regions li { border-top: 1px solid var(--filet); }
+
+.regions button {
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  gap: var(--e3);
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.regions button:hover, .regions button[aria-pressed="true"] { background: var(--survol); }
+.regions i { width: 1rem; height: 1rem; }
+.regions b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.regions button[aria-pressed="true"] span { font-weight: 600; }
+
+/* Générations */
+.generations { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.generations th { font-weight: 400; text-align: left; }
+.generations thead th { padding-bottom: var(--e2); font-size: 0.875rem; color: var(--encre-douce); }
+.generations td, .generations tbody th { padding: 0.1875rem var(--e3) 0.1875rem 0; font-variant-numeric: tabular-nums; }
+.generations td:last-child { width: 70%; padding-right: 0; }
+
+.jauge { display: grid; grid-template-columns: 1fr 5ch; gap: var(--e2); align-items: center; }
+.jauge > span:first-child { height: 1.125rem; background: linear-gradient(var(--filet), var(--filet)) bottom / 100% 1px no-repeat; }
+.jauge i { display: block; height: 100%; background: var(--encre); }
+.jauge > span:last-child { text-align: right; }
+
+/* Détail replié */
+summary { width: fit-content; min-height: 2.75rem; padding: var(--e2) 0; font-weight: 600; cursor: pointer; }
+summary:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.fond-terre summary:focus-visible { outline-color: var(--encre); }
+details > :not(summary) { margin-top: var(--e3); }
+.ages { display: grid; gap: var(--e4) var(--e5); }
+
+/* 100 points */
+.centaines { display: grid; gap: var(--e5); }
+.centaine { display: grid; grid-template-columns: minmax(0, 15rem) auto; gap: var(--e3) var(--e4); align-items: center; justify-content: start; margin-top: var(--e3); }
+.points { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.centaine i { display: block; aspect-ratio: 1; border: 1.5px solid transparent; border-radius: 50%; }
+.centaine .rang0 { background: #e30e0f; }
+.centaine .rang1 { background: #f4bfae; }
+.centaine .rang2 { background: #8fc0d2; }
+.centaine .rang3 { border-color: #8a8d82; }
+.centaine li { display: flex; gap: var(--e2); align-items: baseline; }
+.centaine li i { flex: none; width: 0.75rem; }
+.centaine li b { min-width: 2ch; font: 500 1.25rem/1.6 var(--titre); text-align: right; }
+.centaine li:first-child b { font-size: 2.5rem; line-height: 1.1; }
+
+/* Chiffres clés */
+.records { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--e4); margin: 0; }
+.records div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: var(--e2); border-top: 1px solid var(--encre); }
+.records dd { margin: 0; font: 500 clamp(2.25rem, 1.6rem + 1.8vw, 3.5rem)/1.05 var(--titre); letter-spacing: -0.03em; white-space: nowrap; }
+.records dt { margin-top: var(--e1); line-height: 1.35; }
+
+/* Vivants en même temps */
+#vivants { height: 20rem; }
+.aire { fill: var(--arrivee); }
+.repere { stroke: var(--encre-douce); stroke-width: 1; }
+.sommet { fill: var(--depart); stroke: var(--papier); stroke-width: 2; }
+
+/* Couples */
+.voisins { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; max-width: 44rem; margin-bottom: var(--e3); }
+.voisins i { aspect-ratio: 1; border: 1.5px solid #7b8074; border-radius: 50%; }
+.voisins .pres { border-color: transparent; background: var(--depart); }
+
+/* Âge au décès */
+#deces { height: 17rem; }
+.fort { fill: var(--depart); }
+.faible { fill: #a9ac9f; }
+
+/* Prénoms */
+.prenoms { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--e4) var(--e4); }
+.prenoms h4 { margin: 0 0 var(--e2); font: 500 1.375rem/1 var(--titre); }
+.barres { display: flex; align-items: flex-end; gap: 2px; height: 8rem; border-bottom: 1px solid var(--encre); }
+.barres span { position: relative; flex: 1; background: var(--encre-douce); }
+.barres .pic { background: var(--depart); }
+
+.barres .pic b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bornes { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--encre-douce); }
+
+/* Saisons */
+.saisons { display: grid; gap: var(--e4) var(--e5); }
+.saisons svg { height: 17rem; margin-top: var(--e2); }
+.plus { fill: var(--depart); }
+.moins { fill: var(--arrivee); }
+.axe { stroke: var(--encre); stroke-width: 1; }
+.bloc svg .extreme { fill: var(--encre); font-weight: 600; }
+
+/* Âges */
+#mariage { height: 17rem; margin-top: var(--e2); }
+#vies { height: 22rem; margin-top: var(--e2); }
+.bloc svg text { fill: var(--encre-douce); font: 0.8125rem var(--texte); }
+.grille { stroke: var(--filet); stroke-width: 1; }
+.femmes { fill: var(--depart); stroke: var(--depart); }
+.hommes { fill: var(--papier); stroke: var(--arrivee); }
+.point { stroke-width: 2.5; }
+.etendue { stroke-width: 2.5; }
+.vie { fill: var(--encre); fill-opacity: 0.34; }
+.ligne-mediane { fill: none; stroke: var(--depart); stroke-width: 3; }
+.bloc svg .valeur-mediane { fill: var(--depart); font-weight: 600; stroke: var(--papier); stroke-width: 4; paint-order: stroke; }
+
+.cle { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.35rem; border: 2.5px solid; border-radius: 50%; vertical-align: -1px; }
+.cle-f { border-color: var(--depart); background: var(--depart); }
+.cle-m { margin-left: var(--e2); border-color: var(--arrivee); }
+
+@media (min-width: 60rem) {
+  #paysage { height: 27rem; }
+  .ouverture .titre { position: absolute; top: var(--e4); left: max(var(--e3), (100% - 80rem) / 2); width: 25rem; padding: var(--e4); border-radius: 0; }
+  .bloc { gap: var(--e4) var(--e5); }
+  .eventail { grid-template-columns: 21rem minmax(0, 1fr); }
+  .eventail figure { max-width: 52rem; }
+  .prenoms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .saisons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ages { grid-template-columns: 2fr 3fr; }
+  .centaines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #deces { height: 24rem; }
+  #mariage { height: 22rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #eventail path { transition: none; }
+}
+
+#paysage .fleuves { stroke-width: 7; }
+.pied { max-width: none; padding-inline: max(var(--e3), (100% - 80rem) / 2); }
+.pied p { max-width: 75ch; }
+.bloc h2 + p { margin-top: var(--e2); }

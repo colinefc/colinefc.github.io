@@ -1,0 +1,43 @@
+/* Complète style.css pour la page « Naissances ». */
+.temps .vues { flex-wrap: nowrap; }
+
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e1); }
+.themes button {
+  min-height: 2.75rem;
+  padding: 0 var(--e1);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--encre-douce);
+  font: 0.875rem var(--texte);
+  cursor: pointer;
+}
+.themes button:hover { background: var(--survol); color: var(--encre); }
+.themes button[aria-pressed="true"] { background: var(--encre); color: var(--papier); font-weight: 600; }
+
+.choix { display: flex; gap: var(--e3); align-items: center; margin-top: var(--e2); font-size: 0.9375rem; }
+.choix[hidden] { display: none; }
+.choix select {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0 var(--e2);
+  border: 1px solid var(--encre-douce);
+  border-radius: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+}
+
+.cles { display: grid; gap: var(--e1); margin-top: var(--e3); font-size: 0.875rem; }
+.cles li { display: flex; gap: var(--e2); align-items: center; }
+.cles i { flex: none; width: 1rem; height: 1rem; border: 1.5px solid var(--encre); border-radius: 50%; }
+.note { margin-top: var(--e2); font-size: 0.8125rem; line-height: 1.4; color: var(--encre-douce); }
+
+.contour { fill: var(--papier); stroke: var(--encre); stroke-width: 1.5; }
+.anneau { fill: none; stroke: var(--encre); stroke-width: 1.5; pointer-events: none; }
+.symbole { cursor: pointer; }
+.symbole.actif .anneau { stroke-width: 4; }
+
+@media (min-width: 60rem) {
+  .temps { grid-template-columns: 1fr; }
+}

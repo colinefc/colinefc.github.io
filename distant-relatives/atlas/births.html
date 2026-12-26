@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Where they were born</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="naissances.css">
+</head>
+<body>
+  <div class="scene">
+  <header class="panneau titre">
+    <nav class="pages" aria-label="Pages">
+      <a href="../../project-distant-relatives.html">Project</a>
+      <a href="../index.html">Story</a>
+      <a href="lives.html">Lives</a>
+      <a href="births.html" aria-current="page">Births</a>
+      <a href="numbers.html">Numbers</a>
+    </nav>
+    <h1>Where they were born</h1>
+    <p class="chapeau"><span id="total"></span></p>
+  </header>
+
+  <main>
+    <div class="cadre" id="cadre">
+      <svg id="fond" aria-hidden="true"></svg>
+      <svg id="carte" role="img" aria-label="Map of births. The main places are listed on the page."></svg>
+    </div>
+
+    <section class="panneau temps" aria-label="Area and period">
+      <div class="vues" role="group" aria-label="Area shown" id="vues"></div>
+      <div class="vues" role="group" aria-label="Period" id="epoques"></div>
+      <p class="detail" id="detail" aria-live="polite"></p>
+    </section>
+
+    <aside class="panneau marge">
+      <section aria-labelledby="t-themes">
+        <h2 id="t-themes">What to show?</h2>
+        <div class="themes" role="group" aria-labelledby="t-themes" id="themes"></div>
+        <label class="choix" id="choix-prenom" hidden>First name <select id="prenom"></select></label>
+        <ul class="cles" id="cles"></ul>
+        <p class="note" id="note"></p>
+      </section>
+      <section aria-labelledby="t-lieux">
+        <h2 id="t-lieux"></h2>
+        <ol id="lieux" class="courants"></ol>
+        <p id="vide" class="vide" hidden>Nothing to show here. Try another period or area.</p>
+      </section>
+    </aside>
+  </main>
+  </div>
+
+  <footer class="pied">
+    <p>My family: the tree I keep on Geneanet, civil records, parish registers, and trees by other genealogists. I haven’t seen every original document they rely on, so there may be mistakes. <a href="../index.html#sources">All the sources of the story</a></p>
+    <p data-anonyme>Anonymous version: from 1850 onwards, places are widened to the department and birth years rounded to the decade.</p>
+    <p>A birth is counted if its place and year, even approximate, are known; if not, the baptism is used. Nearby places are grouped on screen: zoom in on an area to separate them. People who may be alive or were born after 1925 are left out.</p>
+    <p>Places: <a href="https://www.geonames.org/">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>. Coastlines and rivers: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Photo of the sea: <a href="https://commons.wikimedia.org/wiki/File:Blue_ocean_surface_(Unsplash).jpg">Lionello DelPiccolo</a>, CC0.</p>
+  </footer>
+
+  <script src="data/flux.js"></script>
+  <script src="data/naissances.js"></script>
+  <script src="commun.js"></script>
+  <script src="naissances.js"></script>
+</body>
+</html>

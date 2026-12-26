@@ -19,3 +19,6 @@ presentation/taolenn/frames/
 # Galerie : originaux lourds ignorés, seules les versions web (img/gallery/web/) sont versionnées
 /img/gallery/*
 !/img/gallery/web/
+
+# Dossiers de production de SAE : sur le disque, pas en ligne
+/R306_R308_*.pdf

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The tree in numbers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="donnees.css">
+</head>
+<body>
+  <header class="barre">
+    <nav class="pages" aria-label="Pages">
+      <a href="../../project-distant-relatives.html">Project</a>
+      <a href="../index.html">Story</a>
+      <a href="lives.html">Lives</a>
+      <a href="births.html">Births</a>
+      <a href="numbers.html" aria-current="page">Numbers</a>
+    </nav>
+  </header>
+  <section class="debut">
+    <img src="../images/fond-doubs.webp" alt="">
+    <h1>The tree <em>in numbers</em></h1>
+    <p class="chapeau"><span id="total"></span> ancestors found so far, by region, first name and age.</p>
+  </section>
+
+  <main>
+    <section class="bloc" aria-labelledby="t-records">
+      <h2 id="t-records">In short</h2>
+      <dl class="records" id="records"></dl>
+    </section>
+
+    <section class="bloc eventail" aria-labelledby="t-eventail">
+      <div class="texte">
+        <h2 id="t-eventail">Every branch has its region</h2>
+        <p>The tree starts at the centre. Each ring goes back one generation, up to the tenth: one cell per ancestor, coloured by place of birth or, failing that, of death.</p>
+        <ul class="regions" id="regions"></ul>
+      </div>
+      <figure>
+        <svg id="eventail" role="img" aria-label="Fan of ten generations of ancestors. The breakdown by region is given in the list next to it."></svg>
+        <div class="cotes-famille" aria-hidden="true"><span>Father’s side</span><span>Mother’s side</span></div>
+        <figcaption class="detail" id="detail-eventail" aria-live="polite"></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc trous fond-pre" aria-labelledby="t-trous">
+      <div class="texte">
+        <h2 id="t-trous">The further back, the more gaps in the tree</h2>
+        <p id="texte-trous"></p>
+      </div>
+      <details>
+        <summary>See the ten generations</summary>
+        <table class="generations">
+          <caption class="lecteur">Known ancestors per generation</caption>
+          <thead><tr><th scope="col">Generation</th><th scope="col">Known</th><th scope="col">Share of the possible total</th></tr></thead>
+          <tbody id="generations"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="bloc" aria-labelledby="t-vivants">
+      <div class="texte">
+        <h2 id="t-vivants">How many were alive at the same time?</h2>
+        <p id="texte-vivants"></p>
+      </div>
+      <figure>
+        <svg id="vivants" role="img"></svg>
+        <figcaption class="note">Direct ancestors alive, every ten years. Only those with known birth and death dates are counted: there were really more of them, especially before 1650, when records are missing. Read more: <a href="https://en.wikipedia.org/wiki/Battle_of_Marignano">Marignano</a>, <a href="https://en.wikipedia.org/wiki/Louis_XIV">Louis XIV</a>, <a href="https://en.wikipedia.org/wiki/French_Revolution">the French Revolution</a>, <a href="https://en.wikipedia.org/wiki/World_War_I">the First World War</a>.</figcaption>
+      </figure>
+    </section>
+
+    <figure class="bande">
+      <img src="../images/boulangerie.jpg" alt="A bakery front, with a woman in an apron on the doorstep." loading="lazy" style="object-position: 50% 78%">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Boulangerie,_28_rue_des_Blancs-Manteaux,_4%C3%A8me_arrondissement,_Paris,_PH5897.jpg">A bakery in Paris, 1910</a>. Photo by Eugène Atget</figcaption>
+    </figure>
+    <section class="bloc fond-terre" aria-labelledby="t-prenoms">
+      <div class="texte">
+        <h2 id="t-prenoms">One woman in two is called Marie</h2>
+        <p>Out of 100 people in the tree born between 1700 and 1799, how many have the most common names.</p>
+      </div>
+      <div class="centaines">
+        <figure><h3>100 women</h3><div class="centaine" id="cent-F"></div></figure>
+        <figure><h3>100 men</h3><div class="centaine" id="cent-M"></div></figure>
+      </div>
+      <details>
+        <summary>See every name from 1600 to 1900</summary>
+        <h3>Women</h3>
+        <ul class="prenoms" id="prenoms-F"></ul>
+        <h3>Men</h3>
+        <ul class="prenoms" id="prenoms-M"></ul>
+        <p class="note">Share of the people born in each half-century, first given name only: a Marie-Jeanne counts as Marie. Only names carried by at least <span id="porteurs">20</span> people are shown. After 1800, the bars are based on fewer people.</p>
+      </details>
+    </section>
+
+    <section class="bloc fond-pre" aria-labelledby="t-couples">
+      <div class="texte">
+        <h2 id="t-couples">They married someone from nearby</h2>
+        <p id="texte-couples"></p>
+      </div>
+      <figure>
+        <div class="voisins" id="voisins" aria-hidden="true"></div>
+        <figcaption class="note" id="note-couples"></figcaption>
+      </figure>
+    </section>
+
+    <figure class="bande">
+      <img src="../images/mine.jpg" alt="The brick buildings of a coal mine." loading="lazy" style="object-position: 42% 60%">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Rouvroy_-_Fosse_n%C2%B0_2_des_mines_de_Drocourt_(A).jpg">The Drocourt mine, around 1900</a></figcaption>
+    </figure>
+    <section class="bloc" aria-labelledby="t-ages">
+      <div class="texte">
+        <h2 id="t-ages">Nearly half died between 60 and 80</h2>
+        <p><span id="texte-ages"></span> That is more than average for their time, and it makes sense: to be in my tree, you almost always had to live long enough to have children.</p>
+      </div>
+      <figure>
+        <svg id="deces" role="img"></svg>
+        <figcaption class="note">1 dot = 1 person born between 1600 and 1899, sorted by age at death.</figcaption>
+      </figure>
+      <details>
+        <summary>See age at marriage and change over time</summary>
+        <div class="ages">
+          <figure>
+            <h3>Age at first known marriage</h3>
+            <svg id="mariage" role="img"></svg>
+            <figcaption class="note"><span class="cle cle-f"></span>Women <span class="cle cle-m"></span>Men. The dot marks the median age, the line the middle half of the people.</figcaption>
+          </figure>
+          <figure>
+            <h3>Age at death, by year of birth</h3>
+            <svg id="vies" role="img"></svg>
+            <figcaption class="note">One dot per person. The line follows the median age, per half-century; after 1800, it is based on far fewer people.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <section class="bloc fond-mer" id="saisons" aria-labelledby="t-saisons" hidden>
+      <div class="texte">
+        <h2 id="t-saisons">Weddings follow the Church calendar</h2>
+        <p id="texte-saisons"></p>
+      </div>
+      <details>
+        <summary>See weddings, births and deaths month by month</summary>
+        <div class="saisons">
+          <figure><h3>Weddings</h3><svg id="s-mariage" role="img"></svg></figure>
+          <figure><h3>Births</h3><svg id="s-naissance" role="img"></svg></figure>
+          <figure><h3>Deaths</h3><svg id="s-deces" role="img"></svg></figure>
+        </div>
+        <p class="note">Difference from a perfectly even year, adjusted for the length of each month. All three charts use the same scale. <a href="https://en.wikipedia.org/wiki/Lent">Lent</a> falls between February and April, <a href="https://en.wikipedia.org/wiki/Advent">Advent</a> in December: in principle, the Church held no weddings then. The dip in August is probably due to the harvest. <span id="effectifs"></span></p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>My family: the tree I keep on Geneanet, civil records, parish registers, and trees by other genealogists. I haven’t seen every original document they rely on, so there may be mistakes. <a href="../index.html#sources">All the sources of the story</a></p>
+    <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Carte_postale_Noironte_1910.jpg">Noironte, a village in the Doubs, 1910</a>, old postcard. <a href="https://commons.wikimedia.org/wiki/File:Boulangerie,_28_rue_des_Blancs-Manteaux,_4%C3%A8me_arrondissement,_Paris,_PH5897.jpg">Bakery at 28 rue des Blancs-Manteaux, Paris, 1910</a>, Eugène Atget, Musée Carnavalet. <a href="https://commons.wikimedia.org/wiki/File:Rouvroy_-_Fosse_n%C2%B0_2_des_mines_de_Drocourt_(A).jpg">Pit no. 2 of the Drocourt mines, around 1900</a>, old postcard. All from Wikimedia Commons, public domain or CC0. They do not show my family. Star: my own drawing.</p>
+    <p>Names and ages are based on exact dates only. People who may be alive are counted in the fan, never described. The same person can fill several cells when two branches meet.</p>
+  </footer>
+
+  <script src="data/stats.js"></script>
+  <script src="commun.js"></script>
+  <script src="donnees.js"></script>
+</body>
+</html>

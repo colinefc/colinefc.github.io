@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distant Relatives, a family history on a map — Coline Fernandez-Curiel</title>
+  <meta name="description" content="Distant Relatives: my family tree told on a map you scroll through. An ongoing genealogy project. Illustration, cartography and data storytelling, from a coal village in northern France to the mines of Kansas.">
+  <link rel="canonical" href="https://colinefc.github.io/project-distant-relatives.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Aperçu quand le lien est partagé (Open Graph) : adresses complètes obligatoires, image 1122 × 590 ici -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://colinefc.github.io/project-distant-relatives.html">
+  <meta property="og:title" content="Distant Relatives, a family history on a map — Coline Fernandez-Curiel">
+  <meta property="og:description" content="Distant Relatives: my family tree told on a map you scroll through. An ongoing genealogy project. Illustration, cartography and data storytelling, from a coal village in northern France to the mines of Kansas.">
+  <meta property="og:image" content="https://colinefc.github.io/img/og/distant-relatives.jpg">
+  <meta property="og:image:width" content="1122">
+  <meta property="og:image:height" content="590">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css?v=57">
+  <script src="js/main.js?v=17" defer></script>
+  <script src="js/lightbox.js?v=12" defer></script>
+  <script src="js/encre.js?v=13" defer></script>
+</head>
+<!-- theme-famille : papier, encre et rouge du récit, voir css/style.css -->
+<body class="theme-famille">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HERO : les dessins de Coline posés sur une ligne de sol, titre dessous.
+       Les dessins viennent du dossier du site (distant-relatives/) : un seul fichier par dessin ========== -->
+  <header class="case-hero">
+    <!-- Retour à la page précédente (js/main.js §6) ; sans JS ou en arrivant d'ailleurs : la page Projects -->
+    <a class="retour" href="projects.html" data-retour>
+      <svg class="retour__fleche" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>
+      <span class="retour__label">Back</span>
+    </a>
+    <!-- Même nav que l'accueil : à garder synchronisée si tu la modifies -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav__group nav__group--start">
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="projects.html">Projects</a>
+      </div>
+      <a class="logo" href="index.html" aria-label="Coline Fernandez-Curiel, home">
+        <svg class="logo__svg" viewBox="0 0 767 1025" aria-hidden="true" focusable="false">
+          <use class="logo__corps" href="img/logo.svg#corps"/>
+          <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+          <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
+        </svg>
+      </a>
+      <div class="nav__group">
+        <a class="nav__link" href="gallery.html">Gallery</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="case-hero__frame">
+      <div class="case-hero__media famille-ligne" role="img" aria-label="Five ink drawings standing on a line: a girl with a red suitcase, a young miner with a red pickaxe, a soldier with a red rifle, a woman raising her fist and a child carrying a red flag">
+          <img src="distant-relatives/images/dessins/josephine-15ans.webp" alt="" width="547" height="900" style="--l: 547">
+          <img src="distant-relatives/images/dessins/rinaldi-mineur.webp" alt="" width="336" height="900" style="--l: 336">
+          <img src="distant-relatives/images/dessins/rinaldi-soldat.webp" alt="" width="405" height="900" style="--l: 405">
+          <img src="distant-relatives/images/dessins/josephine-manif.webp" alt="" width="348" height="900" style="--l: 348">
+          <img src="distant-relatives/images/dessins/june-10ans.webp" alt="" width="529" height="900" style="--l: 529">
+      </div>
+    </div>
+
+    <div class="case-hero__bas">
+      <h1 class="case-hero__title">Distant Relatives</h1>
+      <ul class="case-hero__infos" role="list" aria-label="Tools and year">
+        <li>Procreate</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>2026, ongoing</li>
+      </ul>
+    </div>
+  </header>
+
+  <!--
+    Le récit complet est dans distant-relatives/ (dossier autonome, noindex), copié depuis ~/Projets/carte-migrations/portfolio.
+    Pas de portrait de famille ni de nom sur cette page : elle est référencée par les moteurs de recherche.
+  -->
+  <main id="main" class="case">
+    <p class="case-intro">I have a huge passion for genealogy: I can spend hours tracking down one birth certificate. This project turns my family tree into a story you scroll through on a map, with one side for my father’s family and one for my mother’s. It opens with a girl of 15 leaving a coal village in northern France for the mines of Kansas: my grandfather’s grandmother.</p>
+    <p class="case-intro">It is a work in progress: the story grows with every new record and every memory my family shares. This is the public version. My family has its own, private and much more personal, which I update regularly.</p>
+
+    <!-- ========== LA CARTE ========== -->
+    <section class="case-row case-row--film" aria-labelledby="map-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="map-title">The map</h2>
+        <p>Scrolling moves the journey forward, scrolling back rewinds it. Ships and trains follow the main lines of the time. When I haven’t found the ticket, the map says “likely route”.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/distant-relatives/famille-ocean.webp" alt="Map of the North Atlantic with blue sea and off-white land. A red dashed line leaves Le Havre and heads for New York, above a short text titled Eleven days at sea" width="1122" height="655" loading="lazy">
+        <figcaption><span class="work__title">Eleven days at sea</span><span class="work__desc">Le Havre to New York, 1912</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ========== LES DESSINS ========== -->
+    <section class="case-row case-row--inverse" aria-labelledby="drawings-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title" id="drawings-title">The drawings</h2>
+        <p>Some turning points have no photo, so I drew them. Black ink on off-white paper, with red kept for one object: a suitcase, a pickaxe, a rifle, a flag.</p>
+        <p>The same red marks the routes and the links, so the eye always knows what to follow.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/distant-relatives/famille-dessins.webp" alt="Page of the story with two ink drawings of the same boy: a miner at 15 holding a red pickaxe, and a soldier at 26 with a red rifle" width="1122" height="702" loading="lazy">
+        <figcaption><span class="work__title">Miner at 15, soldier at 26</span><span class="work__desc">Two drawings, one life</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ========== LES ARCHIVES ========== -->
+    <section class="case-row" aria-labelledby="archives-title">
+      <div class="case-row__text">
+        <h2 class="case-row__title case-row__title--droite" id="archives-title">The archives</h2>
+        <p>The facts come from civil records, my grandfather’s written memories and stories told at home. Period photos set the scene, each with its place, date and author.</p>
+        <p>Links lead to the articles and films behind each event, and a last chapter lists all the sources. Doubtful facts are presented as such.</p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/distant-relatives/famille-archives.webp" alt="Full-screen black and white photo of displaced people with bundles climbing into a truck in 1945, with a short text titled Sending everyone home" width="1122" height="702" loading="lazy">
+        <figcaption><span class="work__title">Sending everyone home</span><span class="work__desc">Hamburg, 1945. British Army photo, public domain</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ========== LES CARTES INTERACTIVES (captures, et liens vers les vraies cartes, version anonyme) ========== -->
+    <section class="case-row case-row--film" aria-labelledby="atlas-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="atlas-title">The atlas</h2>
+        <p>Beyond the story, two interactive maps open up the whole tree: where people were born, and what they did for a living.</p>
+        <p>Filters by branch, period, region or trade redraw the map. Click a dot to read about a life. This public version has no names.</p>
+        <p class="famille-liens"><a class="pill pill--dark" href="distant-relatives/atlas/lives.html">Explore the trades <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a> <a class="pill pill--dark" href="distant-relatives/atlas/births.html">Explore the births <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
+      </div>
+      <ul class="famille-cartes" role="list" data-lightbox-group>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-carte-metiers.webp" alt="Map of France where each ancestor is a coloured dot, grouped by region. Side panels list five families of trades and the most common ones, led by ploughmen" width="1122" height="702" loading="lazy">
+            <figcaption><span class="work__title">One dot, one trade</span><span class="work__desc">635 ancestors whose job is known</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-carte-naissances.webp" alt="Map of France with circles sized by number of births, each split like a pie chart between four grandparents" width="1122" height="702" loading="lazy">
+            <figcaption><span class="work__title">Where they were born</span><span class="work__desc">Each circle is shared between my four grandparents</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== LES CHIFFRES ========== -->
+    <section class="case-row case-row--film" aria-labelledby="data-title">
+      <div class="case-row__text case-row__text--titre-bas">
+        <h2 class="case-row__title" id="data-title">The numbers</h2>
+        <p>4,460 ancestors in 1,153 towns and villages. A Python script reads the tree, anonymises the living and prepares the data. The charts are drawn in SVG and JavaScript, without a library.</p>
+        <p>In this fan, each ring is a generation and each colour a region. The gaps show what I still have to find.</p>
+        <p class="famille-liens"><a class="pill pill--dark" href="distant-relatives/atlas/numbers.html">Explore the charts <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>
+      </div>
+      <figure class="case-row__visual work">
+        <img src="img/projects/distant-relatives/famille-eventail.webp" alt="Fan chart of ten generations around a black dot, coloured by region: red for Artois and Flanders, gold for Paris, blue for the Cotentin. The outer rings have many gaps" width="1122" height="702" loading="lazy">
+        <figcaption><span class="work__title">Every branch has its region</span><span class="work__desc">Ten generations, one cell per ancestor</span></figcaption>
+      </figure>
+    </section>
+    <ul class="famille-graphiques" role="list" data-lightbox-group>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-vivants.webp" alt="Area chart of ancestors alive at the same time from 1500 to 1900, peaking at 535 in 1690" width="1122" height="499" loading="lazy">
+            <figcaption><span class="work__title">Alive at the same time</span><span class="work__desc">At least 535 of my ancestors in 1690</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-prenoms.webp" alt="Two grids of one hundred dots on black: 49 women in 100 are called Marie, 28 men in 100 are called Jean" width="1122" height="499" loading="lazy">
+            <figcaption><span class="work__title">One woman in two is called Marie</span><span class="work__desc">First names out of 100, 1700 to 1799</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-ages.webp" alt="Histogram made of dots showing age at death, with the 60 to 79 columns in red" width="1122" height="499" loading="lazy">
+            <figcaption><span class="work__title">Age at death</span><span class="work__desc">One dot per person, born 1600 to 1899</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="work">
+            <img src="img/projects/distant-relatives/famille-points.webp" alt="Map of France covered with grey dots, dense in the north, Normandy and around Paris, titled One dot, one birth" width="1122" height="499" loading="lazy">
+            <figcaption><span class="work__title">One dot, one birth</span><span class="work__desc">The last chapter of the public story</span></figcaption>
+          </figure>
+        </li>
+    </ul>
+
+    <!-- ========== LIENS ========== -->
+    <div class="case-liens">
+      <a class="pill pill--dark" href="distant-relatives/index.html?side=father">My father’s side: The Ones Who Left <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      <a class="pill pill--dark" href="distant-relatives/index.html?side=mother">My mother’s side: The Ones Who Stayed <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER (zone du curseur encre) ========== -->
+  <footer class="footer" id="contact">
+    <div class="media footer__media" data-ph="Footer — 2400 × 1200">
+      <img src="img/footer-route.webp" alt="" width="1920" height="1280" loading="lazy">
+    </div>
+    <div class="footer__top">
+      <div class="footer__contact">
+        <p class="footer__mot" aria-hidden="true">Contact</p>
+        <h2 class="footer__title">Interested in collaborating on something?<br>I'd love to hear from you!</h2>
+        <p class="footer__dispo">Available for an internship, 5 April – 18&nbsp;June&nbsp;2027, Singapore</p>
+        <ul class="footer__links" role="list">
+          <li><a href="mailto:fernandezcoline64@gmail.com"><span aria-hidden="true">→</span> fernandezcoline64@gmail.com</a></li>
+     <li><a href="https://www.linkedin.com/in/colinefc"><span aria-hidden="true">→</span> LinkedIn</a></li>
+     <li><a href="cv/coline-fernandez-curiel-cv.png"><span aria-hidden="true">→</span> My CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__pills">
+        <a class="pill" href="projects.html">See more projects <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+        <a class="pill" href="gallery.html">See the gallery <svg class="pill__ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__logo" aria-hidden="true">
+      <svg class="logo__svg" viewBox="0 0 767 1025" focusable="false">
+        <use class="logo__corps" href="img/logo.svg#corps"/>
+        <use class="logo__etoile logo__etoile--haut" href="img/logo.svg#etoile-haut"/>
+        <use class="logo__etoile logo__etoile--bas" href="img/logo.svg#etoile-bas"/>
+      </svg>
+    </div>
+
+    <p class="footer__copy">2026 — Coline Fernandez-Curiel</p>
+  </footer>
+</body>
+</html>

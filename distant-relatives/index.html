@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="An illustrated scroll story about my family: from the coal mines of northern France to Kansas, and from Spain to Paris.">
+  <title>Distant Relatives: my family, on a map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="recit-famille">
+  <header class="barre">
+    <nav class="pages" aria-label="Side of the family">
+      <a href="index.html?side=father" data-cote="paternel">Father’s side</a>
+      <a href="index.html?side=mother" data-cote="maternel">Mother’s side</a>
+    </nav>
+    <details class="volet"><summary>Chapters</summary><ol><li><a href="#debut">Back to the start</a></li><li data-pour="paternel"><a href="#josephine">Joséphine</a></li><li data-pour="paternel"><a href="#june">June</a></li><li data-pour="paternel"><a href="#fidel">Fidel and Felisa</a></li><li data-pour="paternel"><a href="#jean">Jean’s side</a></li><li data-pour="paternel"><a href="#yvonne">Yvonne’s side</a></li><li data-pour="paternel"><a href="#retour">Back by accident</a></li><li data-pour="maternel"><a href="#marie-adele">Three women, three trades</a></li><li data-pour="maternel"><a href="#georges">Georges, from Alsace</a></li><li data-pour="maternel"><a href="#victorine">Victorine and Aimable</a></li><li data-pour="maternel"><a href="#marcelle">Hélène and Marcelle</a></li><li data-pour="maternel"><a href="#grands-parents">My grandparents</a></li><li><a href="#racines">And before them?</a></li><li><a href="#sources">Sources</a></li></ol></details>
+  </header>
+  <section class="debut" id="debut">
+    <img src="images/champ.jpg" alt="">
+    <h1><span data-pour="paternel">The Ones <em>Who Left</em></span><span data-pour="maternel">The Ones <em>Who Stayed</em></span></h1>
+    <p id="chapeau-recit"><span data-pour="paternel">The story of my father’s family, told on a map.</span><span data-pour="maternel">The story of my mother’s family, told on a map.</span> Scroll to move forward, scroll back up to rewind.</p>
+  </section>
+  <main>
+    <div class="recit">
+      <div class="scene-fixe">
+        <div class="ocean" aria-hidden="true"></div>
+        <canvas id="toile" aria-hidden="true"></canvas>
+        <div class="voile" aria-hidden="true"></div>
+        <div id="dessin" role="img" aria-label="Engraved portrait of Joséphine."></div>
+        <figure class="photo" data-photo="mine"><img src="images/mine.jpg" alt="The brick buildings of a coal mine."><figcaption>The Drocourt mine, around 1900</figcaption></figure>
+        <figure class="photo" data-photo="newyork"><img src="images/new-york.jpg" alt="Travellers with their bundles, facing the New York skyline."><figcaption>Arriving in New York, October 1912</figcaption></figure>
+        <figure class="photo" data-photo="minekansas"><img src="images/mine-kansas.jpg" alt="A railway track in front of a coal mine."><figcaption>A mine in Kansas, 1918</figcaption></figure>
+        <figure class="photo" data-photo="paris"><img src="images/paris.jpg" alt="A narrow cobbled street with a hairdresser’s on the corner."><figcaption>Paris, 1926. Photo by Eugène Atget</figcaption></figure>
+        <figure class="photo" data-photo="boulangerie"><img src="images/boulangerie.jpg" alt="A bakery front, with a woman in an apron on the doorstep."><figcaption>A bakery in Paris, 1910. Photo by Eugène Atget</figcaption></figure>
+        <figure class="photo" data-photo="piano"><img src="images/piano.jpg" alt="Two young girls at a piano."><figcaption>Painting by Auguste Renoir, 1892</figcaption></figure>
+        <figure class="photo" data-photo="modiste"><img src="images/modiste.jpg" alt="A milliner sitting among her hats."><figcaption>Painting by Edgar Degas, 1879–1886</figcaption></figure>
+        <figure class="photo" data-photo="soldat"><img src="images/fond-terrasse.webp" alt="German soldiers sitting outside a café among passers-by."><figcaption>Paris, 1941. Photo by Langhaus, Bundesarchiv</figcaption></figure>
+        <figure class="photo" data-photo="depart-sto"><img src="images/fond-depart.webp" alt="A crowd on a station platform; passengers lean out of the train windows."><figcaption>French workers leaving Paris for Germany, May 1943. Bundesarchiv</figcaption></figure>
+        <figure class="photo" data-photo="gare-munich"><img src="images/fond-munich.webp" alt="Twisted rails and burnt-out carriages in front of the ruined halls of a station."><figcaption>Munich station, 1945</figcaption></figure>
+        <figure class="photo" data-photo="retour-sto"><img src="images/fond-retour.webp" alt="Men and women carrying suitcases wait beside trucks."><figcaption>Displaced people in Hamburg, May 1945. British Army photo</figcaption></figure>
+        <figure class="photo" data-photo="ble"><img src="images/ble.jpg" alt="Tall golden grass flattened by the wind."><figcaption>Photo by Alexandra Seinet</figcaption></figure>
+        <ol class="annees" aria-hidden="true"></ol>
+      </div>
+      <div class="etapes">
+        <section class="etape gauche" data-scene="arbre-p" data-pour="paternel">
+          <div class="texte">
+            <h3>My father’s <em>parents</em></h3>
+            <p>They are in red. Just below come my father and his brothers, then us. The higher you go, the further back in time. This tree returns at every chapter, with the person I’m talking about in red.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-josephine" data-pour="paternel" id="josephine">
+          <div class="texte">
+            <h2>Joséphine</h2>
+            <p>We start with her: my grandfather’s grandmother. She crossed the Atlantic twice.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="portrait" data-pour="paternel">
+          <div class="texte">
+            <h3>Her portrait</h3>
+            <p>Joséphine is born in 1896 and dies in 1968. In between, she changes countries twice and marries three times.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="voyage0" data-pour="paternel" data-an="1896">
+          <div class="texte">
+            <h3>Coal <em>country</em></h3>
+            <p>She is born in <a href="https://en.wikipedia.org/wiki/Drocourt,_Pas-de-Calais" target="_blank" rel="noopener">Drocourt<span class="lecteur"> (new tab)</span></a>, a village in the far north of France. Almost everyone there works for the mine, <a href="https://en.wikipedia.org/wiki/Nord-Pas_de_Calais_Mining_Basin" target="_blank" rel="noopener">digging the coal<span class="lecteur"> (new tab)</span></a> that heats people’s homes.</p>
+          </div>
+        </section>
+        <section class="etape gauche clair" data-scene="mine" data-pour="paternel" data-an="1901">
+          <div class="texte">
+            <h3>At four, <em>she loses her father</em></h3>
+            <p>He was a miner. He dies at 40, and her mother, Marie Louise, marries Benjamin. A few years later, two of Joséphine’s older sisters are living in Kansas. There are mines there too.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://fresques.ina.fr/memoires-de-mines/fiche-media/Mineur00385/galibots-dans-les-annees-20.html" target="_blank" rel="noopener">A miner remembers starting work as a boy<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="ombres-quai" data-pour="paternel">
+          <div class="texte">
+            <h3>Four tickets <em>to America</em></h3>
+            <p>Joséphine is 15. She leaves with her mother Marie Louise, her stepfather Benjamin and her half-brother. Her brothers Henri, Louis and Désiré already work in <a href="https://en.wikipedia.org/wiki/Mulberry,_Kansas" target="_blank" rel="noopener">Mulberry, Kansas<span class="lecteur"> (new tab)</span></a>, and they pay for the trip. Their only address: P.O. Box 95.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://www.kansashistory.gov/p/former-mining-communities-of-the-cherokee-crawford-coal-field/13222" target="_blank" rel="noopener">Former mining communities of the Cherokee-Crawford coal field<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="depart" data-pour="paternel" data-an="1912">
+          <div class="texte">
+            <h3>From the mines <em>to the sea</em></h3>
+            <p>In 1912 the family lives in <a href="https://en.wikipedia.org/wiki/Grenay,_Pas-de-Calais" target="_blank" rel="noopener">Grenay<span class="lecteur"> (new tab)</span></a>, a mining town near Lens. To catch the ship, they first have to cross Picardy and Normandy, all the way to Le Havre.</p>
+          </div>
+        </section>
+        <section class="etape centre" data-scene="ocean" data-pour="paternel">
+          <div class="texte">
+            <h3><em>Eleven days</em> at sea</h3>
+            <p>The ship is called <a href="https://en.wikipedia.org/wiki/SS_Niagara" target="_blank" rel="noopener">the Niagara<span class="lecteur"> (new tab)</span></a>. It leaves Le Havre on 27 January 1912. In winter, liners head south to avoid the icebergs, then turn back up towards New York. On 10 April of the same year, the Niagara is damaged by ice. Four days later, <a href="https://en.wikipedia.org/wiki/Sinking_of_the_Titanic" target="_blank" rel="noopener">the Titanic sinks<span class="lecteur"> (new tab)</span></a> in the same waters.</p>
+          </div>
+        </section>
+        <section class="etape bas" data-scene="newyork" data-pour="paternel">
+          <div class="texte">
+            <h3>7 February 1912, <em>New York</em></h3>
+            <p>The Niagara reaches New York. At the time, most immigrants pass through <a href="https://en.wikipedia.org/wiki/Ellis_Island" target="_blank" rel="noopener">Ellis Island<span class="lecteur"> (new tab)</span></a>, a small island facing the city, where their papers and their health are checked before they can enter.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:Emigrants_(i.e._immigrants)_landing_at_Ellis_Island_-.webm" target="_blank" rel="noopener">Immigrants landing at Ellis Island<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="rail" data-pour="paternel">
+          <div class="texte">
+            <h3>Another <em>1,900 km</em> by train</h3>
+            <p>Philadelphia, Pittsburgh, Indianapolis, St. Louis, then the plains. Her brothers and sisters are waiting in Mulberry, Kansas, right in the middle of the country. I haven’t found the train tickets: this is the most direct line of the time.</p>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="annees-noires" data-pour="paternel">
+          <div class="texte">
+            <h3>The mine <em>takes lives here too</em></h3>
+            <p>In September 1913, her brother-in-law Augustin loses his two little girls, Irène and Marie, ten days apart. The older one was 16 months old. A year later, he is killed by falling rock at the bottom of shaft no. 9.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://www.kansashistory.gov/kansapedia/coal-mining-in-southeast-kansas/19849" target="_blank" rel="noopener">Coal mining in southeast Kansas<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="voyage1" data-pour="paternel" data-an="1916">
+          <div class="texte">
+            <h3>A life <em>in Kansas</em></h3>
+            <p>Joséphine marries Georges, a French miner. They have a daughter, Sidonie, then a son, Georges. Between the two births, in 1917, her mother Marie Louise dies. She is buried in Mulberry, next to Augustin.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="deuil" data-pour="paternel" data-an="1918">
+          <div class="texte">
+            <h3>A widow <em>at 22</em></h3>
+            <p>In October 1918, her husband dies of the <a href="https://en.wikipedia.org/wiki/Spanish_flu" target="_blank" rel="noopener">Spanish flu<span class="lecteur"> (new tab)</span></a>. He was 30. Neither of their children is two yet. To feed them, she brews beer while alcohol is banned. She also owns a car and a cow.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:1918_Flu_Pandemic.webm" target="_blank" rel="noopener">The 1918 flu pandemic<span class="lecteur"> (new tab)</span></a></li><li><b>Read</b> <a href="https://www.kansashistory.gov/kansapedia/prohibition/14523" target="_blank" rel="noopener">Prohibition in Kansas<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="ombres-rinaldi" data-pour="paternel">
+          <div class="texte">
+            <h3>Meanwhile, <em>Rinaldi</em></h3>
+            <p>Rinaldi is my grandfather’s grandfather. In 1903, at 15, he leaves for Kansas to join one of his brothers and becomes a miner. When war breaks out in 1914, he is 26 and living in America, but he goes back to fight for France.</p>
+            <div class="portraits"><figure data-portrait="18 Rinaldi"><figcaption>Rinaldi</figcaption></figure></div>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="munster" data-pour="paternel">
+          <div class="texte">
+            <h3>Prisoner <em>in Münster</em></h3>
+            <p>According to another family tree, he is captured in January 1916 and sent to the <a href="https://en.wikipedia.org/wiki/World_War_I_prisoners_of_war_in_Germany" target="_blank" rel="noopener">Münster camp<span class="lecteur"> (new tab)</span></a> in Germany. He stays there for almost three years, until the war ends.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://www.stadt-muenster.de/ms/kriegschronik1914/1916_kriegsgefangene_lagerleben.html" target="_blank" rel="noopener">Life in the Münster prison camps, 1916<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="voyage1b" data-pour="paternel" data-an="1919">
+          <div class="texte">
+            <h3>Practically <em>neighbours</em></h3>
+            <p>Rinaldi was born in <a href="https://en.wikipedia.org/wiki/Beuvry" target="_blank" rel="noopener">Beuvry<span class="lecteur"> (new tab)</span></a>, 22 km from Joséphine’s village: half a day’s walk. In April 1919 he sails back to America. In June, they marry in Kansas, more than 7,000 km from home.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="voyage2" data-pour="paternel" data-an="1926">
+          <div class="texte">
+            <h3>June <em>arrives</em></h3>
+            <p>Joséphine and Rinaldi move to Illinois, near <a href="https://en.wikipedia.org/wiki/Christopher,_Illinois" target="_blank" rel="noopener">Christopher<span class="lecteur"> (new tab)</span></a>, another mining town. They have a first daughter, Mary. Then comes June, in 1926. June is my grandfather’s mother.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-josephine" data-pour="paternel">
+          <div class="texte">
+            <h3>Four <em>children</em></h3>
+            <p>Joséphine raises Sidonie and Georges, from her first marriage, with Mary and June, her daughters with Rinaldi. In 1930 they own their house. It is worth 800 dollars.</p>
+          </div>
+        </section>
+        <section class="etape centre" data-scene="fratrie" data-pour="paternel">
+          <div class="texte">
+            <h3>Six others <em>stay behind</em></h3>
+            <p>Six of Joséphine’s brothers and sisters end their lives in the United States. So do eight of Rinaldi’s. Some had children, so we have American cousins, and several are already in the tree.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="voyage3" data-pour="paternel" data-an="1932">
+          <div class="texte">
+            <h3>They <em>go home</em></h3>
+            <p>Rinaldi is ill: <a href="https://en.wikipedia.org/wiki/Chemical_weapons_in_World_War_I" target="_blank" rel="noopener">he was gassed during the war<span class="lecteur"> (new tab)</span></a>. He decides to return to France with Joséphine and the four children. I haven’t found their ship. In April 1930 they are still in Illinois. In January 1932, Rinaldi is back in Grenay, the mining town Joséphine had left twenty years earlier.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:Gas_Alarm_(c.1918).webm" target="_blank" rel="noopener">Gas alarm in the trenches<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-rinaldi" data-pour="paternel">
+          <div class="texte">
+            <h3>Rinaldi, <em>April 1932</em></h3>
+            <p>Rinaldi stays in Paris to look for work. He is ill and finds none. He dies in April 1932, aged 44. Joséphine is a widow for the second time, with four children.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-june" data-pour="paternel" id="june">
+          <div class="texte">
+            <h2>June</h2>
+            <p>The daughter of Joséphine and Rinaldi, and my grandfather’s mother.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-june" data-pour="paternel">
+          <div class="texte">
+            <h3>An American <em>in Paris</em></h3>
+            <p>She was born in the United States, but she grows up in France. She is 5 when her father dies. Her mother moves to Aubervilliers, just outside Paris, with the four children.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="ombres-manif" data-pour="paternel">
+          <div class="texte">
+            <h3>1936, <em>they march</em></h3>
+            <p>That year, <a href="https://en.wikipedia.org/wiki/Popular_Front_(France)" target="_blank" rel="noopener">workers go on strike all over France<span class="lecteur"> (new tab)</span></a>. They win <a href="https://en.wikipedia.org/wiki/Matignon_Agreements_(1936)" target="_blank" rel="noopener">the first paid holidays and the 40-hour week<span class="lecteur"> (new tab)</span></a>. June is 10, and she is out in the street with her mother.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://fresques.ina.fr/memoires-de-mines/fiche-media/Mineur00137/le-front-populaire-en-1936.html" target="_blank" rel="noopener">Miners remember 1936<span class="lecteur"> (new tab)</span></a></li><li><b>Read</b> <a href="https://www.assemblee-nationale.fr/dyn/histoire/il-y-a-90-ans-le-front-populaire-et-les-lois-sociales-de-la-republique/des-accords-de-matignon-aux-cinq-premieres-lois-adoptees" target="_blank" rel="noopener">From the Matignon Agreements to the first five laws<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="juneguerre" data-pour="paternel">
+          <div class="texte">
+            <h3>Growing up <em>in wartime</em></h3>
+            <p>June is 13 when the Second World War begins, and 18 when <a href="https://en.wikipedia.org/wiki/Liberation_of_Paris" target="_blank" rel="noopener">Paris is liberated<span class="lecteur"> (new tab)</span></a>. The family calls her Jeannette. Her mother has worked in a gas mask factory.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:La_Lib%C3%A9ration_de_Paris,_1944.ogv" target="_blank" rel="noopener">The Liberation of Paris, filmed by the Resistance<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-fidel" data-pour="paternel" id="fidel">
+          <div class="texte">
+            <h2>Fidel <em>and Felisa</em></h2>
+            <p>My grandfather’s other grandparents. They come from Spain.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="espagne2" data-pour="paternel">
+          <div class="texte">
+            <h3>At 18, <em>Fidel leaves</em></h3>
+            <p>He is born in a small village in western Spain, not far from Portugal. The region is very poor. In 1908 he goes to work in Paris and settles in the <a href="https://en.wikipedia.org/wiki/Thiers_wall" target="_blank" rel="noopener">shanty town<span class="lecteur"> (new tab)</span></a> at Porte de la Villette. Ten years later, he goes back to Spain to find a wife. He returns with Felisa, born 6 km from his village.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-pleyel" data-pour="paternel">
+          <div class="texte">
+            <h3>The family <em>joins him</em></h3>
+            <p>His father Domingo and his sister Daniela come to live in Saint-Denis, on rue Pleyel. Domingo dies there in 1935, 1,200 km from his village. According to the record, his wife Maria still lives in Spain.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://uk.tourisme93.com/little-spain-in-la-plaine-saint-denis.html" target="_blank" rel="noopener">Little Spain in La Plaine-Saint-Denis<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-fidel" data-pour="paternel">
+          <div class="texte">
+            <h3>Coal <em>and L’Oréal</em></h3>
+            <p>Fidel is 1.50 m tall, always wears a beret, and unloads sacks of coal on the <a href="https://en.wikipedia.org/wiki/Canal_Saint-Martin" target="_blank" rel="noopener">Canal Saint-Martin<span class="lecteur"> (new tab)</span></a>. Felisa has a head for business. During the war, she comes back from the countryside with suitcases full of eggs, chickens and rabbits. Later, she works in a <a href="https://en.wikipedia.org/wiki/L&#x27;Oréal" target="_blank" rel="noopener">L’Oréal<span class="lecteur"> (new tab)</span></a> factory.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="photo-enfants" data-pour="paternel">
+          <div class="texte">
+            <h3>Laurent <em>and his sisters</em></h3>
+            <p>The three children of Fidel and Felisa. Laurent is my grandfather’s father. He used to say that all he got for Christmas was an orange. The youngest dies of <a href="https://en.wikipedia.org/wiki/Meningitis" target="_blank" rel="noopener">meningitis<span class="lecteur"> (new tab)</span></a> at 6. The family had forgotten her name. From what I found, it was probably Louise.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="rencontre" data-pour="paternel">
+          <div class="texte">
+            <h3>Laurent <em>meets June</em></h3>
+            <p>He is the Spaniards’ son, born in Paris in 1925. She was born a year later, 7,000 km away. They meet in 1943.</p>
+            <div class="portraits"><figure data-portrait="8 Laurent"><figcaption>Laurent</figcaption></figure><figure data-portrait="9 June"><figcaption>June</figcaption></figure></div>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="photo-mariage" data-pour="paternel">
+          <div class="texte">
+            <h3>Late 1945, <em>they marry</em></h3>
+            <p>He is a welder. She is a cleaner, then a factory worker. For a while they both work for a pastry shop: he bakes the cakes, she delivers them by moped.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="aubervilliers" data-pour="paternel">
+          <div class="texte">
+            <h3>20 m² <em>for four</em></h3>
+            <p>They live in <a href="https://en.wikipedia.org/wiki/Aubervilliers" target="_blank" rel="noopener">Aubervilliers<span class="lecteur"> (new tab)</span></a> with their two sons, in two small rooms. You wash at the sink, in cold water, and the toilets are in the courtyard. In 1956, they finally get a <a href="https://en.wikipedia.org/wiki/HLM" target="_blank" rel="noopener">council flat<span class="lecteur"> (new tab)</span></a> with a bathroom.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="vacances" data-pour="paternel">
+          <div class="texte">
+            <h3>The red <em>Dauphine</em></h3>
+            <p>In 1957 and 1958, the whole family goes on holiday to Felisa’s village. Their red <a href="https://en.wikipedia.org/wiki/Renault_Dauphine" target="_blank" rel="noopener">Renault Dauphine<span class="lecteur"> (new tab)</span></a> is the only car. Everyone else travels by donkey or on horseback. There is no running water, and electricity has only just arrived.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-moisson" data-pour="paternel">
+          <div class="texte">
+            <h3>Harvest <em>without machines</em></h3>
+            <p>Each farmer spreads his wheat in a circle on the village square. A horse or a donkey pulls <a href="https://en.wikipedia.org/wiki/Threshing_board" target="_blank" rel="noopener">a board fitted with blades<span class="lecteur"> (new tab)</span></a>, round and round, for a day or two. Then everything is thrown into the air with a shovel: <a href="https://en.wikipedia.org/wiki/Winnowing" target="_blank" rel="noopener">the wind separates the grain from the straw<span class="lecteur"> (new tab)</span></a>.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-mere-du-pere" data-pour="paternel" id="jean">
+          <div class="texte">
+            <h2>My grandmother’s <em>family</em></h2>
+            <p>Now for my father’s mother. Her parents, Jean and Yvonne, are in red. I start with Jean’s family, then Yvonne’s.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-jean" data-pour="paternel">
+          <div class="texte">
+            <h3>On <em>Jean’s side</em></h3>
+            <p>Jean is my grandmother’s father. His own parents are Fernand and Blanche. Fernand’s father comes from the north coast. Blanche comes from a village near Paris.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="verton" data-pour="paternel">
+          <div class="texte">
+            <h3>Charles <em>leaves the coast</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Charles</li><li>Fernand</li><li>Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Charles is Fernand’s father. He is born in 1865 in Verton, a village very close to the sea. He is a schoolteacher. In 1892 he marries in Colombes, right next to Paris. Fernand is born the following year.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="deuilbarre" data-pour="paternel">
+          <div class="texte">
+            <h3>Blanche <em>and her village</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Blanche</li><li>Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Blanche is Jean’s mother. She is born in 1894 in <a href="https://en.wikipedia.org/wiki/Deuil-la-Barre" target="_blank" rel="noopener">Deuil-la-Barre<span class="lecteur"> (new tab)</span></a>, 13 km north of Paris. Her family has lived there since at least 1585. I found 172 of my grandmother’s ancestors in this one village.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-fernand" data-pour="paternel">
+          <div class="texte">
+            <h3>Fernand <em>and Blanche</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Fernand and Blanche</li><li>Jean</li><li><b>my grandmother</b></li></ol>
+            <p>During the First World War, Fernand is a medic. He receives the <a href="https://en.wikipedia.org/wiki/Croix_de_guerre_1914–1918_(France)" target="_blank" rel="noopener">Croix de Guerre<span class="lecteur"> (new tab)</span></a>. On 18 April 1918, before the fighting is even over, he marries Blanche in Deuil. He is a teacher like his father, then a headmaster. She works in a bank.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-jean" data-pour="paternel">
+          <div class="texte">
+            <h3>Jean <em>and his mother</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Blanche</li><li>Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Jean is born on 18 April 1920, two years to the day after his parents’ wedding. Here he is with his mother, Blanche.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="photo-fernand" data-pour="paternel">
+          <div class="texte">
+            <h3>Fernand, <em>years later</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Fernand</li><li>Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Here he is with his dogs and his cat. The teacher from the Paris suburbs dies in 1977 in Aix-en-Provence, in the south. He was 84.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-yvonne" data-pour="paternel" id="yvonne">
+          <div class="texte">
+            <h2>On <em>Yvonne’s side</em></h2>
+            <p>Yvonne is my grandmother’s mother. Her parents are René and Geneviève. I begin with René’s grandmother, who came a long way.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="charlotte" data-pour="paternel">
+          <div class="texte">
+            <h3>Charlotte, <em>from Luxembourg to Paris</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Charlotte</li><li>Catherine</li><li>René</li><li>Yvonne</li><li><b>my grandmother</b></li></ol>
+            <p>Charlotte is René’s grandmother, born in Luxembourg in 1840. Her husband, Jean-Pierre, is born in Moselle a year earlier. They both leave for Paris. She is a servant and a <a href="https://en.wikipedia.org/wiki/Passementerie" target="_blank" rel="noopener">trimmings maker<span class="lecteur"> (new tab)</span></a>: ribbons and braid. He is a plumber and a coachman. She dies at 29. Their daughter Catherine, René’s future mother, is only 6.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="photo-mairie" data-pour="paternel">
+          <div class="texte">
+            <h3>The wedding <em>that didn’t happen</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>René and Geneviève</li><li>Yvonne</li><li><b>my grandmother</b></li></ol>
+            <p>René and Geneviève are due to marry on Saturday 22 October 1921, at the town hall of the <a href="https://en.wikipedia.org/wiki/18th_arrondissement_of_Paris" target="_blank" rel="noopener">18th arrondissement<span class="lecteur"> (new tab)</span></a> in Paris. Nobody shows up. The record is cancelled: “the parties having failed to appear”. Two days later, on Monday at 11.30 a.m., they marry for real. I don’t know what happened that weekend.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-rene" data-pour="paternel">
+          <div class="texte">
+            <h3>René <em>and Geneviève</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>René and Geneviève</li><li>Yvonne</li><li><b>my grandmother</b></li></ol>
+            <p>Orphaned before he turns 19, René becomes an accountant, then an insurance inspector, then a sales director. Geneviève is a seamstress, the daughter of a butcher and a dressmaker. Yvonne is born in 1922, a year after their wedding.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="gravure-yvonne" data-pour="paternel">
+          <div class="texte">
+            <h3>Yvonne <em>and Jean</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>On 21 April 1942, at 4 p.m., Yvonne marries Jean, the son of Fernand and Blanche. France is at war and <a href="https://en.wikipedia.org/wiki/German_military_administration_in_occupied_France_during_World_War_II" target="_blank" rel="noopener">Paris is occupied<span class="lecteur"> (new tab)</span></a>. She is 19 and works as a secretary. He has just turned 22 and works in trade.</p>
+            <div class="portraits"><figure data-portrait="10 Jean"><figcaption>Jean</figcaption></figure></div>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="soldat" data-pour="paternel">
+          <div class="texte">
+            <h3>A helping hand <em>in the street</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Jean speaks German. In Paris, he helps a German soldier who speaks no French. Jean tells him he has been called up: young French men are being <a href="https://en.wikipedia.org/wiki/Service_du_travail_obligatoire" target="_blank" rel="noopener">sent to work in Germany by force<span class="lecteur"> (new tab)</span></a>. The soldier gives him a tip: in Munich, go and see the station manager, he is a friend of mine.</p>
+          </div>
+        </section>
+        <section class="etape gauche clair" data-scene="depart-sto" data-pour="paternel">
+          <div class="texte">
+            <h3>Yvonne <em>goes with him</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Soon after, Jean has to leave. Yvonne decides to follow him.</p>
+            <ul class="plus"><li><b>Watch</b> <a href="https://www.ina.fr/ina-eclaire-actu/video/afe86002534/les-travailleurs-francais-en-allemagne" target="_blank" rel="noopener">French workers in Germany, a wartime propaganda newsreel<span class="lecteur"> (new tab)</span></a></li><li><b>Read</b> <a href="https://www.universalis.fr/encyclopedie/service-du-travail-obligatoire-sto/" target="_blank" rel="noopener">The compulsory labour service<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="munich" data-pour="paternel">
+          <div class="texte">
+            <h3>The station <em>manager</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>In Munich, the soldier’s friend can give them work. Jean and Yvonne work for the <a href="https://en.wikipedia.org/wiki/Compagnie_Internationale_des_Wagons-Lits" target="_blank" rel="noopener">sleeping-car company<span class="lecteur"> (new tab)</span></a>, near the city.</p>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="gare-munich" data-pour="paternel">
+          <div class="texte">
+            <h3>The end <em>of the war</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Their first daughter is born there, shortly before the liberation. Munich station is in ruins.</p>
+          </div>
+        </section>
+        <section class="etape gauche clair" data-scene="retour-sto" data-pour="paternel">
+          <div class="texte">
+            <h3>Sending everyone <em>home</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Jean’s German is useful once more. With Yvonne, he helps the American soldiers sort out all the young French workers and <a href="https://en.wikipedia.org/wiki/Displaced_persons_camps_in_post–World_War_II_Europe" target="_blank" rel="noopener">send them home<span class="lecteur"> (new tab)</span></a>. That is why they get back to France so late.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="decapotable" data-pour="paternel">
+          <div class="texte">
+            <h3>Home <em>in a convertible</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>To thank them, the American soldiers give them a convertible. They drive it back to France.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-voilier" data-pour="paternel">
+          <div class="texte">
+            <h3>Gaston <em>comes home too</em></h3>
+            <p>Gaston is Geneviève’s brother. <a href="https://en.wikipedia.org/wiki/French_prisoners_of_war_in_World_War_II" target="_blank" rel="noopener">Taken prisoner<span class="lecteur"> (new tab)</span></a> on 14 June 1940, he is not free again until May 1945: almost five years. Here he is much later, at sea, with his sister and Jean.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="chevaux" data-pour="paternel">
+          <div class="texte">
+            <h3>Yvonne <em>and the horses</em></h3>
+            <ol class="filiation" aria-label="From parent to child"><li>Yvonne and Jean</li><li><b>my grandmother</b></li></ol>
+            <p>Later, Yvonne runs a riding school. She dies in 2014, at 91.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="hockey" data-pour="paternel" id="retour">
+          <div class="texte">
+            <h2>Back <em>by accident</em></h2>
+            <p>My grandparents buy a house right next to Deuil-la-Barre. They have no idea that 283 of my grandmother’s ancestors lived within 5 km of it, over more than three centuries. My father and my uncle even play ice hockey in the village for years.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="partir" data-pour="paternel">
+          <div class="texte">
+            <h3>Four departures, <em>two countries</em></h3>
+            <p>All four of my grandfather’s grandparents emigrated. Joséphine and Rinaldi left northern France for the United States. Fidel and Felisa left Spain for Paris.</p>
+          </div>
+        </section>
+        <section class="etape bas" data-scene="immigration" data-pour="paternel">
+          <div class="texte">
+            <h3>Nobody is <em>100% French</em></h3>
+            <p>You only have to go back a little. In my family, Charlotte came from Luxembourg, Fidel and Felisa from Spain, June from America.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-m" data-pour="maternel">
+          <div class="texte">
+            <h3>My mother’s <em>parents</em></h3>
+            <p>They are in red. My grandfather’s family is on the left, my grandmother’s on the right. The higher you go, the further back in time. This tree returns at every chapter, with the person I’m talking about in red.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-meres" data-pour="maternel" id="marie-adele">
+          <div class="texte">
+            <h2>Three women, <em>three trades</em></h2>
+            <p>Marie Adèle, her daughter Simone, and Simone’s daughter Jacqueline. From mother to daughter, down to my grandfather.</p>
+          </div>
+        </section>
+        <section class="etape gauche clair" data-scene="boulangerie" data-pour="maternel">
+          <div class="texte">
+            <h3>The baker’s <em>wife</em></h3>
+            <p>In 1891, Marie Adèle marries a baker. He dies twenty years later, leaving her a widow at about 42. She marries again, and lives to be 81.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-plage" data-pour="maternel">
+          <div class="texte">
+            <h3>A day <em>at the beach</em></h3>
+            <p>Marie Adèle holds the parasol. The little girl in the big hat is Simone. She was born in 1897, so this must be the very early 1900s.</p>
+          </div>
+        </section>
+        <section class="etape gauche clair" data-scene="piano" data-pour="maternel">
+          <div class="texte">
+            <h3>Simone, <em>the pianist</em></h3>
+            <p>The little girl on the beach becomes a pianist. In 1919 she marries René, an engineer. She dies in 1995, at 98.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-telegraphe" data-pour="maternel">
+          <div class="texte">
+            <h3>René, <em>on the line</em></h3>
+            <p>René is Simone’s husband. During the First World War he is a telegraph operator. In May 1916, probably at <a href="https://en.wikipedia.org/wiki/Battle_of_Verdun" target="_blank" rel="noopener">Verdun<span class="lecteur"> (new tab)</span></a>, he keeps the telephone lines working under shellfire. He is mentioned in dispatches twice and receives the Croix de Guerre.</p>
+          </div>
+        </section>
+        <section class="etape droite clair" data-scene="modiste" data-pour="maternel">
+          <div class="texte">
+            <h3>Jacqueline <em>and her hats</em></h3>
+            <p>Simone’s daughter is <a href="https://en.wikipedia.org/wiki/Hatmaking" target="_blank" rel="noopener">a milliner<span class="lecteur"> (new tab)</span></a>: she makes hats. She is my grandfather’s mother.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://www.cbsnews.com/news/hats-off-to-degas-and-the-millinery-trade/" target="_blank" rel="noopener">Hats off to Degas and the millinery trade<span class="lecteur"> (new tab)</span></a></li></ul>
+            <div class="portraits"><figure data-portrait="13 Jacqueline"><figcaption>Jacqueline</figcaption></figure></div>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-georges" data-pour="maternel" id="georges">
+          <div class="texte">
+            <h2>Georges, <em>from Alsace</em></h2>
+            <p>Another of my grandfather’s great-grandparents, on the other branch.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="annexion" data-pour="maternel">
+          <div class="texte">
+            <h3>Changing countries <em>without moving</em></h3>
+            <p>Georges is born in 1850 in Sarre-Union, in Alsace. When he is 21, <a href="https://en.wikipedia.org/wiki/Franco-Prussian_War" target="_blank" rel="noopener">France loses a war<span class="lecteur"> (new tab)</span></a> and <a href="https://en.wikipedia.org/wiki/Alsace–Lorraine" target="_blank" rel="noopener">Alsace becomes German<span class="lecteur"> (new tab)</span></a>. Everything in red changes country. He probably chooses to remain French.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://archives.alsace.eu/media/i35di30g/1870_fiche_21_optants.pdf" target="_blank" rel="noopener">Staying French: a difficult choice<span class="lecteur"> (new tab)</span></a></li></ul>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="alsace" data-pour="maternel">
+          <div class="texte">
+            <h3>From Alsace <em>to Paris</em></h3>
+            <p>I don’t know when he leaves. But in 1875 he is in Paris, working for the railway. That year he marries Armandine, a baker’s daughter.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="comptoir" data-pour="maternel">
+          <div class="texte">
+            <h3>From trains <em>to wine</em></h3>
+            <p>Less than two years later, he has changed trades. He and Armandine are wine merchants at 30 rue de Chalon, right next to the <a href="https://en.wikipedia.org/wiki/Gare_de_Lyon" target="_blank" rel="noopener">Gare de Lyon<span class="lecteur"> (new tab)</span></a>. They stay there almost all their lives: Georges dies at 50.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-noces" data-pour="maternel">
+          <div class="texte">
+            <h3>Florence <em>marries Jean</em></h3>
+            <p>Florence is the wine merchants’ daughter. Jean comes from <a href="https://en.wikipedia.org/wiki/Berzé-la-Ville" target="_blank" rel="noopener">Berzé-la-Ville<span class="lecteur"> (new tab)</span></a>, in Burgundy. He is a post office clerk. He lives to be 97.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-georges2" data-pour="maternel">
+          <div class="texte">
+            <h3>A name <em>that comes back</em></h3>
+            <p>Florence names one of her sons Georges, after her father. This second Georges becomes an engineer. In 1939 he marries Jacqueline, the milliner. They are my grandfather’s parents.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-repas" data-pour="maternel">
+          <div class="texte">
+            <h3>Georges <em>and Jacqueline</em></h3>
+            <p>The engineer and the milliner, at the table.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-victorine" data-pour="maternel" id="victorine">
+          <div class="texte">
+            <h2>Victorine <em>and Aimable</em></h2>
+            <p>Now for my grandmother’s family. These are her grandparents.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="cotentin" data-pour="maternel">
+          <div class="texte">
+            <h3>Two <em>schoolteachers</em></h3>
+            <p>We are in Normandy, by the sea. Victorine’s father builds ships for the navy. She <a href="https://en.wikipedia.org/wiki/Jules_Ferry_laws" target="_blank" rel="noopener">becomes a schoolteacher<span class="lecteur"> (new tab)</span></a>. In 1902 she marries Aimable, who is a teacher too.</p>
+            <ul class="plus"><li><b>Read</b> <a href="https://jean-jaures.org/nos-productions/jaures-les-instituteurs-les-institutrices-et-la-republique" target="_blank" rel="noopener">Jaurès, schoolteachers and the Republic<span class="lecteur"> (new tab)</span></a></li></ul>
+            <div class="portraits"><figure data-portrait="29 Victorine"><figcaption>Victorine</figcaption></figure><figure data-portrait="28 Aimable"><figcaption>Aimable</figcaption></figure></div>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="photo-roger" data-pour="maternel">
+          <div class="texte">
+            <h3>Roger, <em>their son</em></h3>
+            <p>He is born in 1906 in <a href="https://en.wikipedia.org/wiki/Gourbesville" target="_blank" rel="noopener">Gourbesville<span class="lecteur"> (new tab)</span></a>, in the middle of the <a href="https://en.wikipedia.org/wiki/Cotentin_Peninsula" target="_blank" rel="noopener">Cotentin peninsula<span class="lecteur"> (new tab)</span></a>. Roger is my grandmother’s father.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-helene" data-pour="maternel" id="marcelle">
+          <div class="texte">
+            <h2>Hélène <em>and Marcelle</em></h2>
+            <p>A mother and her daughter. Marcelle is my grandmother’s mother.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="doubs" data-pour="maternel">
+          <div class="texte">
+            <h3>A wedding <em>in the middle of a war</em></h3>
+            <p>In 1917, during the First World War, Hélène marries a cabinetmaker from the north. They marry in <a href="https://en.wikipedia.org/wiki/Doubs" target="_blank" rel="noopener">the Doubs<span class="lecteur"> (new tab)</span></a>, in the far east of France, near Switzerland. Marcelle is born the following year.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="photo-helene" data-pour="maternel">
+          <div class="texte">
+            <h3>Hélène <em>and her daughters</em></h3>
+            <p>Hélène is in the middle. She was born in 1893 and lived for almost a hundred years.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="cherbourg" data-pour="maternel">
+          <div class="texte">
+            <h3>Marcelle <em>crosses France</em></h3>
+            <p>From the Doubs to the Channel coast, it is about 650 km as the crow flies. Marcelle marries Roger, the teachers’ son. She lives in <a href="https://en.wikipedia.org/wiki/Cherbourg-en-Cotentin" target="_blank" rel="noopener">Cherbourg<span class="lecteur"> (new tab)</span></a> until the end, at 91.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="arbre-gpm" data-pour="maternel" id="grands-parents">
+          <div class="texte">
+            <h2>And then, <em>my grandparents</em></h2>
+            <p>He is the son of the milliner and the engineer. She was the granddaughter of the schoolteachers, and she was a nurse.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="ble" id="racines">
+          <div class="texte">
+            <h2>And before <em>them?</em></h2>
+            <p>Farmers, mostly. I found the birthplace of many of them.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="naissances">
+          <div class="texte">
+            <h3>One dot, <em>one birth</em></h3>
+            <p>There are <span data-n="naissances"></span> of them. Both sides of my family are mixed on this map.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="b0" data-pour="paternel">
+          <div class="texte">
+            <h3>My grandfather’s side: <em>the North</em></h3>
+            <p>Eight in ten were born in the same area, around the Pas-de-Calais. That is because I haven’t traced the Spanish branch far enough yet. Otherwise, it would be closer to half North, half Spain.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="b1" data-pour="paternel">
+          <div class="texte">
+            <h3>My grandmother’s side: <em>Paris</em></h3>
+            <p>Six in ten were born less than 90 km from the capital.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="b2" data-pour="maternel">
+          <div class="texte">
+            <h3>My grandfather’s side: <em>a bit of everywhere</em></h3>
+            <p>The most scattered branch: Alsace, the Vosges, Bresse, and the south of Paris.</p>
+          </div>
+        </section>
+        <section class="etape droite" data-scene="b3" data-pour="maternel">
+          <div class="texte">
+            <h3>My grandmother’s side: <em>Normandy</em></h3>
+            <p>Six in ten were born around the same peninsula, the Cotentin.</p>
+          </div>
+        </section>
+        <section class="etape gauche" data-scene="proches">
+          <div class="texte">
+            <h3>Hardly anyone <em>went far</em></h3>
+            <p>One dot is one move that I was able to trace. Nine times out of ten, it is less than 30 km. <span data-pour="paternel">Joséphine, Rinaldi, Fidel and Felisa changed countries: they are the exceptions.</span><span data-pour="maternel">Georges, who left Alsace, and Marcelle, who crossed France, are the exceptions.</span></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="plein suite-arbre" aria-labelledby="t-suite">
+      <h2 id="t-suite">That was <span data-pour="paternel">my father’s side</span><span data-pour="maternel">my mother’s side</span></h2>
+      <p class="suites"><a class="bouton fort" href="index.html?side=mother" data-pour="paternel">Read my mother’s side</a><a class="bouton fort" href="index.html?side=father" data-pour="maternel">Read my father’s side</a> <a class="bouton" href="atlas/lives.html">Explore the maps and charts</a> <a class="bouton" href="#debut">Back to the start</a></p>
+    </section>
+    <section class="plein sources" id="sources" aria-labelledby="t-sources">
+      <h2 id="t-sources">Sources</h2>
+      <div class="colonnes">
+        <div><h3>My family</h3><ul><li>The family tree I keep on Geneanet.</li><li>Civil records: births, marriages and deaths.</li><li><span data-pour="paternel">My grandfather’s written memories, and stories told at home.</span><span data-pour="maternel">Stories told at home.</span></li><li>Trees by other genealogists. I haven’t seen every original document they rely on, so there may be mistakes.</li><li>Family photos and portraits. Living people are not named<span data-pour="paternel">, except June, who is happy to be here</span>.</li></ul></div>
+        <div><h3>History</h3><ul><li data-pour="paternel"><b>Read</b> <a href="https://www.kansashistory.gov/p/former-mining-communities-of-the-cherokee-crawford-coal-field/13222" target="_blank" rel="noopener">Former mining communities of the Cherokee-Crawford coal field<span class="lecteur"> (new tab)</span></a> <span>William E. Powell, Kansas Historical Society, 1972</span></li><li data-pour="paternel"><b>Read</b> <a href="https://www.kansashistory.gov/kansapedia/coal-mining-in-southeast-kansas/19849" target="_blank" rel="noopener">Coal mining in southeast Kansas<span class="lecteur"> (new tab)</span></a> <span>Kansas Historical Society</span></li><li data-pour="paternel"><b>Read</b> <a href="https://www.kansashistory.gov/kansapedia/prohibition/14523" target="_blank" rel="noopener">Prohibition in Kansas<span class="lecteur"> (new tab)</span></a> <span>Kansas Historical Society</span></li><li data-pour="paternel"><b>Read</b> <a href="https://www.stadt-muenster.de/ms/kriegschronik1914/1916_kriegsgefangene_lagerleben.html" target="_blank" rel="noopener">Life in the Münster prison camps, 1916<span class="lecteur"> (new tab)</span></a> <span>City Archives of Münster, in German</span></li><li data-pour="paternel"><b>Read</b> <a href="https://www.assemblee-nationale.fr/dyn/histoire/il-y-a-90-ans-le-front-populaire-et-les-lois-sociales-de-la-republique/des-accords-de-matignon-aux-cinq-premieres-lois-adoptees" target="_blank" rel="noopener">From the Matignon Agreements to the first five laws<span class="lecteur"> (new tab)</span></a> <span>French National Assembly, in French</span></li><li data-pour="paternel"><b>Read</b> <a href="https://uk.tourisme93.com/little-spain-in-la-plaine-saint-denis.html" target="_blank" rel="noopener">Little Spain in La Plaine-Saint-Denis<span class="lecteur"> (new tab)</span></a> <span>Seine-Saint-Denis Tourisme</span></li><li data-pour="paternel"><b>Read</b> <a href="https://www.universalis.fr/encyclopedie/service-du-travail-obligatoire-sto/" target="_blank" rel="noopener">The compulsory labour service<span class="lecteur"> (new tab)</span></a> <span>Encyclopædia Universalis, in French</span></li><li data-pour="maternel"><b>Read</b> <a href="https://www.cbsnews.com/news/hats-off-to-degas-and-the-millinery-trade/" target="_blank" rel="noopener">Hats off to Degas and the millinery trade<span class="lecteur"> (new tab)</span></a> <span>CBS News, 2017</span></li><li data-pour="maternel"><b>Read</b> <a href="https://archives.alsace.eu/media/i35di30g/1870_fiche_21_optants.pdf" target="_blank" rel="noopener">Staying French: a difficult choice<span class="lecteur"> (new tab)</span></a> <span>Bas-Rhin Departmental Archives, PDF, in French</span></li><li data-pour="maternel"><b>Read</b> <a href="https://jean-jaures.org/nos-productions/jaures-les-instituteurs-les-institutrices-et-la-republique" target="_blank" rel="noopener">Jaurès, schoolteachers and the Republic<span class="lecteur"> (new tab)</span></a> <span>Fondation Jean-Jaurès, in French</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://fresques.ina.fr/memoires-de-mines/fiche-media/Mineur00385/galibots-dans-les-annees-20.html" target="_blank" rel="noopener">A miner remembers starting work as a boy<span class="lecteur"> (new tab)</span></a> <span>INA, 1981, 4 min, in French</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:Emigrants_(i.e._immigrants)_landing_at_Ellis_Island_-.webm" target="_blank" rel="noopener">Immigrants landing at Ellis Island<span class="lecteur"> (new tab)</span></a> <span>Alfred C. Abadie for Edison, 1903, 2 min, silent</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:1918_Flu_Pandemic.webm" target="_blank" rel="noopener">The 1918 flu pandemic<span class="lecteur"> (new tab)</span></a> <span>Centers for Disease Control and Prevention, 2018, 2 min</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:Gas_Alarm_(c.1918).webm" target="_blank" rel="noopener">Gas alarm in the trenches<span class="lecteur"> (new tab)</span></a> <span>US Signal Corps, around 1918, 8 min</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://fresques.ina.fr/memoires-de-mines/fiche-media/Mineur00137/le-front-populaire-en-1936.html" target="_blank" rel="noopener">Miners remember 1936<span class="lecteur"> (new tab)</span></a> <span>INA, 1973, 3 min, in French</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://commons.wikimedia.org/wiki/File:La_Lib%C3%A9ration_de_Paris,_1944.ogv" target="_blank" rel="noopener">The Liberation of Paris, filmed by the Resistance<span class="lecteur"> (new tab)</span></a> <span>Wikimedia Commons, 1944, 31 min</span></li><li data-pour="paternel"><b>Watch</b> <a href="https://www.ina.fr/ina-eclaire-actu/video/afe86002534/les-travailleurs-francais-en-allemagne" target="_blank" rel="noopener">French workers in Germany, a wartime propaganda newsreel<span class="lecteur"> (new tab)</span></a> <span>INA, 1944, in French</span></li><li>Words underlined in the story lead to Wikipedia. Links checked in December 2026.</li></ul></div>
+        <div><h3>Images and map</h3><ul><li>Characters and stars: my own drawings. They are not likenesses.</li><li><span data-pour="paternel">Photos that do not show the family: Eugène Atget, Underwood &amp; Underwood, US National Archives, Agence Rol, British Army and old postcards (public domain), Bundesarchiv <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-247-0775-38,_Paris,_Stra%C3%9Fenszene.jpg" target="_blank" rel="noopener">101I-247-0775-38<span class="lecteur"> (new tab)</span></a> (Langhaus) and <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J14405,_Paris,_Abreise_franz%C3%B6sischer_Kriegsarbeiter_nach_Deutschland.jpg" target="_blank" rel="noopener">183-J14405<span class="lecteur"> (new tab)</span></a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 de<span class="lecteur"> (new tab)</span></a>).</span><span data-pour="maternel">Images that do not show the family: Eugène Atget, <a href="https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Young_Girls_at_the_Piano_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Auguste Renoir<span class="lecteur"> (new tab)</span></a> and <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Millinery_Shop_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Edgar Degas<span class="lecteur"> (new tab)</span></a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:T%C3%A9l%C3%A9phoniste_du_29e_RIT_d%C3%A9tach%C3%A9_dans_une_tranch%C3%A9e_d%27un_RI.jpg" target="_blank" rel="noopener">Lucien Cottet<span class="lecteur"> (new tab)</span></a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0<span class="lecteur"> (new tab)</span></a>, cropped), <a href="https://commons.wikimedia.org/wiki/File:Berz%C3%A9-la-Ville.jpg" target="_blank" rel="noopener">Yelkrokoyade<span class="lecteur"> (new tab)</span></a> (CC BY-SA 3.0, in black and white), old postcards (public domain).</span></li><li>Landscapes: W.carter, Lionello DelPiccolo and Alexandra Seinet (CC0), via Wikimedia Commons.</li><li>Map: places from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames<span class="lecteur"> (new tab)</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span class="lecteur"> (new tab)</span></a>), coastlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth<span class="lecteur"> (new tab)</span></a>. Borders are today’s, to within a few kilometres.</li><li>Dotted routes follow the main railway and shipping lines of the time. When I haven’t found the ticket, the map says so.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer class="pied">
+    <p>A personal project. Nothing here tracks you.</p>
+  </footer>
+  <script src="data/recit.js"></script>
+  <script src="commun.js"></script>
+  <script src="outils.js"></script>
+  <script src="dessins.js"></script>
+  <script src="personnages.js"></script>
+  <script src="scenes.js"></script>
+  <script src="recit.js"></script>
+</body>
+</html>

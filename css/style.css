@@ -273,6 +273,8 @@ a { color: inherit; }
 .theme-locfit  { --logo-etoile: #3a8a1c; }   /* vert LOCFIT */
 .theme-tregor  { --logo-etoile: #8fb3d9; }   /* Trégor : bleu de lune (« Survivre à la nuit »), visible sur le noir */
 .theme-oups    { --logo-etoile: #b5562a; }   /* terre cuite OuPS! */
+.theme-famille  { --logo-etoile: #e30e0f; }   /* rouge de Distant Relatives */
+.theme-illumin { --logo-etoile: #b3202c; }   /* rouge de la tour de l'IUT */
 
 /* ---------- 4. SECTIONS ---------- */
 
@@ -606,6 +608,7 @@ a { color: inherit; }
   line-height: 1;
   letter-spacing: -.01em;
 }
+.hero__dispo { margin-top: var(--s4); }
 
 /* ABOUT */
 .about {
@@ -770,7 +773,8 @@ a { color: inherit; }
   .guirlande img { animation: none; }
 }
 /* Bouton vers le CV, sous le texte de About */
-.about__cv { margin-top: var(--s5); }
+.about__dispo { margin-top: var(--s5); font-weight: 700; }
+.about__cv { margin-top: var(--s4); }
 /* « Contact » en grand dans le footer, en Drephonic comme les titres du CV.
    Décoratif (aria-hidden) : le vrai titre de la zone reste le h2 en dessous */
 .footer__mot {
@@ -975,6 +979,7 @@ a { color: inherit; }
   line-height: 1.25;
   margin-bottom: var(--s4);
 }
+.footer__dispo { margin-bottom: var(--s4); }
 .footer__links a {
   font-size: var(--fs-s);
   font-style: italic;
@@ -1643,6 +1648,72 @@ a { color: inherit; }
 .case-stories .media,
 .case-stories .work { aspect-ratio: 9 / 16; border-radius: var(--rayon); }
 .case-stories .media::after { top: auto; bottom: var(--s2); }
+
+/* Illumin — bleu nuit des vitres de l'illustration (14:1 sur blanc).
+   Pas de voile dégradé : la nav passe en bleu nuit sur le ciel clair, le titre se place sous l'image
+   (posé dessus, il se perdait dans les vitres de la même couleur). */
+.theme-illumin { --accent: #002a63; }
+@media (min-width: 48em) {
+  .theme-illumin .case-hero,
+  .theme-illumin .case-hero .logo { color: var(--accent); }
+  .theme-illumin .case-hero__frame::before,
+  .theme-illumin .case-hero__frame::after { content: none; }
+  .theme-illumin .case-hero__media { max-height: 84svh; object-position: center 20%; }   /* éoliennes et tour entières */
+  .theme-illumin .case-hero__bas { position: static; padding-block: var(--s5) 0; }
+}
+/* Distant Relatives — papier et encre du récit (distant-relatives/). Même principe qu'Illumin : pas de voile, titre sous l'image.
+   .famille-ligne : les dessins alignés par les pieds sur un trait. --l = largeur du fichier (tous font 900 px de haut),
+   donc le même coefficient partout garde les personnages à la même échelle. Sert à la page projet et à la vignette. */
+.theme-famille { --accent: #11140f; }
+.famille-ligne {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2%;
+  padding: 6%;
+  /* background-origin: content-box → le trait se cale en bas du contenu, donc toujours sous les pieds */
+  background: linear-gradient(#11140f, #11140f) center bottom / 100% 2px no-repeat content-box #f7faf4;
+  background-clip: border-box;
+}
+.famille-ligne img { flex: 0 1 calc(var(--l) * .041%); min-width: 0; width: auto; height: auto; }
+.media > .famille-ligne { position: absolute; inset: 0; padding: 0 6% 17%; }   /* 17 % : place du titre de la vignette */
+.theme-famille .case-hero__frame { background: #f7faf4; }
+.theme-famille .case-hero__infos { flex-wrap: wrap; row-gap: 0; }   /* « 2026, ongoing » passe à la ligne sur téléphone */
+.theme-famille .case-hero__infos li { white-space: nowrap; }
+@media (min-width: 48em) {
+  .theme-famille .case-hero,
+  .theme-famille .case-hero .logo { color: var(--accent); }
+  .theme-famille .case-hero__frame::before,
+  .theme-famille .case-hero__frame::after { content: none; }
+  /* Hauteur en svh : le titre reste visible sans défiler. La marge latérale limite la taille des dessins sur les écrans larges */
+  .theme-famille .case-hero__media {
+    aspect-ratio: auto;
+    height: 72svh;
+    padding: 0 max(6%, (100% - 135svh) / 2) 7svh;
+  }
+  .theme-famille .case-hero__bas { position: static; padding-block: var(--s5) 0; }
+}
+/* Dataviz : les deux cartes l'une sous l'autre (détails lisibles), les graphiques en grille de deux */
+.famille-liens { display: flex; flex-wrap: wrap; gap: var(--s2); }
+ul.famille-cartes,
+ul.famille-graphiques { display: grid; gap: var(--s4); list-style: none; }   /* ul. : passe devant la remise à zéro des listes */
+ul.famille-graphiques { max-width: var(--contenu); margin-inline: auto; padding: 0 var(--gouttiere) var(--s7); }
+.famille-cartes .work,
+.famille-cartes .work img,
+.famille-graphiques .work,
+.famille-graphiques .work img { height: auto; }
+@media (min-width: 48em) {
+  ul.famille-graphiques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Le texte reste visible pendant que les deux cartes défilent */
+  .case-row:has(.famille-cartes) { align-items: start; }
+  .case-row:has(.famille-cartes) .case-row__text { position: sticky; top: var(--s6); }
+}
+
+/* Les quatre étapes de l'illustration : une colonne sur téléphone, deux ensuite */
+.case-etapes { display: grid; gap: var(--s3); padding: 0; list-style: none; }
+.case-etapes .work,
+.case-etapes .work img { height: auto; }
+@media (min-width: 36em) { .case-etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* OXXO — storyboard très haut (14 plans) : on montre le haut de la planche, le clic l'ouvre en entier */
 .case-row__visual.case-storyboard { aspect-ratio: 4 / 5; }

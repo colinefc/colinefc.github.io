@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Their lives, their trades</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vies.css">
+</head>
+<body>
+  <div class="scene">
+  <header class="panneau titre">
+    <nav class="pages" aria-label="Pages">
+      <a href="../../project-distant-relatives.html">Project</a>
+      <a href="../index.html">Story</a>
+      <a href="lives.html" aria-current="page">Lives</a>
+      <a href="births.html">Births</a>
+      <a href="numbers.html">Numbers</a>
+    </nav>
+    <h1>Their lives, their trades</h1>
+    <p class="chapeau" id="total"></p>
+    <ul class="cartes" id="groupes" aria-label="Groups of trades"></ul>
+  </header>
+
+  <main>
+    <div class="cadre" id="cadre">
+      <svg id="fond" aria-hidden="true"></svg>
+      <svg id="carte" role="img" aria-label="Map of ancestors whose trade is known. The “Choose” list gives access to the same lives."></svg>
+    </div>
+
+    <section class="temps" aria-label="Map area">
+      <div class="appel">
+        <p class="detail" id="detail"></p>
+        <button type="button" class="hasard" id="hasard">A random life</button>
+      </div>
+      <div class="pilule zones" role="group" aria-label="Area shown" id="vues"></div>
+    </section>
+
+    <aside class="panneau marge" id="marge">
+      <section id="metiers" aria-label="Filters and overview">
+        <div class="pilule large" role="group" aria-label="Women or men" id="sexes"></div>
+        <div class="pilule large" role="group" aria-label="Side of the family" id="cotes"></div>
+        <p class="grand-nombre"><b id="nombre"></b> <span id="legende-nombre"></span></p>
+        <svg id="siecles" class="siecles" role="img"></svg>
+        <p class="note-femmes" id="note-femmes"></p>
+        <label class="choix"><span>Choose</span> <select id="liste"></select></label>
+        <h2>Their trades</h2>
+        <ol id="compte" class="jauges"></ol>
+      </section>
+      <article id="fiche" class="fiche-vie" tabindex="-1" aria-labelledby="f-titre" hidden></article>
+    </aside>
+  </main>
+  </div>
+
+  <footer class="pied">
+    <p>My family: the tree I keep on Geneanet, civil records, parish registers, and trees by other genealogists. I haven’t seen every original document they rely on, so there may be mistakes. <a href="../index.html#sources">All the sources of the story</a></p>
+    <p data-anonyme>Anonymous version: no names. From 1850 onwards, places are widened to the department and years rounded to the decade.</p>
+    <p>One dot per direct ancestor whose trade and at least one place are known, set near the place of birth or, failing that, of death. Dots are spread out so they stay readable. People who may be alive or were born after 1925 are not described.</p>
+    <p>The pictures illustrate the trades. None of them shows my family.</p>
+    <p>Woodcuts by Jost Amman, <cite>Das Ständebuch</cite> (1568), from <a href="https://commons.wikimedia.org/wiki/Category:Das_St%C3%A4ndebuch_(1568)">Wikimedia Commons</a>. Jean-François Millet and Adriaen van Ostade: The Metropolitan Museum of Art. Albrecht Dürer: National Gallery of Art. All are in the public domain.</p>
+    <p>Places: <a href="https://www.geonames.org/">GeoNames</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>. Coastlines and rivers: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Photo of the sea: <a href="https://commons.wikimedia.org/wiki/File:Blue_ocean_surface_(Unsplash).jpg">Lionello DelPiccolo</a>, CC0.</p>
+  </footer>
+
+  <script src="data/flux.js"></script>
+  <script src="data/vies.js"></script>
+  <script src="metiers.js"></script>
+  <script src="commun.js"></script>
+  <script src="vies.js"></script>
+</body>
+</html>
